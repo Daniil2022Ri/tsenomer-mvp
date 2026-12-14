@@ -1,0 +1,10 @@
+# Локальные артефакты и проверки
+.preview/
+node_modules/
+*.log
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
