@@ -16,8 +16,17 @@ PROBE_URL = "https://r.jina.ai/https://www.dns-shop.ru/"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
 
 
+LOG_PATH = os.path.join(BASE, "supervisor.log")
+
+
 def log(msg):
-    print(time.strftime("%H:%M:%S"), msg, flush=True)
+    line = time.strftime("%H:%M:%S ") + msg
+    print(line, flush=True)
+    try:
+        with open(LOG_PATH, "a", encoding="utf-8") as fh:
+            fh.write(line + "\n")
+    except Exception:
+        pass
 
 
 LOCK = os.path.join(BASE, "supervisor.lock")
@@ -100,7 +109,17 @@ def main():
                 time.sleep(240)
                 continue
             log("рендерер доступен — запускаю crawl.py")
-            subprocess.run([sys.executable, "-u", os.path.join(BASE, "crawl.py"), "--delay", str(args.delay)])
+            with subprocess.Popen([sys.executable, "-u", os.path.join(BASE, "crawl.py"), "--delay", str(args.delay)],
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                                  encoding="utf-8", errors="ignore", bufsize=1) as proc:
+                for line in proc.stdout:
+                    line = line.rstrip("\n")
+                    print(line, flush=True)
+                    try:
+                        with open(LOG_PATH, "a", encoding="utf-8") as fh:
+                            fh.write(line + "\n")
+                    except Exception:
+                        pass
             have, expected, prods = progress()
             if expected and have >= expected:
                 log(f"ВСЕ СТРАНИЦЫ СОБРАНЫ: {prods} товаров")
