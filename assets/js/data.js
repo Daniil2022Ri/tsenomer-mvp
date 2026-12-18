@@ -1,274 +1,2016 @@
-/* Ценомер — демо-каталог.
- * Данные имитируют результат работы парсера: у каждого товара есть предложения
- * всех пяти магазинов. Цены тестовые и генерируются детерминированно, чтобы
- * демо выглядело одинаково при каждом открытии страницы.
+/* Ценомер — каталог на данных DNS.
+ *
+ * Категории и товары спарсены из публичного каталога dns-shop.ru 2026-12-18.
+ * Для каждого товара реальная цена, рейтинг, число отзывов, характеристики и
+ * ссылка на карточку на сайте DNS (поле price / dnsUrl / source: 'dns').
+ * Предложения Ozon, WB, Техно Склад и Alexpress — демонстрационные: они
+ * детерминированно считаются от реальной цены DNS и помечены demo: true.
  */
 (function () {
   'use strict';
 
+  const PARSED_AT = '2026-12-18';
+  const SOURCE_URL = 'https://www.dns-shop.ru/catalog/';
+
   const STORES = [
-    { id: 'dns', name: 'DNS', short: 'DNS', mark: 'DNS', baseFactor: 0.988, delivery: 'Курьер, завтра', color: '#0b6bff' },
-    { id: 'ozon', name: 'Ozon', short: 'OZON', mark: 'O', baseFactor: 1.000, delivery: 'Пункт выдачи, 1–2 дня', color: '#005bff' },
-    { id: 'wb', name: 'WB', short: 'WB', mark: 'WB', baseFactor: 1.012, delivery: 'ПВЗ, 2–3 дня', color: '#e6007e' },
-    { id: 'tehnosklad', name: 'Техно Склад', short: 'ТС', mark: 'ТС', baseFactor: 1.026, delivery: 'Самовывоз, сегодня', color: '#0e7a69' },
-    { id: 'alexpress', name: 'Alexpress', short: 'A', mark: 'A', baseFactor: 1.004, delivery: 'Доставка, 4–7 дней', color: '#e8481c' }
+    { id: 'dns', name: 'DNS', short: 'DNS', mark: 'DNS', delivery: 'Курьер, завтра', color: '#ff6a13', real: true },
+    { id: 'ozon', name: 'Ozon', short: 'OZON', mark: 'O', delivery: 'Пункт выдачи, 1–2 дня', color: '#005bff', real: false, demoFactor: 1.052 },
+    { id: 'wb', name: 'WB', short: 'WB', mark: 'WB', delivery: 'ПВЗ, 2–3 дня', color: '#e6007e', real: false, demoFactor: 1.081 },
+    { id: 'tehnosklad', name: 'Техно Склад', short: 'ТС', mark: 'ТС', delivery: 'Самовывоз, сегодня', color: '#0e7a69', real: false, demoFactor: 1.104 },
+    { id: 'alexpress', name: 'Alexpress', short: 'A', mark: 'A', delivery: 'Доставка, 4–7 дней', color: '#e8481c', real: false, demoFactor: 1.031 }
   ];
 
   const CATEGORIES = [
-    { slug: 'smartfony', name: 'Смартфоны', icon: 'phone-cat', tint: '#ffe6d4', description: 'Флагманы и доступные модели' },
-    { slug: 'noutbuki', name: 'Ноутбуки', icon: 'laptop', tint: '#e1efff', description: 'Для работы, учёбы и игр' },
-    { slug: 'televizory', name: 'Телевизоры', icon: 'tv', tint: '#e4f3e8', description: '4K, OLED и Smart TV' },
-    { slug: 'naushniki', name: 'Наушники и гарнитура', icon: 'headphones', tint: '#efe5ff', description: 'TWS, полноразмерные, игровые' },
-    { slug: 'komplektuyushchie', name: 'Комплектующие для ПК', icon: 'cpu', tint: '#fff0c7', description: 'Видеокарты, процессоры, память' },
-    { slug: 'monitory', name: 'Мониторы', icon: 'monitor', tint: '#dff4f4', description: 'Для игр, работы и контента' },
-    { slug: 'planshety', name: 'Планшеты', icon: 'tablet', tint: '#ffe3eb', description: 'Для учёбы, кино и творчества' },
-    { slug: 'chasy', name: 'Смарт-часы', icon: 'watch', tint: '#e7e8ff', description: 'Умные часы и фитнес-браслеты' },
-    { slug: 'konsoli', name: 'Игровые консоли', icon: 'gamepad', tint: '#e4f1d9', description: 'PlayStation, Xbox и аксессуары' },
-    { slug: 'bytovaya-tehnika', name: 'Бытовая техника', icon: 'appliance', tint: '#f5e7d6', description: 'Для дома и кухни' }
-  ];
+  {
+    "slug": "smartfony",
+    "name": "Смартфоны",
+    "icon": "phone-cat",
+    "tint": "#e7edff",
+    "description": "Флагманы и доступные модели",
+    "dnsId": "17a8a01d16404e77",
+    "dnsUrl": "https://www.dns-shop.ru/catalog/17a8a01d16404e77/smartfony/",
+    "dnsParent": "Смартфоны и фототехника",
+    "dnsParentUrl": "https://www.dns-shop.ru/catalog/17a890dc16404e77/smartfony-i-fototehnika/"
+  },
+  {
+    "slug": "noutbuki",
+    "name": "Ноутбуки",
+    "icon": "laptop",
+    "tint": "#e4efff",
+    "description": "Для работы, учёбы и игр",
+    "dnsId": "17a892f816404e77",
+    "dnsUrl": "https://www.dns-shop.ru/catalog/17a892f816404e77/noutbuki/",
+    "dnsParent": "ПК, ноутбуки, периферия",
+    "dnsParentUrl": "https://www.dns-shop.ru/catalog/17aa72ab16404e77/pk-noutbuki-periferia/"
+  },
+  {
+    "slug": "televizory",
+    "name": "Телевизоры",
+    "icon": "tv",
+    "tint": "#e1f5ee",
+    "description": "Smart TV и большие диагонали",
+    "dnsId": "17a8ae4916404e77",
+    "dnsUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+    "dnsParent": "ТВ, консоли и аудио",
+    "dnsParentUrl": "https://www.dns-shop.ru/catalog/17a8bfb516404e77/tv-konsoli-i-audio/"
+  },
+  {
+    "slug": "naushniki",
+    "name": "Наушники и гарнитуры",
+    "icon": "headphones",
+    "tint": "#efe8ff",
+    "description": "TWS, полноразмерные и проводные",
+    "dnsId": "17a9ef1716404e77",
+    "dnsUrl": "https://www.dns-shop.ru/catalog/17a9ef1716404e77/nausniki-i-garnitury/",
+    "dnsParent": "ТВ, консоли и аудио",
+    "dnsParentUrl": "https://www.dns-shop.ru/catalog/17a8bfb516404e77/tv-konsoli-i-audio/"
+  },
+  {
+    "slug": "videokarty",
+    "name": "Видеокарты",
+    "icon": "cpu",
+    "tint": "#fff1dd",
+    "description": "Для игр и работы с графикой",
+    "dnsId": "17a89aab16404e77",
+    "dnsUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+    "dnsParent": "Комплектующие для ПК",
+    "dnsParentUrl": "https://www.dns-shop.ru/catalog/17aa522a16404e77/komplektuusie-dla-pk/"
+  },
+  {
+    "slug": "monitory",
+    "name": "Мониторы",
+    "icon": "monitor",
+    "tint": "#dcf3f7",
+    "description": "Для игр, работы и контента",
+    "dnsId": "17a8943716404e77",
+    "dnsUrl": "https://www.dns-shop.ru/catalog/17a8943716404e77/monitory/",
+    "dnsParent": "ПК, ноутбуки, периферия",
+    "dnsParentUrl": "https://www.dns-shop.ru/catalog/17aa72ab16404e77/pk-noutbuki-periferia/"
+  },
+  {
+    "slug": "planshety",
+    "name": "Планшеты",
+    "icon": "tablet",
+    "tint": "#ffe5ef",
+    "description": "Для учёбы, кино и творчества",
+    "dnsId": "17a8a05316404e77",
+    "dnsUrl": "https://www.dns-shop.ru/catalog/17a8a05316404e77/plansety/",
+    "dnsParent": "Смартфоны и фототехника",
+    "dnsParentUrl": "https://www.dns-shop.ru/catalog/17a890dc16404e77/smartfony-i-fototehnika/"
+  },
+  {
+    "slug": "chasy",
+    "name": "Смарт-часы и браслеты",
+    "icon": "watch",
+    "tint": "#e8e9ff",
+    "description": "Часы, фитнес-браслеты и датчики",
+    "dnsId": "251c82c88ed24e77",
+    "dnsUrl": "https://www.dns-shop.ru/catalog/251c82c88ed24e77/smart-casy-i-braslety/",
+    "dnsParent": "Смартфоны и гаджеты",
+    "dnsParentUrl": "https://www.dns-shop.ru/catalog/af47fe7c3bae7fd7/smartfony-i-gadzety/"
+  },
+  {
+    "slug": "konsoli",
+    "name": "Консоли PlayStation",
+    "icon": "gamepad",
+    "tint": "#e8f4db",
+    "description": "Консоли и аксессуары Sony",
+    "dnsId": "17a8978216404e77",
+    "dnsUrl": "https://www.dns-shop.ru/catalog/17a8978216404e77/konsoli-playstation/",
+    "dnsParent": "ТВ, консоли и аудио",
+    "dnsParentUrl": "https://www.dns-shop.ru/catalog/17a8bfb516404e77/tv-konsoli-i-audio/"
+  },
+  {
+    "slug": "roboty-pylesosy",
+    "name": "Роботы-пылесосы",
+    "icon": "vacuum",
+    "tint": "#f2ece2",
+    "description": "Сухая и влажная уборка дома",
+    "dnsId": "17a8face16404e77",
+    "dnsUrl": "https://www.dns-shop.ru/catalog/17a8face16404e77/roboty-pylesosy/",
+    "dnsParent": "Бытовая техника",
+    "dnsParentUrl": "https://www.dns-shop.ru/catalog/17a8e9b716404e77/bytovaa-tehnika/"
+  },
+  {
+    "slug": "routery",
+    "name": "Роутеры Wi-Fi",
+    "icon": "router",
+    "tint": "#e0f0ff",
+    "description": "Wi-Fi 6 и домашняя сеть",
+    "dnsId": "17a8aa1c16404e77",
+    "dnsUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+    "dnsParent": "Сетевое оборудование",
+    "dnsParentUrl": "https://www.dns-shop.ru/catalog/03d800b1b7df14a9/setevoe-oborudovanie/"
+  },
+  {
+    "slug": "kofemashiny",
+    "name": "Кофемашины",
+    "icon": "coffee",
+    "tint": "#f7e8dc",
+    "description": "Автоматические кофемашины для дома",
+    "dnsId": "17a8c93a16404e77",
+    "dnsUrl": "https://www.dns-shop.ru/catalog/17a8c93a16404e77/kofemasiny-avtomaticeskie/",
+    "dnsParent": "Техника для кухни",
+    "dnsParentUrl": "https://www.dns-shop.ru/catalog/e3d826d63bb17fd7/tehnika-dla-kuhni/"
+  }
+];
 
   const PRODUCTS = [
-    {
-      id: 'iphone-15-pro', category: 'smartfony', title: 'Apple iPhone 15 Pro', subtitle: '256 ГБ · Natural Titanium',
-      specs: ['6,1″ Super Retina XDR', 'A17 Pro', '48 Мп'], rating: 4.9, reviews: 1284, basePrice: 89990, hit: true,
-      image: 'assets/img/products/iphone-15-pro.webp', imageFit: 'contain',
-      description: 'Титановый корпус, чип A17 Pro и камера 48 Мп. Компактный флагман, который остаётся актуальным и спустя время.'
-    },
-    {
-      id: 'galaxy-s24-ultra', category: 'smartfony', title: 'Samsung Galaxy S24 Ultra', subtitle: '256 ГБ · Titanium Gray',
-      specs: ['6,8″ QHD+ Dynamic AMOLED', 'Snapdragon 8 Gen 3', '200 Мп'], rating: 4.8, reviews: 964, basePrice: 109990, hit: true,
-      image: 'assets/img/products/galaxy-s24-ultra.webp', imageFit: 'cover',
-      description: 'Большой экран, встроенный S Pen и камера на 200 Мп. Один из самых универсальных Android-флагманов.'
-    },
-    {
-      id: 'xiaomi-14', category: 'smartfony', title: 'Xiaomi 14', subtitle: '256 ГБ · Black',
-      specs: ['6,36″ AMOLED 120 Гц', 'Snapdragon 8 Gen 3', 'Leica 50 Мп'], rating: 4.8, reviews: 731, basePrice: 64990,
-      image: 'assets/img/products/xiaomi-14.webp', imageFit: 'cover',
-      description: 'Компактный флагман с оптикой Leica и быстрой зарядкой 90 Вт. Удачный баланс цены и возможностей.'
-    },
-    {
-      id: 'realme-c35', category: 'smartfony', title: 'realme C35', subtitle: '64 ГБ · Glowing Black',
-      specs: ['6,6″ Full HD+', 'Unisoc T616', '5000 мА·ч'], rating: 4.4, reviews: 214, basePrice: 14990,
-      image: 'assets/img/products/realme-c35.webp', imageFit: 'contain',
-      description: 'Доступный смартфон с крупным экраном и ёмкой батареей. Подойдёт для звонков, мессенджеров и просмотра видео.'
-    },
-    {
-      id: 'macbook-air-15-m4', category: 'noutbuki', title: 'Apple MacBook Air 15 (M4)', subtitle: '16 ГБ · 256 ГБ SSD · Silver',
-      specs: ['15,3″ Liquid Retina', 'Apple M4', 'до 18 часов'], rating: 4.9, reviews: 615, basePrice: 119990, hit: true,
-      image: 'assets/img/products/macbook-air-15-m4.webp', imageFit: 'cover',
-      description: 'Большой и тонкий ноутбук без вентилятора. Хватает зарядки на весь день, а чип M4 легко тянет рабочие задачи.'
-    },
-    {
-      id: 'asus-vivobook-15', category: 'noutbuki', title: 'ASUS Vivobook 15', subtitle: '16 ГБ · 512 ГБ SSD',
-      specs: ['15,6″ Full HD', 'AMD Ryzen 5', '16 ГБ RAM'], rating: 4.6, reviews: 387, basePrice: 54990,
-      image: 'assets/img/products/asus-vivobook-15.webp', imageFit: 'cover',
-      description: 'Практичный ноутбук для учёбы и офиса. Быстрый SSD, достаточный запас памяти и полноценная клавиатура.'
-    },
-    {
-      id: 'huawei-matebook-d16', category: 'noutbuki', title: 'HUAWEI MateBook D 16', subtitle: '16 ГБ · 512 ГБ SSD',
-      specs: ['16″ IPS FullView', 'Intel Core i5', '16:10'], rating: 4.7, reviews: 302, basePrice: 62990,
-      image: 'assets/img/products/huawei-matebook-d16.webp', imageFit: 'cover',
-      description: 'Крупный экран 16:10, тонкие рамки и лёгкий корпус. Удобно работать с таблицами и текстом.'
-    },
-    {
-      id: 'lenovo-yoga-920', category: 'noutbuki', title: 'Lenovo Yoga 920', subtitle: '16 ГБ · 512 ГБ SSD · Touch',
-      specs: ['13,9″ 4K IPS', 'Intel Core i7', '360°‑трансформер'], rating: 4.5, reviews: 254, basePrice: 69990,
-      image: 'assets/img/products/lenovo-yoga-920.webp', imageFit: 'contain',
-      description: 'Тонкий ноутбук-трансформер с сенсорным 4K-экраном и шарниром на 360°. Подходит для работы и творчества.'
-    },
-    {
-      id: 'ipad-air-13-m2', category: 'planshety', title: 'Apple iPad Air 13 (M2)', subtitle: '128 ГБ · Wi‑Fi · Space Gray',
-      specs: ['13″ Liquid Retina', 'Apple M2', 'Apple Pencil Pro'], rating: 4.9, reviews: 541, basePrice: 74990, hit: true,
-      image: 'assets/img/products/ipad-air-13-m2.webp', imageFit: 'cover',
-      description: 'Большой iPad Air с чипом M2. Подходит для рисования, монтажа и работы с документами в дороге.'
-    },
-    {
-      id: 'galaxy-tab-s9', category: 'planshety', title: 'Samsung Galaxy Tab S9', subtitle: '128 ГБ · Wi‑Fi · Graphite',
-      specs: ['11″ Dynamic AMOLED 2X', 'Snapdragon 8 Gen 2', 'S Pen в комплекте'], rating: 4.8, reviews: 366, basePrice: 64990,
-      image: 'assets/img/products/galaxy-tab-s9.webp', imageFit: 'contain',
-      description: 'Яркий AMOLED-экран, защита IP68 и S Pen в комплекте. Отличный планшет для творчества и сериалов.'
-    },
-    {
-      id: 'redmi-pad-pro', category: 'planshety', title: 'Xiaomi Redmi Pad Pro', subtitle: '128 ГБ · Wi‑Fi · Graphite',
-      specs: ['12,1″ 2.5K 120 Гц', 'Snapdragon 7s Gen 2', '10000 мА·ч'], rating: 4.7, reviews: 289, basePrice: 27990,
-      image: 'assets/img/products/redmi-pad-pro.webp', imageFit: 'cover',
-      description: 'Большой экран и батарея на 10 000 мА·ч за разумные деньги. Хороший вариант для учёбы и кино.'
-    },
-    {
-      id: 'huawei-matepad-pro-11', category: 'planshety', title: 'HUAWEI MatePad Pro 11', subtitle: '128 ГБ · Wi‑Fi · Blue',
-      specs: ['11″ OLED 120 Гц', 'Snapdragon 888', 'HarmonyOS'], rating: 4.7, reviews: 214, basePrice: 49990,
-      image: 'assets/img/products/huawei-matepad-pro-11.webp', imageFit: 'cover',
-      description: 'Тонкий планшет с OLED-экраном и поддержкой стилуса. Удобен для заметок и лёгкой работы с графикой.'
-    },
-    {
-      id: 'samsung-qe55q60d', category: 'televizory', title: 'Samsung QE55Q60D', subtitle: '55″ · QLED 4K · Smart TV',
-      specs: ['4K QLED', 'Quantum HDR', 'Tizen OS'], rating: 4.8, reviews: 643, basePrice: 69990, hit: true,
-      image: 'assets/img/products/samsung-qe55q60d.webp', imageFit: 'cover',
-      description: 'QLED-телевизор с яркой картинкой и удобной системой Tizen. Хорошо подходит для светлой гостиной.'
-    },
-    {
-      id: 'lg-oled55c4', category: 'televizory', title: 'LG OLED55C4', subtitle: '55″ · OLED evo 4K · webOS',
-      specs: ['OLED evo', '120 Гц', '4× HDMI 2.1'], rating: 4.9, reviews: 511, basePrice: 119990, hit: true,
-      image: 'assets/img/products/lg-oled55c4.webp', imageFit: 'cover',
-      description: 'Идеальный чёрный, точные цвета и игровые возможности HDMI 2.1. Один из лучших телевизоров для кино и консолей.'
-    },
-    {
-      id: 'hisense-50e7kq', category: 'televizory', title: 'Hisense 50E7KQ', subtitle: '50″ · QLED 4K · VIDAA',
-      specs: ['4K QLED', 'Dolby Vision', '60 Гц'], rating: 4.6, reviews: 327, basePrice: 39990,
-      image: 'assets/img/products/hisense-50e7kq.webp', imageFit: 'cover',
-      description: 'Недорогой QLED с поддержкой Dolby Vision. Достойная картинка за свои деньги для спальни или дачи.'
-    },
-    {
-      id: 'tcl-65c655', category: 'televizory', title: 'TCL 65C655', subtitle: '65″ · QLED 4K · Google TV',
-      specs: ['4K QLED', '144 Гц', 'Google TV'], rating: 4.7, reviews: 401, basePrice: 59990,
-      image: 'assets/img/products/tcl-65c655.webp', imageFit: 'cover',
-      description: 'Большая диагональ, Game Accelerator 144 Гц и Google TV. Хороший выбор для просторной комнаты.'
-    },
-    {
-      id: 'airpods-pro-2', category: 'naushniki', title: 'Apple AirPods Pro 2', subtitle: 'USB‑C · MagSafe‑кейс',
-      specs: ['Активное шумоподавление', 'до 6 часов', 'Pro 2'], rating: 4.9, reviews: 1842, basePrice: 21990, hit: true,
-      image: 'assets/img/products/airpods-pro-2.webp', imageFit: 'contain',
-      description: 'Лучшее шумоподавление в классе TWS, прозрачный режим и удобный кейс с MagSafe. Для iPhone — почти безальтернативный выбор.'
-    },
-    {
-      id: 'jbl-tune-flex', category: 'naushniki', title: 'JBL Tune Flex', subtitle: 'Black · TWS · ANC',
-      specs: ['Активное шумоподавление', 'до 32 часов', 'JBL Pure Bass'], rating: 4.7, reviews: 894, basePrice: 8990, hit: true,
-      image: 'assets/img/products/jbl-tune-flex.webp', imageFit: 'contain',
-      description: 'Беспроводные TWS-наушники с шумоподавлением и фирменным басом JBL. Долгая автономность и компактный зарядный кейс.'
-    },
-    {
-      id: 'airpods-max', category: 'naushniki', title: 'Apple AirPods Max', subtitle: 'Silver · Lightning',
-      specs: ['Адаптивное шумоподавление', 'до 20 часов', 'Пространственное аудио'], rating: 4.7, reviews: 682, basePrice: 44990,
-      image: 'assets/img/products/airpods-max.webp', imageFit: 'contain',
-      description: 'Премиальные полноразмерные наушники Apple. Алюминиевые чашки, плотный бас и глубокое погружение в музыку.'
-    },
-    {
-      id: 'beats-flex', category: 'naushniki', title: 'Beats Flex', subtitle: 'Black · Wireless',
-      specs: ['до 12 часов', 'W1‑чип', 'Магнитные амбушюры'], rating: 4.5, reviews: 713, basePrice: 6990,
-      image: 'assets/img/products/beats-flex.webp', imageFit: 'contain',
-      description: 'Лёгкие беспроводные наушники для спорта и повседневной носки. Быстро подключаются к устройствам Apple.'
-    },
-    {
-      id: 'rtx-4070-super', category: 'komplektuyushchie', title: 'GeForce RTX 4070 SUPER', subtitle: '12 ГБ GDDR6X · OC',
-      specs: ['12 ГБ GDDR6X', 'DLSS 3', 'PCIe 4.0'], rating: 4.9, reviews: 587, basePrice: 64990, hit: true,
-      image: 'assets/img/products/rtx-4070-super.webp', imageFit: 'contain',
-      description: 'Видеокарта для комфортных игр в 1440p с трассировкой лучей. Хороший запас производительности и низкое энергопотребление.'
-    },
-    {
-      id: 'ryzen-7-7800x3d', category: 'komplektuyushchie', title: 'AMD Ryzen 7 7800X3D', subtitle: '8 ядер · AM5',
-      specs: ['8 ядер / 16 потоков', 'до 5,0 ГГц', '3D V‑Cache 96 МБ'], rating: 4.9, reviews: 643, basePrice: 32990, hit: true,
-      image: 'assets/img/products/ryzen-7-7800x3d.webp', imageFit: 'cover',
-      description: 'Один из лучших игровых процессоров: большой кэш 3D V-Cache и умеренное тепловыделение. Требует плату AM5 и охлаждение.'
-    },
-    {
-      id: 'kingston-fury-impact-32', category: 'komplektuyushchie', title: 'Kingston FURY Impact 32 ГБ', subtitle: 'DDR5‑5600 · 2×16 ГБ · SO‑DIMM',
-      specs: ['32 ГБ (2×16)', 'DDR5‑5600', 'CL40'], rating: 4.8, reviews: 274, basePrice: 9990,
-      image: 'assets/img/products/kingston-fury-impact-32.webp', imageFit: 'contain',
-      description: 'Быстрый комплект памяти для ноутбуков и мини‑ПК. Простое обновление без сложной настройки.'
-    },
-    {
-      id: 'samsung-980-pro', category: 'komplektuyushchie', title: 'Samsung 980 PRO 1 ТБ', subtitle: 'NVMe M.2 · PCIe 4.0',
-      specs: ['1 ТБ', 'до 7000 МБ/с', 'M.2 2280'], rating: 4.9, reviews: 812, basePrice: 9990,
-      image: 'assets/img/products/samsung-980-pro.webp', imageFit: 'contain',
-      description: 'Быстрый NVMe-накопитель для системы и игр. Отличная скорость чтения и пятилетняя гарантия.'
-    },
-    {
-      id: 'lg-ultragear-27gp850', category: 'monitory', title: 'LG UltraGear 27GP850', subtitle: '27″ · QHD · 165 Гц',
-      specs: ['27″ Nano IPS', 'QHD 2560×1440', '165 Гц / 1 мс'], rating: 4.8, reviews: 439, basePrice: 34990,
-      image: 'assets/img/products/lg-ultragear-27gp850.webp', imageFit: 'contain',
-      description: 'Быстрый игровой монитор с точной цветопередачей. Подходит и для соревновательных игр, и для работы с фото.'
-    },
-    {
-      id: 'samsung-odyssey-g5', category: 'monitory', title: 'Samsung Odyssey G5 27″', subtitle: 'QHD · 165 Гц · изогнутый',
-      specs: ['27″ VA 1000R', 'QHD 2560×1440', '165 Гц / 1 мс'], rating: 4.6, reviews: 523, basePrice: 24990,
-      image: 'assets/img/products/samsung-odyssey-g5.webp', imageFit: 'contain',
-      description: 'Изогнутый игровой монитор с высокой частотой обновления. Погружает в происходящее и стоит разумных денег.'
-    },
-    {
-      id: 'dell-p2422h', category: 'monitory', title: 'Dell P2422H', subtitle: '23,8″ · Full HD · IPS',
-      specs: ['23,8″ IPS', '1920×1080', 'DisplayPort / HDMI'], rating: 4.7, reviews: 318, basePrice: 19990,
-      image: 'assets/img/products/dell-p2422h.webp', imageFit: 'contain',
-      description: 'Офисный монитор с регулируемой подставкой и комфортным покрытием экрана. Надёжный вариант для работы.'
-    },
-    {
-      id: 'msi-g272qpf', category: 'monitory', title: 'MSI G272QPF', subtitle: '27″ · QHD · 170 Гц',
-      specs: ['27″ Rapid IPS', 'QHD 2560×1440', '170 Гц / 1 мс'], rating: 4.7, reviews: 287, basePrice: 27990,
-      image: 'assets/img/products/msi-g272qpf.webp', imageFit: 'contain',
-      description: 'Игровой монитор с быстрой IPS-матрицей и тонкими рамками. Хороший баланс цены и характеристик.'
-    },
-    {
-      id: 'apple-watch-s9', category: 'chasy', title: 'Apple Watch Series 9', subtitle: '41 мм · Aluminium · Midnight',
-      specs: ['Always‑On Retina', 'ECG и пульсометр', 'до 18 часов'], rating: 4.8, reviews: 716, basePrice: 32990, hit: true,
-      image: 'assets/img/products/apple-watch-s9.webp', imageFit: 'contain',
-      description: 'Умные часы с ярким экраном, датчиком ЭКГ и удобной интеграцией с iPhone. Отличный помощник для спорта и здоровья.'
-    },
-    {
-      id: 'garmin-forerunner-165', category: 'chasy', title: 'Garmin Forerunner 165', subtitle: 'Black · 43 мм',
-      specs: ['AMOLED-экран', 'GPS', 'до 11 дней'], rating: 4.7, reviews: 291, basePrice: 24990,
-      image: 'assets/img/products/garmin-forerunner-165.webp', imageFit: 'contain',
-      description: 'Беговые часы с GPS и ярким AMOLED-экраном. Долгая автономность и подробная статистика тренировок.'
-    },
-    {
-      id: 'xiaomi-band-8', category: 'chasy', title: 'Xiaomi Smart Band 8', subtitle: 'Black · 1,62″ AMOLED',
-      specs: ['1,62″ AMOLED', 'до 16 дней', '100+ режимов'], rating: 4.7, reviews: 951, basePrice: 3490,
-      image: 'assets/img/products/xiaomi-band-8.webp', imageFit: 'contain',
-      description: 'Лёгкий фитнес-браслет с ярким экраном и долгой автономностью. Следит за сном, пульсом и активностью.'
-    },
-    {
-      id: 'apple-watch-ultra-2', category: 'chasy', title: 'Apple Watch Ultra 2', subtitle: '49 мм · Titanium · GPS + Cellular',
-      specs: ['Always‑On Retina', 'Титановый корпус', 'до 36 часов'], rating: 4.8, reviews: 281, basePrice: 79990, hit: true,
-      image: 'assets/img/products/apple-watch-ultra-2.webp', imageFit: 'cover',
-      description: 'Большие защищённые часы для спорта и путешествий. Яркий экран, титановый корпус и увеличенная автономность.'
-    },
-    {
-      id: 'ps5-slim', category: 'konsoli', title: 'Sony PlayStation 5 Slim', subtitle: '1 ТБ · Digital Edition',
-      specs: ['1 ТБ SSD', '4K / 120 Гц', 'DualSense в комплекте'], rating: 4.9, reviews: 1673, basePrice: 59990, hit: true,
-      image: 'assets/img/products/ps5-slim.webp', imageFit: 'contain',
-      description: 'Компактная версия PlayStation 5 с быстрым SSD и поддержкой 4K/120. Огромная библиотека игр и удобный геймпад.'
-    },
-    {
-      id: 'xbox-series-s', category: 'konsoli', title: 'Xbox Series S', subtitle: '512 ГБ · White',
-      specs: ['512 ГБ SSD', '1440p / 120 Гц', 'Quick Resume'], rating: 4.7, reviews: 734, basePrice: 34990,
-      image: 'assets/img/products/xbox-series-s.webp', imageFit: 'contain',
-      description: 'Самая доступная консоль нового поколения. Быстрая загрузка, Game Pass и компактный корпус.'
-    },
-    {
-      id: 'nintendo-switch-oled', category: 'konsoli', title: 'Nintendo Switch OLED', subtitle: '64 ГБ · White',
-      specs: ['7″ OLED-экран', '64 ГБ', 'док-станция в комплекте'], rating: 4.8, reviews: 1094, basePrice: 32990,
-      image: 'assets/img/products/nintendo-switch-oled.webp', imageFit: 'contain',
-      description: 'Гибридная консоль с ярким OLED-экраном. Играйте на телевизоре или в дороге — с одной и той же библиотекой.'
-    },
-    {
-      id: 'dualsense', category: 'konsoli', title: 'Sony DualSense', subtitle: 'White · для PS5 и PC',
-      specs: ['Адаптивные курки', 'Тактильная отдача', 'Встроенный микрофон'], rating: 4.8, reviews: 892, basePrice: 6990,
-      image: 'assets/img/products/dualsense.webp', imageFit: 'contain',
-      description: 'Беспроводной геймпад с адаптивными курками и тактильной отдачей. Раскрывает новые ощущения от игр на PS5.'
-    },
-    {
-      id: 'dyson-v12', category: 'bytovaya-tehnika', title: 'Dyson V12 Detect Slim', subtitle: 'Беспроводной пылесос',
-      specs: ['до 60 минут', 'Лазерная подсветка', '1,5 кг'], rating: 4.8, reviews: 451, basePrice: 49990, hit: true,
-      image: 'assets/img/products/dyson-v12.webp', imageFit: 'cover',
-      description: 'Лёгкий беспроводной пылесос с лазерной подсветкой пыли и умным режимом. Быстро превращается в ручной.'
-    },
-    {
-      id: 'xiaomi-robot-vacuum-s20', category: 'bytovaya-tehnika', title: 'Xiaomi Robot Vacuum S20+', subtitle: 'Робот‑пылесос с влажной уборкой',
-      specs: ['4000 Па', 'Лидар', 'до 180 минут'], rating: 4.7, reviews: 368, basePrice: 29990,
-      image: 'assets/img/products/xiaomi-robot-vacuum-s20.webp', imageFit: 'contain',
-      description: 'Робот-пылесос с влажной уборкой и лидаром. Строит карту квартиры и возвращается на базу для зарядки.'
-    },
-    {
-      id: 'tefal-easy-fry', category: 'bytovaya-tehnika', title: 'Tefal Easy Fry 4,2 л', subtitle: 'Аэрогриль · 1500 Вт',
-      specs: ['4,2 л', '1500 Вт', '8 программ'], rating: 4.6, reviews: 612, basePrice: 9990,
-      image: 'assets/img/products/tefal-easy-fry.webp', imageFit: 'contain',
-      description: 'Аэрогриль для хрустящей еды без лишнего масла. Вместительная корзина и понятное управление.'
-    },
-    {
-      id: 'delonghi-magnifica-s', category: 'bytovaya-tehnika', title: "De'Longhi Magnifica S", subtitle: 'Автоматическая кофемашина',
-      specs: ['15 бар', '2 бункера', 'Капучинатор'], rating: 4.8, reviews: 529, basePrice: 34990,
-      image: 'assets/img/products/delonghi-magnifica-s.webp', imageFit: 'cover',
-      description: 'Автоматическая кофемашина для эспрессо и капучино. Простая настройка помола и удобная система очистки.'
-    }
-  ];
+  {
+    "id": "apple-iphone-15-128-gb-chernyy",
+    "category": "smartfony",
+    "title": "Apple iPhone 15 128 ГБ",
+    "subtitle": "Смартфон · черный",
+    "specs": [
+      "Дисплей: 6.1\", 2556x1179, Super Retina XDR…",
+      "Связь: 3G, 4G, 5G, eSIM, Nano-SIM",
+      "Процессор: Apple A16 Bionic, 6 x 3.46 ГГц"
+    ],
+    "specPairs": [
+      [
+        "Дисплей",
+        "6.1\", 2556x1179, Super Retina XDR, 60 Гц"
+      ],
+      [
+        "Связь",
+        "3G, 4G, 5G, eSIM, Nano-SIM"
+      ],
+      [
+        "Процессор",
+        "Apple A16 Bionic, 6 x 3.46 ГГц"
+      ],
+      [
+        "Память (ОЗУ/ПЗУ)",
+        "6 ГБ / 128 ГБ"
+      ],
+      [
+        "Камера",
+        "48+12 Мп"
+      ]
+    ],
+    "rating": 4.83,
+    "reviews": 4900,
+    "price": 62999,
+    "hit": true,
+    "image": "assets/img/products/apple-iphone-15-128-gb-chernyy.webp",
+    "imageFit": "contain",
+    "description": "Apple iPhone 15 128 ГБ — смартфон из каталога DNS. Дисплей — 6.1\", 2556x1179, Super Retina XDR, 60 Гц; связь — 3G, 4G, 5G, eSIM, Nano-SIM; процессор — Apple A16 Bionic, 6 x 3.46 ГГц; память (озу/пзу) — 6 ГБ / 128 ГБ. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "00eb38374882ed20",
+    "dnsUrl": "https://www.dns-shop.ru/product/00eb38374882ed20/61-smartfon-apple-iphone-15-128-gb-cernyj/",
+    "source": "dns"
+  },
+  {
+    "id": "apple-iphone-17-pro-256-gb-serebristyy",
+    "category": "smartfony",
+    "title": "Apple iPhone 17 Pro 256 ГБ",
+    "subtitle": "Смартфон · серебристый",
+    "specs": [
+      "Дисплей: 6.3\", 2622x1206, Super Retina XDR…",
+      "Связь: 3G, 4G, 5G, eSIM, Nano-SIM",
+      "Процессор: Apple A19 Pro, 6"
+    ],
+    "specPairs": [
+      [
+        "Дисплей",
+        "6.3\", 2622x1206, Super Retina XDR, 120 Гц"
+      ],
+      [
+        "Связь",
+        "3G, 4G, 5G, eSIM, Nano-SIM"
+      ],
+      [
+        "Процессор",
+        "Apple A19 Pro, 6"
+      ],
+      [
+        "Память (ОЗУ/ПЗУ)",
+        "12 ГБ / 256 ГБ"
+      ],
+      [
+        "Камера",
+        "48+48+48 Мп"
+      ]
+    ],
+    "rating": 4.87,
+    "reviews": 2000,
+    "price": 125999,
+    "hit": false,
+    "image": "assets/img/products/apple-iphone-17-pro-256-gb-serebristyy.webp",
+    "imageFit": "contain",
+    "description": "Apple iPhone 17 Pro 256 ГБ — смартфон из каталога DNS. Дисплей — 6.3\", 2622x1206, Super Retina XDR, 120 Гц; связь — 3G, 4G, 5G, eSIM, Nano-SIM; процессор — Apple A19 Pro, 6; память (озу/пзу) — 12 ГБ / 256 ГБ. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "00e7b4058dd4d0a4",
+    "dnsUrl": "https://www.dns-shop.ru/product/00e7b4058dd4d0a4/63-smartfon-apple-iphone-17-pro-256-gb-serebristyj/",
+    "source": "dns"
+  },
+  {
+    "id": "apple-iphone-17-256-gb-chernyy",
+    "category": "smartfony",
+    "title": "Apple iPhone 17 256 ГБ",
+    "subtitle": "Смартфон · черный",
+    "specs": [
+      "Дисплей: 6.3\", 2622x1206, Super Retina XDR…",
+      "Связь: 3G, 4G, 5G, eSIM, Nano-SIM",
+      "Процессор: Apple A19, 6"
+    ],
+    "specPairs": [
+      [
+        "Дисплей",
+        "6.3\", 2622x1206, Super Retina XDR, 120 Гц"
+      ],
+      [
+        "Связь",
+        "3G, 4G, 5G, eSIM, Nano-SIM"
+      ],
+      [
+        "Процессор",
+        "Apple A19, 6"
+      ],
+      [
+        "Память (ОЗУ/ПЗУ)",
+        "8 ГБ / 256 ГБ"
+      ],
+      [
+        "Камера",
+        "48+48 Мп"
+      ]
+    ],
+    "rating": 4.89,
+    "reviews": 1900,
+    "price": 91999,
+    "hit": false,
+    "image": "assets/img/products/apple-iphone-17-256-gb-chernyy.webp",
+    "imageFit": "contain",
+    "description": "Apple iPhone 17 256 ГБ — смартфон из каталога DNS. Дисплей — 6.3\", 2622x1206, Super Retina XDR, 120 Гц; связь — 3G, 4G, 5G, eSIM, Nano-SIM; процессор — Apple A19, 6; память (озу/пзу) — 8 ГБ / 256 ГБ. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "adda8fcf8dd3d0a4",
+    "dnsUrl": "https://www.dns-shop.ru/product/adda8fcf8dd3d0a4/63-smartfon-apple-iphone-17-256-gb-cernyj/",
+    "source": "dns"
+  },
+  {
+    "id": "xiaomi-redmi-note-15-pro-256-gb-chernyy",
+    "category": "smartfony",
+    "title": "Xiaomi REDMI Note 15 Pro 256 ГБ",
+    "subtitle": "Смартфон · черный",
+    "specs": [
+      "Дисплей: 6.77\", 2392x1080, AMOLED, 120 Гц",
+      "Связь: 3G, 4G, Nano-SIM",
+      "Процессор: MediaTek Helio G200 Ultra…"
+    ],
+    "specPairs": [
+      [
+        "Дисплей",
+        "6.77\", 2392x1080, AMOLED, 120 Гц"
+      ],
+      [
+        "Связь",
+        "3G, 4G, Nano-SIM"
+      ],
+      [
+        "Процессор",
+        "MediaTek Helio G200 Ultra, 8 x 2.2 ГГц"
+      ],
+      [
+        "Память (ОЗУ/ПЗУ)",
+        "8 ГБ / 256 ГБ"
+      ],
+      [
+        "Камера",
+        "200+8 Мп"
+      ]
+    ],
+    "rating": 4.77,
+    "reviews": 623,
+    "price": 26999,
+    "hit": false,
+    "image": "assets/img/products/xiaomi-redmi-note-15-pro-256-gb-chernyy.webp",
+    "imageFit": "contain",
+    "description": "Xiaomi REDMI Note 15 Pro 256 ГБ — смартфон из каталога DNS. Дисплей — 6.77\", 2392x1080, AMOLED, 120 Гц; связь — 3G, 4G, Nano-SIM; процессор — MediaTek Helio G200 Ultra, 8 x 2.2 ГГц; память (озу/пзу) — 8 ГБ / 256 ГБ. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "2ef73d11b3b7d21a",
+    "dnsUrl": "https://www.dns-shop.ru/product/2ef73d11b3b7d21a/677-smartfon-xiaomi-redmi-note-15-pro-256-gb-cernyj/",
+    "source": "dns"
+  },
+  {
+    "id": "honor-magicbook-x16-amd-2025-seryy",
+    "category": "noutbuki",
+    "title": "HONOR MagicBook X16 AMD 2025",
+    "subtitle": "Ноутбук · серый",
+    "specs": [
+      "Процессор: AMD Ryzen 5 6600H (6 x 3.3 ГГц)",
+      "Память: ОЗУ/16 ГБ, SSD/512 ГБ",
+      "ОС: без ОС"
+    ],
+    "specPairs": [
+      [
+        "Процессор",
+        "AMD Ryzen 5 6600H (6 x 3.3 ГГц)"
+      ],
+      [
+        "Память",
+        "ОЗУ/16 ГБ, SSD/512 ГБ"
+      ],
+      [
+        "ОС",
+        "без ОС"
+      ],
+      [
+        "Экран",
+        "16\" (1920x1200) IPS"
+      ],
+      [
+        "Емкость аккумулятора",
+        "42 Вт*ч"
+      ]
+    ],
+    "rating": 4.82,
+    "reviews": 1500,
+    "price": 69999,
+    "hit": true,
+    "image": "assets/img/products/honor-magicbook-x16-amd-2025-seryy.webp",
+    "imageFit": "contain",
+    "description": "HONOR MagicBook X16 AMD 2025 — ноутбук из каталога DNS. Процессор — AMD Ryzen 5 6600H (6 x 3.3 ГГц); память — ОЗУ/16 ГБ, SSD/512 ГБ; ос — без ОС; экран — 16\" (1920x1200) IPS. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "3497d8af5554d582",
+    "dnsUrl": "https://www.dns-shop.ru/product/3497d8af5554d582/16-noutbuk-honor-magicbook-x16-amd-2025-seryj/",
+    "source": "dns"
+  },
+  {
+    "id": "honor-magicbook-x16-2025-seryy",
+    "category": "noutbuki",
+    "title": "HONOR MagicBook X16 2025",
+    "subtitle": "Ноутбук · серый",
+    "specs": [
+      "Процессор: Intel Core i5-13420H (4 x 2.1 ГГц…",
+      "Память: ОЗУ/16 ГБ, SSD/512 ГБ",
+      "ОС: Windows 11 Home"
+    ],
+    "specPairs": [
+      [
+        "Процессор",
+        "Intel Core i5-13420H (4 x 2.1 ГГц + 4 x 1.5 ГГц)"
+      ],
+      [
+        "Память",
+        "ОЗУ/16 ГБ, SSD/512 ГБ"
+      ],
+      [
+        "ОС",
+        "Windows 11 Home"
+      ],
+      [
+        "Экран",
+        "16\" (1920x1200) IPS"
+      ],
+      [
+        "Емкость аккумулятора",
+        "42 Вт*ч"
+      ]
+    ],
+    "rating": 4.82,
+    "reviews": 867,
+    "price": 94999,
+    "hit": false,
+    "image": "assets/img/products/honor-magicbook-x16-2025-seryy.webp",
+    "imageFit": "contain",
+    "description": "HONOR MagicBook X16 2025 — ноутбук из каталога DNS. Процессор — Intel Core i5-13420H (4 x 2.1 ГГц + 4 x 1.5 ГГц); память — ОЗУ/16 ГБ, SSD/512 ГБ; ос — Windows 11 Home; экран — 16\" (1920x1200) IPS. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "caa518a7b05ed9cb",
+    "dnsUrl": "https://www.dns-shop.ru/product/caa518a7b05ed9cb/16-noutbuk-honor-magicbook-x16-2025-seryj/",
+    "source": "dns"
+  },
+  {
+    "id": "msi-katana-17-b13ucr-1491xru-chernyy",
+    "category": "noutbuki",
+    "title": "MSI Katana 17 B13UCR-1491XRU",
+    "subtitle": "Ноутбук · черный",
+    "specs": [
+      "Процессор: Intel Core i5-13420H (4 x 2.1 ГГц…",
+      "Память: ОЗУ/16 ГБ, SSD/512 ГБ",
+      "Видеокарта: GeForce RTX 3050 для ноутбуков /…"
+    ],
+    "specPairs": [
+      [
+        "Процессор",
+        "Intel Core i5-13420H (4 x 2.1 ГГц + 4 x 1.5 ГГц)"
+      ],
+      [
+        "Память",
+        "ОЗУ/16 ГБ, SSD/512 ГБ"
+      ],
+      [
+        "Видеокарта",
+        "GeForce RTX 3050 для ноутбуков / 4 ГБ"
+      ],
+      [
+        "ОС",
+        "без ОС"
+      ],
+      [
+        "Экран",
+        "17.3\" (1920x1080) IPS"
+      ]
+    ],
+    "rating": 4.86,
+    "reviews": 155,
+    "price": 109999,
+    "hit": false,
+    "image": "assets/img/products/msi-katana-17-b13ucr-1491xru-chernyy.webp",
+    "imageFit": "contain",
+    "description": "MSI Katana 17 B13UCR-1491XRU — ноутбук из каталога DNS. Процессор — Intel Core i5-13420H (4 x 2.1 ГГц + 4 x 1.5 ГГц); память — ОЗУ/16 ГБ, SSD/512 ГБ; видеокарта — GeForce RTX 3050 для ноутбуков / 4 ГБ; ос — без ОС. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "d4645ddc676dd582",
+    "dnsUrl": "https://www.dns-shop.ru/product/d4645ddc676dd582/173-noutbuk-msi-katana-17-b13ucr-1491xru-cernyj/",
+    "source": "dns"
+  },
+  {
+    "id": "infinix-xbook-b15-bl51a7h-seryy",
+    "category": "noutbuki",
+    "title": "Infinix XBOOK B15 BL51A7H",
+    "subtitle": "Ноутбук · серый",
+    "specs": [
+      "Процессор: AMD Ryzen 5 7535HS (6 x 3.3 ГГц)",
+      "Память: ОЗУ/16 ГБ, SSD/512 ГБ",
+      "ОС: без ОС"
+    ],
+    "specPairs": [
+      [
+        "Процессор",
+        "AMD Ryzen 5 7535HS (6 x 3.3 ГГц)"
+      ],
+      [
+        "Память",
+        "ОЗУ/16 ГБ, SSD/512 ГБ"
+      ],
+      [
+        "ОС",
+        "без ОС"
+      ],
+      [
+        "Экран",
+        "15.6\" (1920x1080) IPS"
+      ],
+      [
+        "Емкость аккумулятора",
+        "50 Вт*ч"
+      ]
+    ],
+    "rating": 4.72,
+    "reviews": 128,
+    "price": 57999,
+    "hit": false,
+    "image": "assets/img/products/infinix-xbook-b15-bl51a7h-seryy.webp",
+    "imageFit": "contain",
+    "description": "Infinix XBOOK B15 BL51A7H — ноутбук из каталога DNS. Процессор — AMD Ryzen 5 7535HS (6 x 3.3 ГГц); память — ОЗУ/16 ГБ, SSD/512 ГБ; ос — без ОС; экран — 15.6\" (1920x1080) IPS. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "e6362a481779d582",
+    "dnsUrl": "https://www.dns-shop.ru/product/e6362a481779d582/156-noutbuk-infinix-xbook-b15-bl51a7h-seryj/",
+    "source": "dns"
+  },
+  {
+    "id": "televizor-aceline-32fen2-chernyy",
+    "category": "televizory",
+    "title": "Aceline 32FEN2",
+    "subtitle": "Телевизор · черный · 81 см диагональ",
+    "specs": [
+      "Экран: 32\", FullHD, 1920x1080",
+      "Тип подсветки LED: Direct LED",
+      "Частота обновления экрана: 60 Гц"
+    ],
+    "specPairs": [
+      [
+        "Экран",
+        "32\", FullHD, 1920x1080"
+      ],
+      [
+        "Тип подсветки LED",
+        "Direct LED"
+      ],
+      [
+        "Частота обновления экрана",
+        "60 Гц"
+      ],
+      [
+        "Размер VESA",
+        "100 x 100"
+      ],
+      [
+        "С подставкой",
+        "719 мм х456 мм x150.5 мм"
+      ]
+    ],
+    "rating": 4.69,
+    "reviews": 5300,
+    "price": 10999,
+    "hit": true,
+    "image": "assets/img/products/televizor-aceline-32fen2-chernyy.webp",
+    "imageFit": "contain",
+    "description": "Aceline 32FEN2 — телевизор из каталога DNS. Экран — 32\", FullHD, 1920x1080; тип подсветки led — Direct LED; частота обновления экрана — 60 Гц; размер vesa — 100 x 100. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "3b07a22ef159d582",
+    "dnsUrl": "https://www.dns-shop.ru/product/3b07a22ef159d582/32-81-sm-televizor-aceline-32fen2-cernyj/",
+    "source": "dns"
+  },
+  {
+    "id": "televizor-xiaomi-tv-a-pro-43-2026-seryy",
+    "category": "televizory",
+    "title": "Xiaomi TV A Pro 43 2026",
+    "subtitle": "Телевизор · серый · 109 см диагональ",
+    "specs": [
+      "Экран: 43\", 4K UltraHD, 3840x2160, QLED",
+      "Тип подсветки LED: Direct LED",
+      "Частота обновления экрана: 60 Гц"
+    ],
+    "specPairs": [
+      [
+        "Экран",
+        "43\", 4K UltraHD, 3840x2160, QLED"
+      ],
+      [
+        "Тип подсветки LED",
+        "Direct LED"
+      ],
+      [
+        "Частота обновления экрана",
+        "60 Гц"
+      ],
+      [
+        "ОС",
+        "Android TV"
+      ],
+      [
+        "Память",
+        "оперативная 2 Гб, постоянная 8 Гб"
+      ]
+    ],
+    "rating": 4.66,
+    "reviews": 3500,
+    "price": 29999,
+    "hit": false,
+    "image": "assets/img/products/televizor-xiaomi-tv-a-pro-43-2026-seryy.webp",
+    "imageFit": "contain",
+    "description": "Xiaomi TV A Pro 43 2026 — телевизор из каталога DNS. Экран — 43\", 4K UltraHD, 3840x2160, QLED; тип подсветки led — Direct LED; частота обновления экрана — 60 Гц; ос — Android TV. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "eaf4f0de9d9ad9cb",
+    "dnsUrl": "https://www.dns-shop.ru/product/eaf4f0de9d9ad9cb/43-109-sm-televizor-xiaomi-tv-a-pro-43-2026-seryj/",
+    "source": "dns"
+  },
+  {
+    "id": "televizor-tcl-43p7l-chernyy",
+    "category": "televizory",
+    "title": "TCL 43P7L",
+    "subtitle": "Телевизор · черный · 108 см диагональ",
+    "specs": [
+      "Экран: 43\", 4K UltraHD, 3840x2160, QLED",
+      "Тип подсветки LED: Direct LED",
+      "Частота обновления экрана: 60 Гц"
+    ],
+    "specPairs": [
+      [
+        "Экран",
+        "43\", 4K UltraHD, 3840x2160, QLED"
+      ],
+      [
+        "Тип подсветки LED",
+        "Direct LED"
+      ],
+      [
+        "Частота обновления экрана",
+        "60 Гц"
+      ],
+      [
+        "ОС",
+        "Google TV"
+      ],
+      [
+        "Память",
+        "оперативная 2 Гб, постоянная 16 Гб"
+      ]
+    ],
+    "rating": 4.78,
+    "reviews": 335,
+    "price": 33499,
+    "hit": false,
+    "image": "assets/img/products/televizor-tcl-43p7l-chernyy.webp",
+    "imageFit": "contain",
+    "description": "TCL 43P7L — телевизор из каталога DNS. Экран — 43\", 4K UltraHD, 3840x2160, QLED; тип подсветки led — Direct LED; частота обновления экрана — 60 Гц; ос — Google TV. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "82c2cfd0b2d38b3e",
+    "dnsUrl": "https://www.dns-shop.ru/product/82c2cfd0b2d38b3e/43-108-sm-televizor-tcl-43p7l-cernyj/",
+    "source": "dns"
+  },
+  {
+    "id": "televizor-hisense-43e7s-chernyy",
+    "category": "televizory",
+    "title": "Hisense 43E7S",
+    "subtitle": "Телевизор · черный · 108 см диагональ",
+    "specs": [
+      "Экран: 43\", 4K UltraHD, 3840x2160, QLED",
+      "Тип подсветки LED: Direct LED",
+      "Частота обновления экрана: 60 Гц"
+    ],
+    "specPairs": [
+      [
+        "Экран",
+        "43\", 4K UltraHD, 3840x2160, QLED"
+      ],
+      [
+        "Тип подсветки LED",
+        "Direct LED"
+      ],
+      [
+        "Частота обновления экрана",
+        "60 Гц"
+      ],
+      [
+        "ОС",
+        "HomeOS"
+      ],
+      [
+        "Размер VESA",
+        "200 x 300"
+      ]
+    ],
+    "rating": 4.75,
+    "reviews": 211,
+    "price": 31999,
+    "hit": false,
+    "image": "assets/img/products/televizor-hisense-43e7s-chernyy.webp",
+    "imageFit": "contain",
+    "description": "Hisense 43E7S — телевизор из каталога DNS. Экран — 43\", 4K UltraHD, 3840x2160, QLED; тип подсветки led — Direct LED; частота обновления экрана — 60 Гц; ос — HomeOS. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "717a77a32fd5b64f",
+    "dnsUrl": "https://www.dns-shop.ru/product/717a77a32fd5b64f/43-108-sm-televizor-hisense-43e7s-cernyj/",
+    "source": "dns"
+  },
+  {
+    "id": "xiaomi-redmi-buds-6-play-chernyy-2024",
+    "category": "naushniki",
+    "title": "Xiaomi Redmi Buds 6 Play черный 2024",
+    "subtitle": "TWS-наушники",
+    "specs": [
+      "Тип конструкции: внутриканальные",
+      "Тип соединения: Bluetooth 5.4",
+      "Время работы: до 7.5 ч"
+    ],
+    "specPairs": [
+      [
+        "Тип конструкции",
+        "внутриканальные"
+      ],
+      [
+        "Тип соединения",
+        "Bluetooth 5.4"
+      ],
+      [
+        "Время работы",
+        "до 7.5 ч"
+      ],
+      [
+        "Степень пылевлагозащиты",
+        "IPX4"
+      ],
+      [
+        "Диапазон частот",
+        "20 Гц - 20000 Гц"
+      ]
+    ],
+    "rating": 4.7,
+    "reviews": 5500,
+    "price": 999,
+    "hit": true,
+    "image": "assets/img/products/xiaomi-redmi-buds-6-play-chernyy-2024.webp",
+    "imageFit": "contain",
+    "description": "Xiaomi Redmi Buds 6 Play черный 2024 — tws-наушники из каталога DNS. Тип конструкции — внутриканальные; тип соединения — Bluetooth 5.4; время работы — до 7.5 ч; степень пылевлагозащиты — IPX4. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "9cf5663a5ab5d21a",
+    "dnsUrl": "https://www.dns-shop.ru/product/9cf5663a5ab5d21a/nausniki-tws-xiaomi-redmi-buds-6-play-cernyj-2024/",
+    "source": "dns"
+  },
+  {
+    "id": "apple-earpods-belyy-2023",
+    "category": "naushniki",
+    "title": "Apple EarPods (Type-C) белый 2023",
+    "subtitle": "Проводные наушники",
+    "specs": [
+      "Тип конструкции: вкладыши",
+      "Тип соединения: проводной, кабель 1.2 м",
+      "Диапазон частот: 20 Гц - 20000 Гц"
+    ],
+    "specPairs": [
+      [
+        "Тип конструкции",
+        "вкладыши"
+      ],
+      [
+        "Тип соединения",
+        "проводной, кабель 1.2 м"
+      ],
+      [
+        "Диапазон частот",
+        "20 Гц - 20000 Гц"
+      ],
+      [
+        "Сопротивление",
+        "16Ω"
+      ]
+    ],
+    "rating": 4.85,
+    "reviews": 2000,
+    "price": 3199,
+    "hit": false,
+    "image": "assets/img/products/apple-earpods-belyy-2023.webp",
+    "imageFit": "contain",
+    "description": "Apple EarPods (Type-C) белый 2023 — проводные наушники из каталога DNS. Тип конструкции — вкладыши; тип соединения — проводной, кабель 1.2 м; диапазон частот — 20 Гц - 20000 Гц; сопротивление — 16Ω. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "b061094a7fc8d9cb",
+    "dnsUrl": "https://www.dns-shop.ru/product/b061094a7fc8d9cb/provodnye-nausniki-apple-earpods-type-c-belyj-2023/",
+    "source": "dns"
+  },
+  {
+    "id": "apple-airpods-pro-3-belyy-2025",
+    "category": "naushniki",
+    "title": "Apple AirPods Pro 3 белый 2025",
+    "subtitle": "TWS-наушники",
+    "specs": [
+      "Тип конструкции: внутриканальные",
+      "Тип соединения: Bluetooth 5.3",
+      "Активное шумоподавление: есть"
+    ],
+    "specPairs": [
+      [
+        "Тип конструкции",
+        "внутриканальные"
+      ],
+      [
+        "Тип соединения",
+        "Bluetooth 5.3"
+      ],
+      [
+        "Активное шумоподавление",
+        "есть"
+      ],
+      [
+        "Время работы",
+        "до 10 ч"
+      ],
+      [
+        "Степень пылевлагозащиты",
+        "IP57"
+      ]
+    ],
+    "rating": 4.91,
+    "reviews": 1000,
+    "price": 23999,
+    "hit": false,
+    "image": "assets/img/products/apple-airpods-pro-3-belyy-2025.webp",
+    "imageFit": "contain",
+    "description": "Apple AirPods Pro 3 белый 2025 — tws-наушники из каталога DNS. Тип конструкции — внутриканальные; тип соединения — Bluetooth 5.3; активное шумоподавление — есть; время работы — до 10 ч. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "2c503f088dfdd21a",
+    "dnsUrl": "https://www.dns-shop.ru/product/2c503f088dfdd21a/nausniki-tws-apple-airpods-pro-3-belyj-2025/",
+    "source": "dns"
+  },
+  {
+    "id": "xiaomi-redmi-buds-8-lite-chernyy-2025",
+    "category": "naushniki",
+    "title": "Xiaomi Redmi Buds 8 Lite черный 2025",
+    "subtitle": "TWS-наушники",
+    "specs": [
+      "Тип конструкции: внутриканальные",
+      "Тип соединения: Bluetooth 5.4",
+      "Активное шумоподавление: есть"
+    ],
+    "specPairs": [
+      [
+        "Тип конструкции",
+        "внутриканальные"
+      ],
+      [
+        "Тип соединения",
+        "Bluetooth 5.4"
+      ],
+      [
+        "Активное шумоподавление",
+        "есть"
+      ],
+      [
+        "Время работы",
+        "до 8 ч"
+      ],
+      [
+        "Степень пылевлагозащиты",
+        "IP54"
+      ]
+    ],
+    "rating": 4.75,
+    "reviews": 983,
+    "price": 2150,
+    "hit": false,
+    "image": "assets/img/products/xiaomi-redmi-buds-8-lite-chernyy-2025.webp",
+    "imageFit": "contain",
+    "description": "Xiaomi Redmi Buds 8 Lite черный 2025 — tws-наушники из каталога DNS. Тип конструкции — внутриканальные; тип соединения — Bluetooth 5.4; активное шумоподавление — есть; время работы — до 8 ч. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "510b3643ce98d9cb",
+    "dnsUrl": "https://www.dns-shop.ru/product/510b3643ce98d9cb/nausniki-tws-xiaomi-redmi-buds-8-lite-cernyj-2025/",
+    "source": "dns"
+  },
+  {
+    "id": "palit-geforce-rtx-5060-dual",
+    "category": "videokarty",
+    "title": "Palit GeForce RTX 5060 Dual",
+    "subtitle": "Видеокарта · NE75060019P1-GB2063D",
+    "specs": [
+      "Интерфейс: PCIe 5.0",
+      "Видеопамять: 8 ГБ GDDR7",
+      "Шина памяти: 128 бит"
+    ],
+    "specPairs": [
+      [
+        "Интерфейс",
+        "PCIe 5.0"
+      ],
+      [
+        "Видеопамять",
+        "8 ГБ GDDR7"
+      ],
+      [
+        "Шина памяти",
+        "128 бит"
+      ],
+      [
+        "Видеоразъемы",
+        "3 x DisplayPort, HDMI"
+      ]
+    ],
+    "rating": 4.88,
+    "reviews": 2500,
+    "price": 70999,
+    "hit": true,
+    "image": "assets/img/products/palit-geforce-rtx-5060-dual.webp",
+    "imageFit": "contain",
+    "description": "Palit GeForce RTX 5060 Dual — видеокарта из каталога DNS. Интерфейс — PCIe 5.0; видеопамять — 8 ГБ GDDR7; шина памяти — 128 бит; видеоразъемы — 3 x DisplayPort, HDMI. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "701949711f27d9cb",
+    "dnsUrl": "https://www.dns-shop.ru/product/701949711f27d9cb/videokarta-palit-geforce-rtx-5060-dual-ne75060019p1-gb2063d/",
+    "source": "dns"
+  },
+  {
+    "id": "msi-geforce-rtx-3060-ventus-2x-oc",
+    "category": "videokarty",
+    "title": "MSI GeForce RTX 3060 VENTUS 2X OC (LHR)",
+    "subtitle": "Видеокарта · RTX 3060 VENTUS 2X 12G OC",
+    "specs": [
+      "Интерфейс: PCIe 4.0",
+      "Видеопамять: 12 ГБ GDDR6",
+      "Шина памяти: 192 бит"
+    ],
+    "specPairs": [
+      [
+        "Интерфейс",
+        "PCIe 4.0"
+      ],
+      [
+        "Видеопамять",
+        "12 ГБ GDDR6"
+      ],
+      [
+        "Шина памяти",
+        "192 бит"
+      ],
+      [
+        "Видеоразъемы",
+        "3 x DisplayPort, HDMI"
+      ]
+    ],
+    "rating": 4.87,
+    "reviews": 1600,
+    "price": 54999,
+    "hit": false,
+    "image": "assets/img/products/msi-geforce-rtx-3060-ventus-2x-oc.webp",
+    "imageFit": "contain",
+    "description": "MSI GeForce RTX 3060 VENTUS 2X OC (LHR) — видеокарта из каталога DNS. Интерфейс — PCIe 4.0; видеопамять — 12 ГБ GDDR6; шина памяти — 192 бит; видеоразъемы — 3 x DisplayPort, HDMI. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "55cc9b9165b71b80",
+    "dnsUrl": "https://www.dns-shop.ru/product/55cc9b9165b71b80/videokarta-msi-geforce-rtx-3060-ventus-2x-oc-lhr-rtx-3060-ventus-2x-12g-oc/",
+    "source": "dns"
+  },
+  {
+    "id": "msi-geforce-rtx-5060-ventus-2x-oc",
+    "category": "videokarty",
+    "title": "MSI GeForce RTX 5060 VENTUS 2X OC",
+    "subtitle": "Видеокарта · RTX 5060 8G VENTUS 2X OC",
+    "specs": [
+      "Интерфейс: PCIe 5.0",
+      "Видеопамять: 8 ГБ GDDR7",
+      "Шина памяти: 128 бит"
+    ],
+    "specPairs": [
+      [
+        "Интерфейс",
+        "PCIe 5.0"
+      ],
+      [
+        "Видеопамять",
+        "8 ГБ GDDR7"
+      ],
+      [
+        "Шина памяти",
+        "128 бит"
+      ],
+      [
+        "Видеоразъемы",
+        "3 x DisplayPort, HDMI"
+      ]
+    ],
+    "rating": 4.86,
+    "reviews": 1400,
+    "price": 70999,
+    "hit": false,
+    "image": "assets/img/products/msi-geforce-rtx-5060-ventus-2x-oc.webp",
+    "imageFit": "contain",
+    "description": "MSI GeForce RTX 5060 VENTUS 2X OC — видеокарта из каталога DNS. Интерфейс — PCIe 5.0; видеопамять — 8 ГБ GDDR7; шина памяти — 128 бит; видеоразъемы — 3 x DisplayPort, HDMI. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "1ae78cdd169ed9cb",
+    "dnsUrl": "https://www.dns-shop.ru/product/1ae78cdd169ed9cb/videokarta-msi-geforce-rtx-5060-ventus-2x-oc-rtx-5060-8g-ventus-2x-oc/",
+    "source": "dns"
+  },
+  {
+    "id": "gigabyte-geforce-rtx-5060-windforce-max-oc",
+    "category": "videokarty",
+    "title": "GIGABYTE GeForce RTX 5060 WINDFORCE MAX OC",
+    "subtitle": "Видеокарта · GV-N5060WF2MAX OC-8GD",
+    "specs": [
+      "Интерфейс: PCIe 5.0",
+      "Видеопамять: 8 ГБ GDDR7",
+      "Шина памяти: 128 бит"
+    ],
+    "specPairs": [
+      [
+        "Интерфейс",
+        "PCIe 5.0"
+      ],
+      [
+        "Видеопамять",
+        "8 ГБ GDDR7"
+      ],
+      [
+        "Шина памяти",
+        "128 бит"
+      ],
+      [
+        "Видеоразъемы",
+        "3 x DisplayPort, HDMI"
+      ]
+    ],
+    "rating": 4.88,
+    "reviews": 740,
+    "price": 69999,
+    "hit": false,
+    "image": "assets/img/products/gigabyte-geforce-rtx-5060-windforce-max-oc.webp",
+    "imageFit": "contain",
+    "description": "GIGABYTE GeForce RTX 5060 WINDFORCE MAX OC — видеокарта из каталога DNS. Интерфейс — PCIe 5.0; видеопамять — 8 ГБ GDDR7; шина памяти — 128 бит; видеоразъемы — 3 x DisplayPort, HDMI. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "e8a9342d587fd582",
+    "dnsUrl": "https://www.dns-shop.ru/product/e8a9342d587fd582/videokarta-gigabyte-geforce-rtx-5060-windforce-max-oc-gv-n5060wf2max-oc-8gd/",
+    "source": "dns"
+  },
+  {
+    "id": "ardor-gaming-infinity-pro-aq27h1-chernyy",
+    "category": "monitory",
+    "title": "ARDOR GAMING INFINITY PRO AQ27H1",
+    "subtitle": "Монитор · черный",
+    "specs": [
+      "Диагональ: 27\"",
+      "Разрешение экрана: 2560x1440",
+      "Частота обновления экрана: 200 Гц"
+    ],
+    "specPairs": [
+      [
+        "Диагональ",
+        "27\""
+      ],
+      [
+        "Разрешение экрана",
+        "2560x1440"
+      ],
+      [
+        "Частота обновления экрана",
+        "200 Гц"
+      ],
+      [
+        "Тип матрицы",
+        "IPS (Fast IPS)"
+      ]
+    ],
+    "rating": 4.78,
+    "reviews": 2200,
+    "price": 16299,
+    "hit": true,
+    "image": "assets/img/products/ardor-gaming-infinity-pro-aq27h1-chernyy.webp",
+    "imageFit": "contain",
+    "description": "ARDOR GAMING INFINITY PRO AQ27H1 — монитор из каталога DNS. Диагональ — 27\"; разрешение экрана — 2560x1440; частота обновления экрана — 200 Гц; тип матрицы — IPS (Fast IPS). Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "7b1f39f10b79ce2e",
+    "dnsUrl": "https://www.dns-shop.ru/product/7b1f39f10b79ce2e/27-monitor-ardor-gaming-infinity-pro-aq27h1-cernyj/",
+    "source": "dns"
+  },
+  {
+    "id": "dexp-df22n2s-chernyy",
+    "category": "monitory",
+    "title": "DEXP DF22N2S",
+    "subtitle": "Монитор · черный",
+    "specs": [
+      "Диагональ: 21.45\"",
+      "Разрешение экрана: 1920x1080",
+      "Частота обновления экрана: 100 Гц"
+    ],
+    "specPairs": [
+      [
+        "Диагональ",
+        "21.45\""
+      ],
+      [
+        "Разрешение экрана",
+        "1920x1080"
+      ],
+      [
+        "Частота обновления экрана",
+        "100 Гц"
+      ],
+      [
+        "Тип матрицы",
+        "VA"
+      ]
+    ],
+    "rating": 4.79,
+    "reviews": 1200,
+    "price": 5599,
+    "hit": false,
+    "image": "assets/img/products/dexp-df22n2s-chernyy.webp",
+    "imageFit": "contain",
+    "description": "DEXP DF22N2S — монитор из каталога DNS. Диагональ — 21.45\"; разрешение экрана — 1920x1080; частота обновления экрана — 100 Гц; тип матрицы — VA. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "fe22af7980a0acf4",
+    "dnsUrl": "https://www.dns-shop.ru/product/fe22af7980a0acf4/2145-monitor-dexp-df22n2s-cernyj/",
+    "source": "dns"
+  },
+  {
+    "id": "xiaomi-g27qi-2026-chernyy",
+    "category": "monitory",
+    "title": "Xiaomi G27Qi 2026",
+    "subtitle": "Монитор · черный",
+    "specs": [
+      "Диагональ: 27\"",
+      "Разрешение экрана: 2560x1440",
+      "Частота обновления экрана: 200 Гц"
+    ],
+    "specPairs": [
+      [
+        "Диагональ",
+        "27\""
+      ],
+      [
+        "Разрешение экрана",
+        "2560x1440"
+      ],
+      [
+        "Частота обновления экрана",
+        "200 Гц"
+      ],
+      [
+        "Тип матрицы",
+        "IPS"
+      ]
+    ],
+    "rating": 4.81,
+    "reviews": 648,
+    "price": 14999,
+    "hit": false,
+    "image": "assets/img/products/xiaomi-g27qi-2026-chernyy.webp",
+    "imageFit": "contain",
+    "description": "Xiaomi G27Qi 2026 — монитор из каталога DNS. Диагональ — 27\"; разрешение экрана — 2560x1440; частота обновления экрана — 200 Гц; тип матрицы — IPS. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "f7f76ce3bbb5d582",
+    "dnsUrl": "https://www.dns-shop.ru/product/f7f76ce3bbb5d582/27-monitor-xiaomi-g27qi-2026-cernyj/",
+    "source": "dns"
+  },
+  {
+    "id": "ardor-gaming-darkstar-af24n1-chernyy",
+    "category": "monitory",
+    "title": "ARDOR GAMING DARKSTAR AF24N1",
+    "subtitle": "Монитор · черный",
+    "specs": [
+      "Диагональ: 23.8\"",
+      "Разрешение экрана: 1920x1080",
+      "Частота обновления экрана: 240 Гц"
+    ],
+    "specPairs": [
+      [
+        "Диагональ",
+        "23.8\""
+      ],
+      [
+        "Разрешение экрана",
+        "1920x1080"
+      ],
+      [
+        "Частота обновления экрана",
+        "240 Гц"
+      ],
+      [
+        "Тип матрицы",
+        "IPS (Fast IPS)"
+      ]
+    ],
+    "rating": 4.75,
+    "reviews": 463,
+    "price": 10299,
+    "hit": false,
+    "image": "assets/img/products/ardor-gaming-darkstar-af24n1-chernyy.webp",
+    "imageFit": "contain",
+    "description": "ARDOR GAMING DARKSTAR AF24N1 — монитор из каталога DNS. Диагональ — 23.8\"; разрешение экрана — 1920x1080; частота обновления экрана — 240 Гц; тип матрицы — IPS (Fast IPS). Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "391ef58ad39241db",
+    "dnsUrl": "https://www.dns-shop.ru/product/391ef58ad39241db/238-monitor-ardor-gaming-darkstar-af24n1-cernyj/",
+    "source": "dns"
+  },
+  {
+    "id": "xiaomi-redmi-pad-2-wi-fi-128-gb-chernyy",
+    "category": "planshety",
+    "title": "Xiaomi REDMI Pad 2 Wi-Fi 128 ГБ",
+    "subtitle": "Планшет · черный",
+    "specs": [
+      "Дисплей: 2560x1600, IPS, 90 Гц",
+      "ОС: Android 15.x",
+      "Процессор: MediaTek Helio G100 Ultra…"
+    ],
+    "specPairs": [
+      [
+        "Дисплей",
+        "2560x1600, IPS, 90 Гц"
+      ],
+      [
+        "ОС",
+        "Android 15.x"
+      ],
+      [
+        "Процессор",
+        "MediaTek Helio G100 Ultra, 8x2.2 ГГц"
+      ],
+      [
+        "Память (ОЗУ/ПЗУ)",
+        "8 ГБ/256 ГБ"
+      ],
+      [
+        "Связь",
+        "Wi-Fi 4 (802.11n), 5 (802.11ac)"
+      ]
+    ],
+    "rating": 4.83,
+    "reviews": 3100,
+    "price": 25999,
+    "hit": true,
+    "image": "assets/img/products/xiaomi-redmi-pad-2-wi-fi-128-gb-chernyy.webp",
+    "imageFit": "contain",
+    "description": "Xiaomi REDMI Pad 2 Wi-Fi 128 ГБ — планшет из каталога DNS. Дисплей — 2560x1600, IPS, 90 Гц; ос — Android 15.x; процессор — MediaTek Helio G100 Ultra, 8x2.2 ГГц; память (озу/пзу) — 8 ГБ/256 ГБ. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "6b6bbfed37a5d0a4",
+    "dnsUrl": "https://www.dns-shop.ru/product/6b6bbfed37a5d0a4/11-planset-xiaomi-redmi-pad-2-wi-fi-256-gb-seryj/",
+    "source": "dns"
+  },
+  {
+    "id": "apple-ipad-wi-fi-128-gb-serebristyy",
+    "category": "planshety",
+    "title": "Apple iPad (11th Gen) Wi-Fi 128 ГБ",
+    "subtitle": "Планшет · серебристый",
+    "specs": [
+      "Дисплей: 2360x1640, IPS, 60 Гц",
+      "ОС: iPadOS 18",
+      "Процессор: Apple A16 Bionic, 5x3.46 ГГц"
+    ],
+    "specPairs": [
+      [
+        "Дисплей",
+        "2360x1640, IPS, 60 Гц"
+      ],
+      [
+        "ОС",
+        "iPadOS 18"
+      ],
+      [
+        "Процессор",
+        "Apple A16 Bionic, 5x3.46 ГГц"
+      ],
+      [
+        "Память (ОЗУ/ПЗУ)",
+        "6 ГБ/128 ГБ"
+      ],
+      [
+        "Связь",
+        "Wi-Fi 4 (802.11n), 5 (802.11ac), 6 (802.11ax)"
+      ]
+    ],
+    "rating": 4.87,
+    "reviews": 1800,
+    "price": 48999,
+    "hit": false,
+    "image": "assets/img/products/apple-ipad-wi-fi-128-gb-serebristyy.webp",
+    "imageFit": "contain",
+    "description": "Apple iPad (11th Gen) Wi-Fi 128 ГБ — планшет из каталога DNS. Дисплей — 2360x1640, IPS, 60 Гц; ос — iPadOS 18; процессор — Apple A16 Bionic, 5x3.46 ГГц; память (озу/пзу) — 6 ГБ/128 ГБ. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "b96612c2f97ad21a",
+    "dnsUrl": "https://www.dns-shop.ru/product/b96612c2f97ad21a/11-planset-apple-ipad-11th-gen-wi-fi-128-gb-serebristyj/",
+    "source": "dns"
+  },
+  {
+    "id": "huawei-matepad-11-5-wi-fi-128-gb-seryy",
+    "category": "planshety",
+    "title": "HUAWEI MatePad 11.5 (2025) Wi-Fi 128 ГБ",
+    "subtitle": "Планшет · серый",
+    "specs": [
+      "Дисплей: 2456x1600, IPS, 120 Гц",
+      "ОС: HarmonyOS 4.3",
+      "Процессор: HiSilicon Kirin T82B, 8x2.29 ГГц"
+    ],
+    "specPairs": [
+      [
+        "Дисплей",
+        "2456x1600, IPS, 120 Гц"
+      ],
+      [
+        "ОС",
+        "HarmonyOS 4.3"
+      ],
+      [
+        "Процессор",
+        "HiSilicon Kirin T82B, 8x2.29 ГГц"
+      ],
+      [
+        "Память (ОЗУ/ПЗУ)",
+        "8 ГБ/128 ГБ"
+      ],
+      [
+        "Связь",
+        "Wi-Fi 4 (802.11n), 5 (802.11ac), 6 (802.11ax)"
+      ]
+    ],
+    "rating": 4.89,
+    "reviews": 1200,
+    "price": 27799,
+    "hit": false,
+    "image": "assets/img/products/huawei-matepad-11-5-wi-fi-128-gb-seryy.webp",
+    "imageFit": "contain",
+    "description": "HUAWEI MatePad 11.5 (2025) Wi-Fi 128 ГБ — планшет из каталога DNS. Дисплей — 2456x1600, IPS, 120 Гц; ос — HarmonyOS 4.3; процессор — HiSilicon Kirin T82B, 8x2.29 ГГц; память (озу/пзу) — 8 ГБ/128 ГБ. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "ce617ba778ded582",
+    "dnsUrl": "https://www.dns-shop.ru/product/ce617ba778ded582/115-planset-huawei-matepad-115-2025-wi-fi-128-gb-seryj/",
+    "source": "dns"
+  },
+  {
+    "id": "honor-pad-x9b-max-wi-fi-128-gb-seryy",
+    "category": "planshety",
+    "title": "HONOR Pad X9b Max Wi-Fi 128 ГБ",
+    "subtitle": "Планшет · серый",
+    "specs": [
+      "Дисплей: 2500х1560, IPS, 120 Гц",
+      "ОС: Android 16",
+      "Процессор: Qualcomm Snapdragon 6s 4G Gen 2…"
+    ],
+    "specPairs": [
+      [
+        "Дисплей",
+        "2500х1560, IPS, 120 Гц"
+      ],
+      [
+        "ОС",
+        "Android 16"
+      ],
+      [
+        "Процессор",
+        "Qualcomm Snapdragon 6s 4G Gen 2, 8x2.9 ГГц"
+      ],
+      [
+        "Память (ОЗУ/ПЗУ)",
+        "4 ГБ/128 ГБ"
+      ],
+      [
+        "Связь",
+        "Wi-Fi 1 (802.11b), 2 (802.11a), 3 (802.11g), 4 (802.11n)"
+      ]
+    ],
+    "rating": 4.95,
+    "reviews": 22,
+    "price": 24999,
+    "hit": false,
+    "image": "assets/img/products/honor-pad-x9b-max-wi-fi-128-gb-seryy.webp",
+    "imageFit": "contain",
+    "description": "HONOR Pad X9b Max Wi-Fi 128 ГБ — планшет из каталога DNS. Дисплей — 2500х1560, IPS, 120 Гц; ос — Android 16; процессор — Qualcomm Snapdragon 6s 4G Gen 2, 8x2.9 ГГц; память (озу/пзу) — 4 ГБ/128 ГБ. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "a642723b6ed3d9cb",
+    "dnsUrl": "https://www.dns-shop.ru/product/a642723b6ed3d9cb/13-planset-honor-pad-x9b-max-wi-fi-128-gb-seryj/",
+    "source": "dns"
+  },
+  {
+    "id": "xiaomi-smart-band-10",
+    "category": "chasy",
+    "title": "Xiaomi Smart Band 10",
+    "subtitle": "Фитнес-браслет",
+    "specs": [
+      "Экран: 1.72\" AMOLED, 520x212",
+      "Измерения: количество шагов…",
+      "Степень защиты: IP68"
+    ],
+    "specPairs": [
+      [
+        "Экран",
+        "1.72\" AMOLED, 520x212"
+      ],
+      [
+        "Измерения",
+        "количество шагов, продолжительность и качество сна, пройденное расстояние, пульс"
+      ],
+      [
+        "Степень защиты",
+        "IP68"
+      ],
+      [
+        "Время работы",
+        "504 ч"
+      ],
+      [
+        "Беспроводная связь",
+        "Bluetooth"
+      ]
+    ],
+    "rating": 4.87,
+    "reviews": 4000,
+    "price": 3199,
+    "hit": true,
+    "image": "assets/img/products/xiaomi-smart-band-10.webp",
+    "imageFit": "contain",
+    "description": "Xiaomi Smart Band 10 — фитнес-браслет из каталога DNS. Экран — 1.72\" AMOLED, 520x212; измерения — количество шагов, продолжительность и качество сна, пройденное расстояние, пульс; степень защиты — IP68; время работы — 504 ч. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "89ff98e92a35d0a4",
+    "dnsUrl": "https://www.dns-shop.ru/product/89ff98e92a35d0a4/fitnes-braslet-xiaomi-smart-band-10/",
+    "source": "dns"
+  },
+  {
+    "id": "apple-watch-se-3-40-mm",
+    "category": "chasy",
+    "title": "Apple Watch SE 3 40 mm",
+    "subtitle": "Смарт-часы",
+    "specs": [
+      "Экран: 1.57\" OLED, 394x324",
+      "Измерения: продолжительность и качество сна…",
+      "Время работы: 32 ч"
+    ],
+    "specPairs": [
+      [
+        "Экран",
+        "1.57\" OLED, 394x324"
+      ],
+      [
+        "Измерения",
+        "продолжительность и качество сна, пульс, уровень стресса и восстановление"
+      ],
+      [
+        "Время работы",
+        "32 ч"
+      ],
+      [
+        "Беспроводная связь",
+        "Bluetooth, NFC, Wi-Fi"
+      ],
+      [
+        "Навигация",
+        "BeiDou, Galileo, GPS, QZSS"
+      ]
+    ],
+    "rating": 4.92,
+    "reviews": 777,
+    "price": 25499,
+    "hit": false,
+    "image": "assets/img/products/apple-watch-se-3-40-mm.webp",
+    "imageFit": "contain",
+    "description": "Apple Watch SE 3 40 mm — смарт-часы из каталога DNS. Экран — 1.57\" OLED, 394x324; измерения — продолжительность и качество сна, пульс, уровень стресса и восстановление; время работы — 32 ч; беспроводная связь — Bluetooth, NFC, Wi-Fi. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "c8e4f1bf8dfad0a4",
+    "dnsUrl": "https://www.dns-shop.ru/product/c8e4f1bf8dfad0a4/smart-casy-apple-watch-se-3-40-mm/",
+    "source": "dns"
+  },
+  {
+    "id": "xiaomi-redmi-watch-6-active",
+    "category": "chasy",
+    "title": "Xiaomi REDMI Watch 6 Active",
+    "subtitle": "Смарт-часы",
+    "specs": [
+      "Экран: 1.85\" AMOLED, 450x390",
+      "Измерения: продолжительность и качество сна…",
+      "Степень защиты: IP68"
+    ],
+    "specPairs": [
+      [
+        "Экран",
+        "1.85\" AMOLED, 450x390"
+      ],
+      [
+        "Измерения",
+        "продолжительность и качество сна, пульс, уровень кислорода в крови, уровень стресса и восстановление"
+      ],
+      [
+        "Степень защиты",
+        "IP68"
+      ],
+      [
+        "Время работы",
+        "432 ч"
+      ],
+      [
+        "Беспроводная связь",
+        "Bluetooth"
+      ]
+    ],
+    "rating": 4.82,
+    "reviews": 105,
+    "price": 3199,
+    "hit": false,
+    "image": "assets/img/products/xiaomi-redmi-watch-6-active.webp",
+    "imageFit": "contain",
+    "description": "Xiaomi REDMI Watch 6 Active — смарт-часы из каталога DNS. Экран — 1.85\" AMOLED, 450x390; измерения — продолжительность и качество сна, пульс, уровень кислорода в крови, уровень стресса и восстановление; степень защиты — IP68; время работы — 432 ч. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "780813d679acd9cb",
+    "dnsUrl": "https://www.dns-shop.ru/product/780813d679acd9cb/smart-casy-xiaomi-redmi-watch-6-active/",
+    "source": "dns"
+  },
+  {
+    "id": "huawei-watch-gt-7-pro-46mm",
+    "category": "chasy",
+    "title": "HUAWEI Watch GT 7 Pro 46mm",
+    "subtitle": "Смарт-часы",
+    "specs": [
+      "Экран: 1.47\" AMOLED, 466×466",
+      "Измерения: продолжительность и качество сна…",
+      "Степень защиты: IP68, IP69"
+    ],
+    "specPairs": [
+      [
+        "Экран",
+        "1.47\" AMOLED, 466×466"
+      ],
+      [
+        "Измерения",
+        "продолжительность и качество сна, пульс, температура тела, уровень кислорода в крови"
+      ],
+      [
+        "Степень защиты",
+        "IP68, IP69"
+      ],
+      [
+        "Время работы",
+        "504 ч"
+      ],
+      [
+        "Беспроводная связь",
+        "Bluetooth, NFC"
+      ]
+    ],
+    "rating": 4.94,
+    "reviews": 51,
+    "price": 21899,
+    "hit": false,
+    "image": "assets/img/products/huawei-watch-gt-7-pro-46mm.webp",
+    "imageFit": "contain",
+    "description": "HUAWEI Watch GT 7 Pro 46mm — смарт-часы из каталога DNS. Экран — 1.47\" AMOLED, 466×466; измерения — продолжительность и качество сна, пульс, температура тела, уровень кислорода в крови; степень защиты — IP68, IP69; время работы — 504 ч. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "d65156bd9c4fd9cb",
+    "dnsUrl": "https://www.dns-shop.ru/product/d65156bd9c4fd9cb/smart-casy-huawei-watch-gt-7-pro-46mm/",
+    "source": "dns"
+  },
+  {
+    "id": "playstation-5-slim",
+    "category": "konsoli",
+    "title": "PlayStation 5 Slim",
+    "subtitle": "Игровая консоль",
+    "specs": [
+      "Встроенная память: 1000 ГБ",
+      "Интерфейсы: HDMI 2.1 Wi-Fi 6 (802.11ax)…"
+    ],
+    "specPairs": [
+      [
+        "Встроенная память",
+        "1000 ГБ"
+      ],
+      [
+        "Интерфейсы",
+        "HDMI 2.1 Wi-Fi 6 (802.11ax) Bluetooth 5.1"
+      ]
+    ],
+    "rating": 4.92,
+    "reviews": 2800,
+    "price": 92999,
+    "hit": true,
+    "image": "assets/img/products/playstation-5-slim.webp",
+    "imageFit": "contain",
+    "description": "PlayStation 5 Slim — игровая консоль из каталога DNS. Встроенная память — 1000 ГБ; интерфейсы — HDMI 2.1 Wi-Fi 6 (802.11ax) Bluetooth 5.1. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "2fa72ff1a4e7d582",
+    "dnsUrl": "https://www.dns-shop.ru/product/2fa72ff1a4e7d582/igrovaa-konsol-playstation-5-slim/",
+    "source": "dns"
+  },
+  {
+    "id": "playstation-5-slim-digital-edition",
+    "category": "konsoli",
+    "title": "PlayStation 5 Slim Digital Edition",
+    "subtitle": "Игровая консоль",
+    "specs": [
+      "Встроенная память: 825 ГБ",
+      "Интерфейсы: HDMI 2.1 Wi-Fi 6 (802.11ax)…"
+    ],
+    "specPairs": [
+      [
+        "Встроенная память",
+        "825 ГБ"
+      ],
+      [
+        "Интерфейсы",
+        "HDMI 2.1 Wi-Fi 6 (802.11ax) Bluetooth 5.1"
+      ]
+    ],
+    "rating": 4.8,
+    "reviews": 199,
+    "price": 86999,
+    "hit": false,
+    "image": "assets/img/products/playstation-5-slim-digital-edition.webp",
+    "imageFit": "contain",
+    "description": "PlayStation 5 Slim Digital Edition — игровая консоль из каталога DNS. Встроенная память — 825 ГБ; интерфейсы — HDMI 2.1 Wi-Fi 6 (802.11ax) Bluetooth 5.1. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "24b43fd00d24d582",
+    "dnsUrl": "https://www.dns-shop.ru/product/24b43fd00d24d582/igrovaa-konsol-playstation-5-slim-digital-edition/",
+    "source": "dns"
+  },
+  {
+    "id": "playstation-5-pro",
+    "category": "konsoli",
+    "title": "PlayStation 5 Pro",
+    "subtitle": "Игровая консоль",
+    "specs": [
+      "Встроенная память: 2000 ГБ",
+      "Интерфейсы: HDMI 2.1 Wi-Fi 7 (802.11be)"
+    ],
+    "specPairs": [
+      [
+        "Встроенная память",
+        "2000 ГБ"
+      ],
+      [
+        "Интерфейсы",
+        "HDMI 2.1 Wi-Fi 7 (802.11be)"
+      ]
+    ],
+    "rating": 4.41,
+    "reviews": 144,
+    "price": 189999,
+    "hit": false,
+    "image": "assets/img/products/playstation-5-pro.webp",
+    "imageFit": "contain",
+    "description": "PlayStation 5 Pro — игровая консоль из каталога DNS. Встроенная память — 2000 ГБ; интерфейсы — HDMI 2.1 Wi-Fi 7 (802.11be). Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "433f048a5ee4d582",
+    "dnsUrl": "https://www.dns-shop.ru/product/433f048a5ee4d582/igrovaa-konsol-playstation-5-pro/",
+    "source": "dns"
+  },
+  {
+    "id": "xiaomi-robot-vacuum-s40-belyy",
+    "category": "roboty-pylesosy",
+    "title": "Xiaomi Robot Vacuum S40",
+    "subtitle": "Робот-пылесос · белый",
+    "specs": [
+      "Тип уборки: влажная, сухая",
+      "Емкость пылесборника: 0.52 л",
+      "Время работы без подзарядки: 180 мин"
+    ],
+    "specPairs": [
+      [
+        "Тип уборки",
+        "влажная, сухая"
+      ],
+      [
+        "Емкость пылесборника",
+        "0.52 л"
+      ],
+      [
+        "Время работы без подзарядки",
+        "180 мин"
+      ],
+      [
+        "Построение карты помещения",
+        "есть"
+      ]
+    ],
+    "rating": 4.79,
+    "reviews": 1500,
+    "price": 15999,
+    "hit": true,
+    "image": "assets/img/products/xiaomi-robot-vacuum-s40-belyy.webp",
+    "imageFit": "contain",
+    "description": "Xiaomi Robot Vacuum S40 — робот-пылесос из каталога DNS. Тип уборки — влажная, сухая; емкость пылесборника — 0.52 л; время работы без подзарядки — 180 мин; построение карты помещения — есть. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "f192c7d44ffbd582",
+    "dnsUrl": "https://www.dns-shop.ru/product/f192c7d44ffbd582/robot-pylesos-xiaomi-robot-vacuum-s40-belyj/",
+    "source": "dns"
+  },
+  {
+    "id": "xiaomi-robot-vacuum-x20-belyy",
+    "category": "roboty-pylesosy",
+    "title": "Xiaomi Robot Vacuum X20+",
+    "subtitle": "Робот-пылесос · белый",
+    "specs": [
+      "Тип уборки: влажная, комбинированная, сухая",
+      "Емкость пылесборника: 0.35 л",
+      "Построение карты помещения: есть"
+    ],
+    "specPairs": [
+      [
+        "Тип уборки",
+        "влажная, комбинированная, сухая"
+      ],
+      [
+        "Емкость пылесборника",
+        "0.35 л"
+      ],
+      [
+        "Построение карты помещения",
+        "есть"
+      ]
+    ],
+    "rating": 4.81,
+    "reviews": 1400,
+    "price": 38999,
+    "hit": false,
+    "image": "assets/img/products/xiaomi-robot-vacuum-x20-belyy.webp",
+    "imageFit": "contain",
+    "description": "Xiaomi Robot Vacuum X20+ — робот-пылесос из каталога DNS. Тип уборки — влажная, комбинированная, сухая; емкость пылесборника — 0.35 л; построение карты помещения — есть. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "d01fcd3baf7bed20",
+    "dnsUrl": "https://www.dns-shop.ru/product/d01fcd3baf7bed20/robot-pylesos-xiaomi-robot-vacuum-x20-belyj/",
+    "source": "dns"
+  },
+  {
+    "id": "xiaomi-robot-vacuum-s40s-belyy",
+    "category": "roboty-pylesosy",
+    "title": "Xiaomi Robot Vacuum S40С",
+    "subtitle": "Робот-пылесос · белый",
+    "specs": [
+      "Тип уборки: влажная, сухая",
+      "Емкость пылесборника: 0.52 л",
+      "Построение карты помещения: есть"
+    ],
+    "specPairs": [
+      [
+        "Тип уборки",
+        "влажная, сухая"
+      ],
+      [
+        "Емкость пылесборника",
+        "0.52 л"
+      ],
+      [
+        "Построение карты помещения",
+        "есть"
+      ]
+    ],
+    "rating": 4.75,
+    "reviews": 615,
+    "price": 11199,
+    "hit": false,
+    "image": "assets/img/products/xiaomi-robot-vacuum-s40s-belyy.webp",
+    "imageFit": "contain",
+    "description": "Xiaomi Robot Vacuum S40С — робот-пылесос из каталога DNS. Тип уборки — влажная, сухая; емкость пылесборника — 0.52 л; построение карты помещения — есть. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "d8218b1024a7d582",
+    "dnsUrl": "https://www.dns-shop.ru/product/d8218b1024a7d582/robot-pylesos-xiaomi-robot-vacuum-s40s-belyj/",
+    "source": "dns"
+  },
+  {
+    "id": "xiaomi-robot-vacuum-h40-belyy",
+    "category": "roboty-pylesosy",
+    "title": "Xiaomi Robot Vacuum H40",
+    "subtitle": "Робот-пылесос · белый",
+    "specs": [
+      "Тип уборки: влажная, комбинированная, сухая",
+      "Время работы без подзарядки: 180 мин",
+      "Построение карты помещения: есть"
+    ],
+    "specPairs": [
+      [
+        "Тип уборки",
+        "влажная, комбинированная, сухая"
+      ],
+      [
+        "Время работы без подзарядки",
+        "180 мин"
+      ],
+      [
+        "Построение карты помещения",
+        "есть"
+      ]
+    ],
+    "rating": 4.8,
+    "reviews": 334,
+    "price": 20399,
+    "hit": false,
+    "image": "assets/img/products/xiaomi-robot-vacuum-h40-belyy.webp",
+    "imageFit": "contain",
+    "description": "Xiaomi Robot Vacuum H40 — робот-пылесос из каталога DNS. Тип уборки — влажная, комбинированная, сухая; время работы без подзарядки — 180 мин; построение карты помещения — есть. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "df4ce46a63a7d21a",
+    "dnsUrl": "https://www.dns-shop.ru/product/df4ce46a63a7d21a/robot-pylesos-xiaomi-robot-vacuum-h40-belyj/",
+    "source": "dns"
+  },
+  {
+    "id": "tp-link-archer-ax1500",
+    "category": "routery",
+    "title": "TP-Link Archer AX1500",
+    "subtitle": "Wi-Fi-роутер",
+    "specs": [
+      "Количество портов: 1x WAN, 4x LAN",
+      "Передача данных: 1000 Мбит/с, 100 Мбит/с",
+      "Стандарты Wi-Fi: 4 (802.11n), 5 (802.11ac)…"
+    ],
+    "specPairs": [
+      [
+        "Количество портов",
+        "1x WAN, 4x LAN"
+      ],
+      [
+        "Передача данных",
+        "1000 Мбит/с, 100 Мбит/с"
+      ],
+      [
+        "Стандарты Wi-Fi",
+        "4 (802.11n), 5 (802.11ac), 6 (802.11ax)"
+      ]
+    ],
+    "rating": 4.84,
+    "reviews": 6600,
+    "price": 3999,
+    "hit": true,
+    "image": "assets/img/products/tp-link-archer-ax1500.webp",
+    "imageFit": "contain",
+    "description": "TP-Link Archer AX1500 — wi-fi-роутер из каталога DNS. Количество портов — 1x WAN, 4x LAN; передача данных — 1000 Мбит/с, 100 Мбит/с; стандарты wi-fi — 4 (802.11n), 5 (802.11ac), 6 (802.11ax). Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "a1ba40ddbebeed20",
+    "dnsUrl": "https://www.dns-shop.ru/product/a1ba40ddbebeed20/wi-fi-router-tp-link-archer-ax1500/",
+    "source": "dns"
+  },
+  {
+    "id": "tp-link-archer-ax3000",
+    "category": "routery",
+    "title": "TP-Link Archer AX3000",
+    "subtitle": "Wi-Fi-роутер",
+    "specs": [
+      "Количество портов: 1x WAN, 4x LAN",
+      "Передача данных: 100 Мбит/с, 1000 Мбит/с",
+      "Стандарты Wi-Fi: 4 (802.11n), 5 (802.11ac)…"
+    ],
+    "specPairs": [
+      [
+        "Количество портов",
+        "1x WAN, 4x LAN"
+      ],
+      [
+        "Передача данных",
+        "100 Мбит/с, 1000 Мбит/с"
+      ],
+      [
+        "Стандарты Wi-Fi",
+        "4 (802.11n), 5 (802.11ac), 6 (802.11ax)"
+      ]
+    ],
+    "rating": 4.81,
+    "reviews": 2000,
+    "price": 4499,
+    "hit": false,
+    "image": "assets/img/products/tp-link-archer-ax3000.webp",
+    "imageFit": "contain",
+    "description": "TP-Link Archer AX3000 — wi-fi-роутер из каталога DNS. Количество портов — 1x WAN, 4x LAN; передача данных — 100 Мбит/с, 1000 Мбит/с; стандарты wi-fi — 4 (802.11n), 5 (802.11ac), 6 (802.11ax). Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "7e3b8b2f3479d9cb",
+    "dnsUrl": "https://www.dns-shop.ru/product/7e3b8b2f3479d9cb/wi-fi-router-tp-link-archer-ax3000/",
+    "source": "dns"
+  },
+  {
+    "id": "huawei-wifi-be3-pro-ygjn-be33-20",
+    "category": "routery",
+    "title": "HUAWEI WiFi BE3 Pro YGJN-BE33-20",
+    "subtitle": "Wi-Fi-роутер",
+    "specs": [
+      "Количество портов: 4x LAN/WAN",
+      "Передача данных: 100 Мбит/с, 1000 Мбит/с…",
+      "Стандарты Wi-Fi: 4 (802.11n), 5 (802.11ac)…"
+    ],
+    "specPairs": [
+      [
+        "Количество портов",
+        "4x LAN/WAN"
+      ],
+      [
+        "Передача данных",
+        "100 Мбит/с, 1000 Мбит/с, 2500 Мбит/с"
+      ],
+      [
+        "Стандарты Wi-Fi",
+        "4 (802.11n), 5 (802.11ac), 6 (802.11ax), 7 (802.11be)"
+      ]
+    ],
+    "rating": 4.79,
+    "reviews": 1200,
+    "price": 4399,
+    "hit": false,
+    "image": "assets/img/products/huawei-wifi-be3-pro-ygjn-be33-20.webp",
+    "imageFit": "contain",
+    "description": "HUAWEI WiFi BE3 Pro YGJN-BE33-20 — wi-fi-роутер из каталога DNS. Количество портов — 4x LAN/WAN; передача данных — 100 Мбит/с, 1000 Мбит/с, 2500 Мбит/с; стандарты wi-fi — 4 (802.11n), 5 (802.11ac), 6 (802.11ax), 7 (802.11be). Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "0be3e34741bdd9cb",
+    "dnsUrl": "https://www.dns-shop.ru/product/0be3e34741bdd9cb/wi-fi-router-huawei-wifi-be3-pro-ygjn-be33-20/",
+    "source": "dns"
+  },
+  {
+    "id": "tp-link-archer-a64",
+    "category": "routery",
+    "title": "TP-Link Archer A64",
+    "subtitle": "Wi-Fi-роутер",
+    "specs": [
+      "Количество портов: 1x WAN, 4x LAN",
+      "Передача данных: 100 Мбит/с, 1000 Мбит/с",
+      "Стандарты Wi-Fi: 4 (802.11n), 5 (802.11ac)"
+    ],
+    "specPairs": [
+      [
+        "Количество портов",
+        "1x WAN, 4x LAN"
+      ],
+      [
+        "Передача данных",
+        "100 Мбит/с, 1000 Мбит/с"
+      ],
+      [
+        "Стандарты Wi-Fi",
+        "4 (802.11n), 5 (802.11ac)"
+      ]
+    ],
+    "rating": 4.85,
+    "reviews": 1100,
+    "price": 2950,
+    "hit": false,
+    "image": "assets/img/products/tp-link-archer-a64.webp",
+    "imageFit": "contain",
+    "description": "TP-Link Archer A64 — wi-fi-роутер из каталога DNS. Количество портов — 1x WAN, 4x LAN; передача данных — 100 Мбит/с, 1000 Мбит/с; стандарты wi-fi — 4 (802.11n), 5 (802.11ac). Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "c18a4465a12f2ff4",
+    "dnsUrl": "https://www.dns-shop.ru/product/c18a4465a12f2ff4/wi-fi-router-tp-link-archer-a64/",
+    "source": "dns"
+  },
+  {
+    "id": "philips-ep1220-00-chernyy",
+    "category": "kofemashiny",
+    "title": "Philips EP1220/00",
+    "subtitle": "Кофемашина · черный",
+    "specs": [
+      "Мощность: 1500 Вт",
+      "Объем: 1.8 л",
+      "Используемый кофе: зерновой, молотый"
+    ],
+    "specPairs": [
+      [
+        "Мощность",
+        "1500 Вт"
+      ],
+      [
+        "Объем",
+        "1.8 л"
+      ],
+      [
+        "Используемый кофе",
+        "зерновой, молотый"
+      ]
+    ],
+    "rating": 4.73,
+    "reviews": 1200,
+    "price": 25999,
+    "hit": true,
+    "image": "assets/img/products/philips-ep1220-00-chernyy.webp",
+    "imageFit": "contain",
+    "description": "Philips EP1220/00 — кофемашина из каталога DNS. Мощность — 1500 Вт; объем — 1.8 л; используемый кофе — зерновой, молотый. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "116e47d53e54fc02",
+    "dnsUrl": "https://www.dns-shop.ru/product/116e47d53e54fc02/kofemasina-avtomaticeskaa-philips-ep122000-cernyj/",
+    "source": "dns"
+  },
+  {
+    "id": "dexp-dam-157ag-chernyy",
+    "category": "kofemashiny",
+    "title": "DEXP DAM-157AG",
+    "subtitle": "Кофемашина · черный",
+    "specs": [
+      "Мощность: 1450 Вт",
+      "Объем: 1.8 л",
+      "Используемый кофе: зерновой, молотый"
+    ],
+    "specPairs": [
+      [
+        "Мощность",
+        "1450 Вт"
+      ],
+      [
+        "Объем",
+        "1.8 л"
+      ],
+      [
+        "Используемый кофе",
+        "зерновой, молотый"
+      ]
+    ],
+    "rating": 4.6,
+    "reviews": 1000,
+    "price": 24499,
+    "hit": false,
+    "image": "assets/img/products/dexp-dam-157ag-chernyy.webp",
+    "imageFit": "contain",
+    "description": "DEXP DAM-157AG — кофемашина из каталога DNS. Мощность — 1450 Вт; объем — 1.8 л; используемый кофе — зерновой, молотый. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "bc6e5d0d4543be15",
+    "dnsUrl": "https://www.dns-shop.ru/product/bc6e5d0d4543be15/kofemasina-avtomaticeskaa-dexp-dam-157ag-cernyj/",
+    "source": "dns"
+  },
+  {
+    "id": "delonghi-magnifica-start-ecam220-60-b-chernyy",
+    "category": "kofemashiny",
+    "title": "DeLonghi Magnifica Start ECAM220.60.B",
+    "subtitle": "Кофемашина · черный",
+    "specs": [
+      "Мощность: 1450 Вт",
+      "Объем: 1.8 л",
+      "Используемый кофе: зерновой, молотый"
+    ],
+    "specPairs": [
+      [
+        "Мощность",
+        "1450 Вт"
+      ],
+      [
+        "Объем",
+        "1.8 л"
+      ],
+      [
+        "Используемый кофе",
+        "зерновой, молотый"
+      ]
+    ],
+    "rating": 4.74,
+    "reviews": 656,
+    "price": 34999,
+    "hit": false,
+    "image": "assets/img/products/delonghi-magnifica-start-ecam220-60-b-chernyy.webp",
+    "imageFit": "contain",
+    "description": "DeLonghi Magnifica Start ECAM220.60.B — кофемашина из каталога DNS. Мощность — 1450 Вт; объем — 1.8 л; используемый кофе — зерновой, молотый. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "c501550aecb83b82",
+    "dnsUrl": "https://www.dns-shop.ru/product/c501550aecb83b82/kofemasina-avtomaticeskaa-delonghi-magnifica-start-ecam22060b-cernyj/",
+    "source": "dns"
+  },
+  {
+    "id": "philips-lattego-ep2331-10-chernyy",
+    "category": "kofemashiny",
+    "title": "Philips LatteGo EP2331/10",
+    "subtitle": "Кофемашина · черный",
+    "specs": [
+      "Мощность: 1500 Вт",
+      "Объем: 1.8 л",
+      "Используемый кофе: зерновой, молотый"
+    ],
+    "specPairs": [
+      [
+        "Мощность",
+        "1500 Вт"
+      ],
+      [
+        "Объем",
+        "1.8 л"
+      ],
+      [
+        "Используемый кофе",
+        "зерновой, молотый"
+      ]
+    ],
+    "rating": 4.84,
+    "reviews": 255,
+    "price": 32499,
+    "hit": false,
+    "image": "assets/img/products/philips-lattego-ep2331-10-chernyy.webp",
+    "imageFit": "contain",
+    "description": "Philips LatteGo EP2331/10 — кофемашина из каталога DNS. Мощность — 1500 Вт; объем — 1.8 л; используемый кофе — зерновой, молотый. Цена и характеристики — по данным DNS на 18.12.2026.",
+    "dnsId": "e27713f7b126a48a",
+    "dnsUrl": "https://www.dns-shop.ru/product/e27713f7b126a48a/kofemasina-avtomaticeskaa-philips-lattego-ep233110-cernyj/",
+    "source": "dns"
+  }
+];
 
   function hashString(value) {
     let hash = 2166136261;
@@ -292,18 +2034,28 @@
   }
 
   PRODUCTS.forEach((product) => {
-    const preferred = STORES[hashString(product.id) % STORES.length];
-    product.offers = STORES.map((store) => {
-      const jitter = (seeded(product.id + '|' + store.id) - 0.5) * 0.018;
-      const factor = store.id === preferred.id
-        ? 0.948 + jitter
-        : store.baseFactor + 0.038 + jitter;
+    const dnsStore = STORES[0];
+    const dnsOffer = {
+      storeId: dnsStore.id,
+      price: product.price,
+      delivery: dnsStore.delivery,
+      url: product.dnsUrl,
+      real: true,
+      demo: false
+    };
+    const demoOffers = STORES.slice(1).map((store) => {
+      const jitter = (seeded(product.id + '|' + store.id) - 0.5) * 0.014;
+      const price = Math.max(product.price + 100, nicePrice(product.price * (store.demoFactor + jitter)));
       return {
         storeId: store.id,
-        price: nicePrice(product.basePrice * factor),
-        delivery: store.delivery
+        price,
+        delivery: store.delivery,
+        url: null,
+        real: false,
+        demo: true
       };
-    }).sort((a, b) => a.price - b.price);
+    });
+    product.offers = [dnsOffer].concat(demoOffers).sort((a, b) => a.price - b.price);
 
     product.bestOffer = product.offers[0];
     product.bestStore = STORES.find((store) => store.id === product.bestOffer.storeId);
@@ -323,11 +2075,18 @@
     PRODUCT_MAP,
     CATEGORY_MAP,
     STORE_MAP,
+    PARSED_AT,
+    SOURCE_URL,
     formatPrice(value) {
       return new Intl.NumberFormat('ru-RU').format(Math.round(value)) + '\u00A0₽';
     },
     formatNumber(value) {
       return new Intl.NumberFormat('ru-RU').format(value);
+    },
+    formatDate(iso) {
+      const parts = String(iso || '').split('-');
+      if (parts.length !== 3) return iso || '';
+      return parts[2] + '.' + parts[1] + '.' + parts[0];
     },
     categoryCount(slug) {
       return PRODUCTS.filter((product) => product.category === slug).length;

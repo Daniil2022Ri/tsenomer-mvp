@@ -1,61 +1,85 @@
-# Источники изображений
+# Источники данных и изображений
 
-Фотографии товаров используются только как иллюстрации в демо-витрине «Ценомер». Часть изображений уменьшена и переведена в формат WebP. Названия товаров, цены и характеристики в демо не обязательно совпадают с точной моделью на фотографии.
+Витрина «Ценомер» использует реальные данные публичного каталога **DNS** (dns-shop.ru), спарсенные **18 декабря 2026 года**. Названия товаров, цены, рейтинги, отзывы и характеристики приведены так, как они были опубликованы на страницах каталога на дату парсинга.
 
-## Wikimedia Commons
+## Категории
 
-| Файл в проекте | Автор | Лицензия | Источник |
+| Категория в проекте | Раздел DNS | Источник |
+| --- | --- | --- |
+| Смартфоны | Смартфоны и фототехника | [smartfony](https://www.dns-shop.ru/catalog/17a8a01d16404e77/smartfony/) |
+| Ноутбуки | ПК, ноутбуки, периферия | [noutbuki](https://www.dns-shop.ru/catalog/17a892f816404e77/noutbuki/) |
+| Телевизоры | ТВ, консоли и аудио | [televizory](https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/) |
+| Наушники и гарнитуры | ТВ, консоли и аудио | [nausniki-i-garnitury](https://www.dns-shop.ru/catalog/17a9ef1716404e77/nausniki-i-garnitury/) |
+| Видеокарты | Комплектующие для ПК | [videokarty](https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/) |
+| Мониторы | ПК, ноутбуки, периферия | [monitory](https://www.dns-shop.ru/catalog/17a8943716404e77/monitory/) |
+| Планшеты | Смартфоны и фототехника | [plansety](https://www.dns-shop.ru/catalog/17a8a05316404e77/plansety/) |
+| Смарт-часы и браслеты | Смартфоны и гаджеты | [smart-casy-i-braslety](https://www.dns-shop.ru/catalog/251c82c88ed24e77/smart-casy-i-braslety/) |
+| Консоли PlayStation | ТВ, консоли и аудио | [konsoli-playstation](https://www.dns-shop.ru/catalog/17a8978216404e77/konsoli-playstation/) |
+| Роботы-пылесосы | Бытовая техника | [roboty-pylesosy](https://www.dns-shop.ru/catalog/17a8face16404e77/roboty-pylesosy/) |
+| Роутеры Wi-Fi | Сетевое оборудование | [routery-wi-fi](https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/) |
+| Кофемашины | Техника для кухни | [kofemasiny-avtomaticeskie](https://www.dns-shop.ru/catalog/17a8c93a16404e77/kofemasiny-avtomaticeskie/) |
+
+## Товары
+
+Фотографии товаров загружены с CDN DNS (`c.dns-shop.ru`) в размере 200×200 и сохранены в проекте в формате WebP (`assets/img/products/`). Права на изображения, товарные знаки и описания принадлежат DNS и правообладателям; в учебной витрине они используются как иллюстрации к реальным карточкам каталога.
+
+| Файл в проекте | Товар | Цена DNS, ₽ (18.12.2026) | Карточка на DNS |
 | --- | --- | --- | --- |
-| `iphone-15-pro.webp` | Rafael Fernandez | CC BY-SA 4.0 | [File:IPhone 15 Pro Vector.svg](https://commons.wikimedia.org/wiki/File:IPhone_15_Pro_Vector.svg) |
-| `galaxy-s24-ultra.webp` | SimonWaldherr | CC BY-SA 4.0 | [File:Samsung Galaxy S24 Ultra with dark Background.jpg](https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S24_Ultra_with_dark_Background.jpg) |
-| `xiaomi-14.webp` | 茅野ふたば | CC BY-SA 4.0 | [File:Xiaomi 14 (July 10, 2026).jpg](https://commons.wikimedia.org/wiki/File:Xiaomi_14_(July_10,_2026).jpg) |
-| `macbook-air-15-m4.webp` | AzureSaturn | CC0 | [File:MacBook Air (15-inch, M4, Silver).jpg](https://commons.wikimedia.org/wiki/File:MacBook_Air_(15-inch,_M4,_Silver).jpg) |
-| `asus-vivobook-15.webp` | LeopardWin | CC0 | [File:Asus Vivobook 15.jpg](https://commons.wikimedia.org/wiki/File:Asus_Vivobook_15.jpg) |
-| `huawei-matebook-d16.webp` | メイド理世 | CC BY-SA 4.0 | [File:Huawei MateBook D 16.jpg](https://commons.wikimedia.org/wiki/File:Huawei_MateBook_D_16.jpg) |
-| `ipad-air-13-m2.webp` | Kyu3a | CC BY-SA 4.0 | [File:M2 iPad Air 13inti.jpg](https://commons.wikimedia.org/wiki/File:M2_iPad_Air_13inti.jpg) |
-| `galaxy-tab-s9.webp` | AnVuong1222004 (11) | CC BY-SA 4.0 | [File:Samsung Galaxy Tab S9.png](https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Tab_S9.png) |
-| `redmi-pad-pro.webp` | 茅野ふたば | CC BY-SA 4.0 | [File:Redmi Pad Pro.jpg](https://commons.wikimedia.org/wiki/File:Redmi_Pad_Pro.jpg) |
-| `huawei-matepad-pro-11.webp` | X-SHLIED | CC BY-SA 4.0 | [File:An 11-inch HUAWEI MatePad Pro.jpg](https://commons.wikimedia.org/wiki/File:An_11-inch_HUAWEI_MatePad_Pro.jpg) |
-| `samsung-qe55q60d.webp` | Bretwa | CC BY-SA 4.0 | [File:Samsung QLED TV 8K - 75 inches - 2018-11-02.jpg](https://commons.wikimedia.org/wiki/File:Samsung_QLED_TV_8K_-_75_inches_-_2018-11-02.jpg) |
-| `lg-oled55c4.webp` | LG Electronics | CC BY 2.0 | [File:LG OLED TV.jpg](https://commons.wikimedia.org/wiki/File:LG_OLED_TV.jpg) |
-| `hisense-50e7kq.webp` | Noonewas | CC BY-SA 4.0 | [File:HISENSE TV chez Boulanger Sarcelles.jpg](https://commons.wikimedia.org/wiki/File:HISENSE_TV_chez_Boulanger_Sarcelles.jpg) |
-| `tcl-65c655.webp` | Maurizio Pesce from Milan, Italia | CC BY 2.0 | [File:TCL 4K tv (23851323683).jpg](https://commons.wikimedia.org/wiki/File:TCL_4K_tv_(23851323683).jpg) |
-| `jbl-tune-flex.webp` | Jacek Halicki | CC BY-SA 4.0 | [File:2023 Słuchawki JBL TL0846 (1).jpg](https://commons.wikimedia.org/wiki/File:2023_Słuchawki_JBL_TL0846_(1).jpg) |
-| `rtx-4070-super.webp` | Jacek Halicki | CC BY-SA 4.0 | [File:2023 Gigabyte GeForce RTX 4070 Aero OC 12GB (3).jpg](https://commons.wikimedia.org/wiki/File:2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_(3).jpg) |
-| `ryzen-7-7800x3d.webp` | Brian Wong | CC BY-SA 2.0 | [File:AMD Ryzen 7 1800X.jpg](https://commons.wikimedia.org/wiki/File:AMD_Ryzen_7_1800X.jpg) |
-| `kingston-fury-impact-32.webp` | ITEagle Europe - Sebastiaan Broekhoven | CC BY-SA 4.0 | [File:Kingston FURY Impact DDR5 SO-DIMM Laptop Memory 32GB Module - front view.jpg](https://commons.wikimedia.org/wiki/File:Kingston_FURY_Impact_DDR5_SO-DIMM_Laptop_Memory_32GB_Module_-_front_view.jpg) |
-| `samsung-980-pro.webp` | D-Kuru | CC BY-SA 4.0 | [File:Samsung 980 PRO PCIe 4.0 NVMe SSD 1TB-bottom PNr°0916.jpg](https://commons.wikimedia.org/wiki/File:Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-bottom_PNr°0916.jpg) |
-| `lg-ultragear-27gp850.webp` | File:Computer_monitor.jpg by Zzubnik Derivative work: AGreuet ( talk · contribs ) | Public domain | [File:Computer monitor remix transparent.png](https://commons.wikimedia.org/wiki/File:Computer_monitor_remix_transparent.png) |
-| `samsung-odyssey-g5.webp` | Espen Klem | CC BY 2.0 | [File:Samsung monitor with VESA mount.jpg](https://commons.wikimedia.org/wiki/File:Samsung_monitor_with_VESA_mount.jpg) |
-| `dell-p2422h.webp` | IT Photography | CC BY-SA 4.0 | [File:Dell Computer Monitor.png](https://commons.wikimedia.org/wiki/File:Dell_Computer_Monitor.png) |
-| `msi-g272qpf.webp` | Rakoon | CC0 | [File:MSI monitor 2025.jpg](https://commons.wikimedia.org/wiki/File:MSI_monitor_2025.jpg) |
-| `garmin-forerunner-165.webp` | Ed Crystal | CC0 | [File:Garmin Forerunner 165.jpg](https://commons.wikimedia.org/wiki/File:Garmin_Forerunner_165.jpg) |
-| `xiaomi-band-8.webp` | DeadJacb | CC BY-SA 4.0 | [File:Xiaomi Mi Band 8.jpg](https://commons.wikimedia.org/wiki/File:Xiaomi_Mi_Band_8.jpg) |
-| `apple-watch-ultra-2.webp` | KKPCW（Kyu3） | CC BY-SA 4.0 | [File:Apple Watch Ultra - 2.jpg](https://commons.wikimedia.org/wiki/File:Apple_Watch_Ultra_-_2.jpg) |
-| `ps5-slim.webp` | Soberian (this retouched file) Osh33m (original photograph) | CC BY-SA 4.0 | [File:PlayStation 5 and DualSense with transparent background.png](https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense_with_transparent_background.png) |
-| `xbox-series-s.webp` | AsmodeanUnderscore | CC BY-SA 4.0 | [File:Xbox Series S with controller.jpg](https://commons.wikimedia.org/wiki/File:Xbox_Series_S_with_controller.jpg) |
-| `nintendo-switch-oled.webp` | Evan-Amos | Public domain | [File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg](https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg) |
-| `dualsense.webp` | Alex Cochrane | CC BY-SA 4.0 | [File:Playstation DualSense Controller.png](https://commons.wikimedia.org/wiki/File:Playstation_DualSense_Controller.png) |
-| `dyson-v12.webp` | Ssu | CC BY-SA 4.0 | [File:Dyson vacuum cleaner.jpg](https://commons.wikimedia.org/wiki/File:Dyson_vacuum_cleaner.jpg) |
-| `xiaomi-robot-vacuum-s20.webp` | Nowforever | CC BY-SA 4.0 | [File:Xiaomi robot vacuum.jpg](https://commons.wikimedia.org/wiki/File:Xiaomi_robot_vacuum.jpg) |
-| `tefal-easy-fry.webp` | Ashley Pomeroy | CC BY 4.0 | [File:Air Fryer 5458.jpg](https://commons.wikimedia.org/wiki/File:Air_Fryer_5458.jpg) |
-| `delonghi-magnifica-s.webp` | Wikimedia Commons contributors | CC BY-SA 2.5 | [File:DeLonghi Kaffeevollautomat.jpg](https://commons.wikimedia.org/wiki/File:DeLonghi_Kaffeevollautomat.jpg) |
+| `apple-iphone-15-128-gb-chernyy.webp` | Apple iPhone 15 128 ГБ | 62 999 | [открыть](https://www.dns-shop.ru/product/00eb38374882ed20/61-smartfon-apple-iphone-15-128-gb-cernyj/) |
+| `apple-iphone-17-pro-256-gb-serebristyy.webp` | Apple iPhone 17 Pro 256 ГБ | 125 999 | [открыть](https://www.dns-shop.ru/product/00e7b4058dd4d0a4/63-smartfon-apple-iphone-17-pro-256-gb-serebristyj/) |
+| `apple-iphone-17-256-gb-chernyy.webp` | Apple iPhone 17 256 ГБ | 91 999 | [открыть](https://www.dns-shop.ru/product/adda8fcf8dd3d0a4/63-smartfon-apple-iphone-17-256-gb-cernyj/) |
+| `xiaomi-redmi-note-15-pro-256-gb-chernyy.webp` | Xiaomi REDMI Note 15 Pro 256 ГБ | 26 999 | [открыть](https://www.dns-shop.ru/product/2ef73d11b3b7d21a/677-smartfon-xiaomi-redmi-note-15-pro-256-gb-cernyj/) |
+| `honor-magicbook-x16-amd-2025-seryy.webp` | HONOR MagicBook X16 AMD 2025 | 69 999 | [открыть](https://www.dns-shop.ru/product/3497d8af5554d582/16-noutbuk-honor-magicbook-x16-amd-2025-seryj/) |
+| `msi-katana-17-b13ucr-1491xru-chernyy.webp` | MSI Katana 17 B13UCR-1491XRU | 109 999 | [открыть](https://www.dns-shop.ru/product/d4645ddc676dd582/173-noutbuk-msi-katana-17-b13ucr-1491xru-cernyj/) |
+| `infinix-xbook-b15-bl51a7h-seryy.webp` | Infinix XBOOK B15 BL51A7H | 57 999 | [открыть](https://www.dns-shop.ru/product/e6362a481779d582/156-noutbuk-infinix-xbook-b15-bl51a7h-seryj/) |
+| `honor-magicbook-x16-2025-seryy.webp` | HONOR MagicBook X16 2025 | 94 999 | [открыть](https://www.dns-shop.ru/product/caa518a7b05ed9cb/16-noutbuk-honor-magicbook-x16-2025-seryj/) |
+| `televizor-aceline-32fen2-chernyy.webp` | Aceline 32FEN2 | 10 999 | [открыть](https://www.dns-shop.ru/product/3b07a22ef159d582/32-81-sm-televizor-aceline-32fen2-cernyj/) |
+| `televizor-xiaomi-tv-a-pro-43-2026-seryy.webp` | Xiaomi TV A Pro 43 2026 | 29 999 | [открыть](https://www.dns-shop.ru/product/eaf4f0de9d9ad9cb/43-109-sm-televizor-xiaomi-tv-a-pro-43-2026-seryj/) |
+| `televizor-tcl-43p7l-chernyy.webp` | TCL 43P7L | 33 499 | [открыть](https://www.dns-shop.ru/product/82c2cfd0b2d38b3e/43-108-sm-televizor-tcl-43p7l-cernyj/) |
+| `televizor-hisense-43e7s-chernyy.webp` | Hisense 43E7S | 31 999 | [открыть](https://www.dns-shop.ru/product/717a77a32fd5b64f/43-108-sm-televizor-hisense-43e7s-cernyj/) |
+| `apple-airpods-pro-3-belyy-2025.webp` | Apple AirPods Pro 3 белый 2025 | 23 999 | [открыть](https://www.dns-shop.ru/product/2c503f088dfdd21a/nausniki-tws-apple-airpods-pro-3-belyj-2025/) |
+| `xiaomi-redmi-buds-6-play-chernyy-2024.webp` | Xiaomi Redmi Buds 6 Play черный 2024 | 999 | [открыть](https://www.dns-shop.ru/product/9cf5663a5ab5d21a/nausniki-tws-xiaomi-redmi-buds-6-play-cernyj-2024/) |
+| `apple-earpods-belyy-2023.webp` | Apple EarPods (Type-C) белый 2023 | 3 199 | [открыть](https://www.dns-shop.ru/product/b061094a7fc8d9cb/provodnye-nausniki-apple-earpods-type-c-belyj-2023/) |
+| `xiaomi-redmi-buds-8-lite-chernyy-2025.webp` | Xiaomi Redmi Buds 8 Lite черный 2025 | 2 150 | [открыть](https://www.dns-shop.ru/product/510b3643ce98d9cb/nausniki-tws-xiaomi-redmi-buds-8-lite-cernyj-2025/) |
+| `palit-geforce-rtx-5060-dual.webp` | Palit GeForce RTX 5060 Dual | 70 999 | [открыть](https://www.dns-shop.ru/product/701949711f27d9cb/videokarta-palit-geforce-rtx-5060-dual-ne75060019p1-gb2063d/) |
+| `msi-geforce-rtx-3060-ventus-2x-oc.webp` | MSI GeForce RTX 3060 VENTUS 2X OC (LHR) | 54 999 | [открыть](https://www.dns-shop.ru/product/55cc9b9165b71b80/videokarta-msi-geforce-rtx-3060-ventus-2x-oc-lhr-rtx-3060-ventus-2x-12g-oc/) |
+| `msi-geforce-rtx-5060-ventus-2x-oc.webp` | MSI GeForce RTX 5060 VENTUS 2X OC | 70 999 | [открыть](https://www.dns-shop.ru/product/1ae78cdd169ed9cb/videokarta-msi-geforce-rtx-5060-ventus-2x-oc-rtx-5060-8g-ventus-2x-oc/) |
+| `gigabyte-geforce-rtx-5060-windforce-max-oc.webp` | GIGABYTE GeForce RTX 5060 WINDFORCE MAX OC | 69 999 | [открыть](https://www.dns-shop.ru/product/e8a9342d587fd582/videokarta-gigabyte-geforce-rtx-5060-windforce-max-oc-gv-n5060wf2max-oc-8gd/) |
+| `ardor-gaming-infinity-pro-aq27h1-chernyy.webp` | ARDOR GAMING INFINITY PRO AQ27H1 | 16 299 | [открыть](https://www.dns-shop.ru/product/7b1f39f10b79ce2e/27-monitor-ardor-gaming-infinity-pro-aq27h1-cernyj/) |
+| `xiaomi-g27qi-2026-chernyy.webp` | Xiaomi G27Qi 2026 | 14 999 | [открыть](https://www.dns-shop.ru/product/f7f76ce3bbb5d582/27-monitor-xiaomi-g27qi-2026-cernyj/) |
+| `ardor-gaming-darkstar-af24n1-chernyy.webp` | ARDOR GAMING DARKSTAR AF24N1 | 10 299 | [открыть](https://www.dns-shop.ru/product/391ef58ad39241db/238-monitor-ardor-gaming-darkstar-af24n1-cernyj/) |
+| `dexp-df22n2s-chernyy.webp` | DEXP DF22N2S | 5 599 | [открыть](https://www.dns-shop.ru/product/fe22af7980a0acf4/2145-monitor-dexp-df22n2s-cernyj/) |
+| `xiaomi-redmi-pad-2-wi-fi-128-gb-chernyy.webp` | Xiaomi REDMI Pad 2 Wi-Fi 128 ГБ | 25 999 | [открыть](https://www.dns-shop.ru/product/6b6bbfed37a5d0a4/11-planset-xiaomi-redmi-pad-2-wi-fi-256-gb-seryj/) |
+| `apple-ipad-wi-fi-128-gb-serebristyy.webp` | Apple iPad (11th Gen) Wi-Fi 128 ГБ | 48 999 | [открыть](https://www.dns-shop.ru/product/b96612c2f97ad21a/11-planset-apple-ipad-11th-gen-wi-fi-128-gb-serebristyj/) |
+| `huawei-matepad-11-5-wi-fi-128-gb-seryy.webp` | HUAWEI MatePad 11.5 (2025) Wi-Fi 128 ГБ | 27 799 | [открыть](https://www.dns-shop.ru/product/ce617ba778ded582/115-planset-huawei-matepad-115-2025-wi-fi-128-gb-seryj/) |
+| `honor-pad-x9b-max-wi-fi-128-gb-seryy.webp` | HONOR Pad X9b Max Wi-Fi 128 ГБ | 24 999 | [открыть](https://www.dns-shop.ru/product/a642723b6ed3d9cb/13-planset-honor-pad-x9b-max-wi-fi-128-gb-seryj/) |
+| `xiaomi-smart-band-10.webp` | Xiaomi Smart Band 10 | 3 199 | [открыть](https://www.dns-shop.ru/product/89ff98e92a35d0a4/fitnes-braslet-xiaomi-smart-band-10/) |
+| `apple-watch-se-3-40-mm.webp` | Apple Watch SE 3 40 mm | 25 499 | [открыть](https://www.dns-shop.ru/product/c8e4f1bf8dfad0a4/smart-casy-apple-watch-se-3-40-mm/) |
+| `xiaomi-redmi-watch-6-active.webp` | Xiaomi REDMI Watch 6 Active | 3 199 | [открыть](https://www.dns-shop.ru/product/780813d679acd9cb/smart-casy-xiaomi-redmi-watch-6-active/) |
+| `huawei-watch-gt-7-pro-46mm.webp` | HUAWEI Watch GT 7 Pro 46mm | 21 899 | [открыть](https://www.dns-shop.ru/product/d65156bd9c4fd9cb/smart-casy-huawei-watch-gt-7-pro-46mm/) |
+| `playstation-5-slim.webp` | PlayStation 5 Slim | 92 999 | [открыть](https://www.dns-shop.ru/product/2fa72ff1a4e7d582/igrovaa-konsol-playstation-5-slim/) |
+| `playstation-5-slim-digital-edition.webp` | PlayStation 5 Slim Digital Edition | 86 999 | [открыть](https://www.dns-shop.ru/product/24b43fd00d24d582/igrovaa-konsol-playstation-5-slim-digital-edition/) |
+| `playstation-5-pro.webp` | PlayStation 5 Pro | 189 999 | [открыть](https://www.dns-shop.ru/product/433f048a5ee4d582/igrovaa-konsol-playstation-5-pro/) |
+| `xiaomi-robot-vacuum-s40-belyy.webp` | Xiaomi Robot Vacuum S40 | 15 999 | [открыть](https://www.dns-shop.ru/product/f192c7d44ffbd582/robot-pylesos-xiaomi-robot-vacuum-s40-belyj/) |
+| `xiaomi-robot-vacuum-s40s-belyy.webp` | Xiaomi Robot Vacuum S40С | 11 199 | [открыть](https://www.dns-shop.ru/product/d8218b1024a7d582/robot-pylesos-xiaomi-robot-vacuum-s40s-belyj/) |
+| `xiaomi-robot-vacuum-x20-belyy.webp` | Xiaomi Robot Vacuum X20+ | 38 999 | [открыть](https://www.dns-shop.ru/product/d01fcd3baf7bed20/robot-pylesos-xiaomi-robot-vacuum-x20-belyj/) |
+| `xiaomi-robot-vacuum-h40-belyy.webp` | Xiaomi Robot Vacuum H40 | 20 399 | [открыть](https://www.dns-shop.ru/product/df4ce46a63a7d21a/robot-pylesos-xiaomi-robot-vacuum-h40-belyj/) |
+| `tp-link-archer-ax3000.webp` | TP-Link Archer AX3000 | 4 499 | [открыть](https://www.dns-shop.ru/product/7e3b8b2f3479d9cb/wi-fi-router-tp-link-archer-ax3000/) |
+| `tp-link-archer-ax1500.webp` | TP-Link Archer AX1500 | 3 999 | [открыть](https://www.dns-shop.ru/product/a1ba40ddbebeed20/wi-fi-router-tp-link-archer-ax1500/) |
+| `tp-link-archer-a64.webp` | TP-Link Archer A64 | 2 950 | [открыть](https://www.dns-shop.ru/product/c18a4465a12f2ff4/wi-fi-router-tp-link-archer-a64/) |
+| `huawei-wifi-be3-pro-ygjn-be33-20.webp` | HUAWEI WiFi BE3 Pro YGJN-BE33-20 | 4 399 | [открыть](https://www.dns-shop.ru/product/0be3e34741bdd9cb/wi-fi-router-huawei-wifi-be3-pro-ygjn-be33-20/) |
+| `dexp-dam-157ag-chernyy.webp` | DEXP DAM-157AG | 24 499 | [открыть](https://www.dns-shop.ru/product/bc6e5d0d4543be15/kofemasina-avtomaticeskaa-dexp-dam-157ag-cernyj/) |
+| `delonghi-magnifica-start-ecam220-60-b-chernyy.webp` | DeLonghi Magnifica Start ECAM220.60.B | 34 999 | [открыть](https://www.dns-shop.ru/product/c501550aecb83b82/kofemasina-avtomaticeskaa-delonghi-magnifica-start-ecam22060b-cernyj/) |
+| `philips-lattego-ep2331-10-chernyy.webp` | Philips LatteGo EP2331/10 | 32 499 | [открыть](https://www.dns-shop.ru/product/e27713f7b126a48a/kofemasina-avtomaticeskaa-philips-lattego-ep233110-cernyj/) |
+| `philips-ep1220-00-chernyy.webp` | Philips EP1220/00 | 25 999 | [открыть](https://www.dns-shop.ru/product/116e47d53e54fc02/kofemasina-avtomaticeskaa-philips-ep122000-cernyj/) |
 
-## DummyJSON
+## Демо-предложения других магазинов
 
-Изображения из открытого демонстрационного набора [DummyJSON](https://dummyjson.com/). Используются как иллюстрации в демо; отдельная лицензия в API не указана.
-
-| Файл в проекте | Источник |
-| --- | --- |
-| `realme-c35.webp` | [cdn.dummyjson.com/product-images/smartphones/realme-c35/thumbnail.webp](https://cdn.dummyjson.com/product-images/smartphones/realme-c35/thumbnail.webp) |
-| `lenovo-yoga-920.webp` | [cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/thumbnail.webp](https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/thumbnail.webp) |
-| `airpods-pro-2.webp` | [cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/thumbnail.webp](https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/thumbnail.webp) |
-| `airpods-max.webp` | [cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp](https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp) |
-| `beats-flex.webp` | [cdn.dummyjson.com/product-images/mobile-accessories/beats-flex-wireless-earphones/thumbnail.webp](https://cdn.dummyjson.com/product-images/mobile-accessories/beats-flex-wireless-earphones/thumbnail.webp) |
-| `apple-watch-s9.webp` | [cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp](https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp) |
+Ozon, WB, Техно Склад и Alexpress — демонстрационные предложения. Их цены детерминированно рассчитываются в `assets/js/data.js` от реальной цены DNS (коэффициенты 1,031–1,104 с небольшим джиттером) и помечены `demo: true`; к реальным данным магазинов они отношения не имеют.
 
 ## Примечания
 
-- Лицензии CC BY, CC BY-SA и Public Domain допускают повторное использование при указании автора и лицензии; ссылки ведут на страницы файлов с полными условиями.
-- Если вы планируете публичный продакшен, замените иллюстрации официальными фотографиями товаров, полученными от партнёров или правообладателей.
-- Тексты описаний товаров, характеристики и цены в каталоге — демонстрационные и сгенерированы для проекта.
+- Цены и наличие на DNS меняются ежедневно; данные в проекте зафиксированы на 18.12.2026 и автоматически не обновляются.
+- Парсер и промежуточные JSON-файлы лежат в `tools/dns-parser/`.
+- Если планируется публичный продакшен, данные стоит получать через партнёрские API/фиды магазинов и согласовать использование контента с правообладателями.
+- Сбор данных выполнялся для учебного проекта; перед повторным запуском парсера сверяйтесь с правилами сайта-источника (robots.txt, пользовательское соглашение).
