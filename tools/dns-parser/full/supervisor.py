@@ -108,7 +108,7 @@ def main():
                 return
             if not jina_ready():
                 blocked_streak += 1
-                wait = min(1800, 300 * (2 ** (blocked_streak - 1)))  # 5, 10, 20, 30 мин
+                wait = min(7200, 1800 * (2 ** (blocked_streak - 1)))  # 30, 60, 120, далее по 120 мин
                 log(f"ждём разблокировки {wait // 60} мин (подряд неудач: {blocked_streak})")
                 time.sleep(wait)
                 continue
