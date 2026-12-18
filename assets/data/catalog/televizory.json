@@ -1,0 +1,962 @@
+[
+ {
+  "dnsId": "a9f9a3ed046ad9cb",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "55\" (140 см) Телевизор TCL 55C6K черный",
+  "shortSpecs": "Mini LED, QLED, 4K UltraHD, Wi-Fi, 144 Гц, Google TV, HDMI х 4, USB х 1 шт",
+  "specs": [
+   [
+    "Экран",
+    "55\", 4K UltraHD, 3840x2160, QLED"
+   ],
+   [
+    "Тип подсветки LED",
+    "Mini LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "144 Гц"
+   ],
+   [
+    "ОС",
+    "Google TV"
+   ],
+   [
+    "Память",
+    "оперативная 3 Гб, постоянная 32 Гб"
+   ]
+  ],
+  "price": null,
+  "rating": 4.83,
+  "reviews": 3000,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/a182c97171aa3bbf9978b252e5ea0393/e87ce86cea1bc68f0e49a94d68645df465326db90de177d9e3eab654c1587cf2.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/a9f9a3ed046ad9cb/55-140-sm-televizor-tcl-55c6k-cernyj/",
+  "dnsCode": "5621977",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "0525152b046bd9cb",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "65\" (165 см) Телевизор TCL 65C6K черный",
+  "shortSpecs": "Mini LED, QLED, 4K UltraHD, Wi-Fi, 144 Гц, Google TV, HDMI х 4, USB х 1 шт",
+  "specs": [
+   [
+    "Экран",
+    "65\", 4K UltraHD, 3840x2160, QLED"
+   ],
+   [
+    "Тип подсветки LED",
+    "Mini LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "144 Гц"
+   ],
+   [
+    "ОС",
+    "Google TV"
+   ],
+   [
+    "Память",
+    "оперативная 3 Гб, постоянная 32 Гб"
+   ]
+  ],
+  "price": null,
+  "rating": 4.83,
+  "reviews": 3000,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/ab5de35ee081c99205708e6c72002e7d/f4a6ad054a232d4b0fd31e978803d77989bb59380c93af3db7c05ee85fe010ca.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/0525152b046bd9cb/65-165-sm-televizor-tcl-65c6k-cernyj/",
+  "dnsCode": "5621979",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "3b07a22ef159d582",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "32\" (81 см) Телевизор Aceline 32FEN2 черный",
+  "shortSpecs": "Direct LED, FullHD, 60 Гц, HDMI х 3, USB х 2 шт",
+  "specs": [
+   [
+    "Экран",
+    "32\", FullHD, 1920x1080"
+   ],
+   [
+    "Тип подсветки LED",
+    "Direct LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "60 Гц"
+   ],
+   [
+    "Размер VESA",
+    "100 x 100"
+   ],
+   [
+    "С подставкой",
+    "719 мм х456 мм x150.5 мм"
+   ]
+  ],
+  "price": 10999,
+  "rating": 4.69,
+  "reviews": 5300,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/cccb2dbeccc516d06dd0a18ee6edff18/d85185b908c2bf222807161770f3283620b1ad053b1d3ac1a3d0a3879a3f2c71.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/3b07a22ef159d582/32-81-sm-televizor-aceline-32fen2-cernyj/",
+  "dnsCode": "5455148",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "eaf4f0de9d9ad9cb",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "43\" (109 см) Телевизор Xiaomi TV A Pro 43 2026 серый",
+  "shortSpecs": "Direct LED, QLED, 4K UltraHD, Wi-Fi, 60 Гц, Android TV, HDMI х 3, USB х 1 шт",
+  "specs": [
+   [
+    "Экран",
+    "43\", 4K UltraHD, 3840x2160, QLED"
+   ],
+   [
+    "Тип подсветки LED",
+    "Direct LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "60 Гц"
+   ],
+   [
+    "ОС",
+    "Android TV"
+   ],
+   [
+    "Память",
+    "оперативная 2 Гб, постоянная 8 Гб"
+   ]
+  ],
+  "price": 29999,
+  "rating": 4.66,
+  "reviews": 3500,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/d9da46b9f0bbf70364b0f4e70a5f6dc2/75d0689cea9a34b191eba95a1abb9d0f236c32f30460cdb4bec4c55787eacad0.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/eaf4f0de9d9ad9cb/43-109-sm-televizor-xiaomi-tv-a-pro-43-2026-seryj/",
+  "dnsCode": "5642423",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "aa9390ce5adcd582",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "50\" (127 см) Телевизор Xiaomi TV A Pro 50 2026 серый",
+  "shortSpecs": "Direct LED, QLED, 4K UltraHD, Wi-Fi, 60 Гц, Android TV, HDMI х 3, USB х 1 шт",
+  "specs": [
+   [
+    "Экран",
+    "50\", 4K UltraHD, 3840x2160, QLED"
+   ],
+   [
+    "Тип подсветки LED",
+    "Direct LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "60 Гц"
+   ],
+   [
+    "ОС",
+    "Android TV"
+   ],
+   [
+    "Память",
+    "оперативная 2 Гб, постоянная 8 Гб"
+   ]
+  ],
+  "price": null,
+  "rating": 4.66,
+  "reviews": 3500,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/06c88fdaf1c32103f2f756f55c20f859/463aa9acfebc92bf7dd1c5809e07036bde6049290d3f889d2f99e8656809e472.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/aa9390ce5adcd582/50-127-sm-televizor-xiaomi-tv-a-pro-50-2026-seryj/",
+  "dnsCode": "5633666",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "82c2cfd0b2d38b3e",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "43\" (108 см) Телевизор TCL 43P7L черный",
+  "shortSpecs": "Direct LED, QLED, 4K UltraHD, Wi-Fi, 60 Гц, Google TV, HDMI х 2, USB х 2 шт",
+  "specs": [
+   [
+    "Экран",
+    "43\", 4K UltraHD, 3840x2160, QLED"
+   ],
+   [
+    "Тип подсветки LED",
+    "Direct LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "60 Гц"
+   ],
+   [
+    "ОС",
+    "Google TV"
+   ],
+   [
+    "Память",
+    "оперативная 2 Гб, постоянная 16 Гб"
+   ]
+  ],
+  "price": 33499,
+  "rating": 4.78,
+  "reviews": 344,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/a21fc84d947bef20bc6ca4bccbdb1c23/54afbb32a5702f6c131da646c5a0d496be7d3781814ba5d6577b53f4c69d896b.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/82c2cfd0b2d38b3e/43-108-sm-televizor-tcl-43p7l-cernyj/",
+  "dnsCode": "9367788",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "a0a83bf4f15ad582",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "43\" (108 см) Телевизор Aceline 43FEN2 черный",
+  "shortSpecs": "Direct LED, FullHD, 60 Гц, HDMI х 3, USB х 2 шт",
+  "specs": [
+   [
+    "Экран",
+    "43\", FullHD, 1920x1080"
+   ],
+   [
+    "Тип подсветки LED",
+    "Direct LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "60 Гц"
+   ],
+   [
+    "Размер VESA",
+    "200 x 200"
+   ],
+   [
+    "С подставкой",
+    "954.5 мм х590.3 мм x171.5 мм"
+   ]
+  ],
+  "price": 16999,
+  "rating": 4.69,
+  "reviews": 5300,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/0200c8982135a4740faf3d7f96d88675/2c4c7d0d30dec4a559b8331c0bd845f0ade4b1d58ad8b755424944bd86426a88.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/a0a83bf4f15ad582/43-108-sm-televizor-aceline-43fen2-cernyj/",
+  "dnsCode": "5455153",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "02e0d5e2f15ad582",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "40\" (101 см) Телевизор Aceline 40FEN2 черный",
+  "shortSpecs": "Direct LED, FullHD, 60 Гц, HDMI х 3, USB х 2 шт",
+  "specs": [
+   [
+    "Экран",
+    "40\", FullHD, 1920x1080"
+   ],
+   [
+    "Тип подсветки LED",
+    "Direct LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "60 Гц"
+   ],
+   [
+    "Размер VESA",
+    "200 x 200"
+   ],
+   [
+    "С подставкой",
+    "891.8 мм х558.6 мм"
+   ]
+  ],
+  "price": 14999,
+  "rating": 4.69,
+  "reviews": 5300,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/ec0117f09149795d8b4ef1cc3841d16c/d6a4adc4b725b9d0c1fc33e54a8d707b2a2c7980d8fa41aed2f080bff01fa038.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/02e0d5e2f15ad582/40-101-sm-televizor-aceline-40fen2-cernyj/",
+  "dnsCode": "5455151",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "262c55b89d9cd9cb",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "55\" (139 см) Телевизор Xiaomi TV A Pro 55 2026 серый",
+  "shortSpecs": "Direct LED, QLED, 4K UltraHD, Wi-Fi, 60 Гц, Android TV, HDMI х 3, USB х 1 шт",
+  "specs": [
+   [
+    "Экран",
+    "55\", 4K UltraHD, 3840x2160, QLED"
+   ],
+   [
+    "Тип подсветки LED",
+    "Direct LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "60 Гц"
+   ],
+   [
+    "ОС",
+    "Android TV"
+   ],
+   [
+    "Память",
+    "оперативная 2 Гб, постоянная 8 Гб"
+   ]
+  ],
+  "price": null,
+  "rating": 4.66,
+  "reviews": 3500,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/7c624b8d987318819e71cc501911ec92/599c04b576bb6b83cf9dd0da470a1f3cc4950f3f62b7c7e59acb2df103a48d79.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/262c55b89d9cd9cb/55-139-sm-televizor-xiaomi-tv-a-pro-55-2026-seryj/",
+  "dnsCode": "5642426",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "d0fd28b0534dd9cb",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "50\" (126 см) Телевизор TCL 50P7L черный",
+  "shortSpecs": "Direct LED, QLED, 4K UltraHD, Wi-Fi, 60 Гц, Google TV, HDMI х 2, USB х 2 шт",
+  "specs": [
+   [
+    "Экран",
+    "50\", 4K UltraHD, 3840x2160, QLED"
+   ],
+   [
+    "Тип подсветки LED",
+    "Direct LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "60 Гц"
+   ],
+   [
+    "ОС",
+    "Google TV"
+   ],
+   [
+    "Память",
+    "оперативная 2 Гб, постоянная 16 Гб"
+   ]
+  ],
+  "price": 42999,
+  "rating": 4.78,
+  "reviews": 344,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/214288262f88ca305f0a87e6395b4d08/78df9b9a756cbcbf8c7640b1b893a0d39a68f55ca26f446be5727df1627ba5f4.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/d0fd28b0534dd9cb/50-126-sm-televizor-tcl-50p7l-cernyj/",
+  "dnsCode": "5923289",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "1cfb64d2d014d582",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "32\" (80 см) Телевизор Xiaomi TV A Pro 32 2026 серый",
+  "shortSpecs": "Direct LED, QLED, HD, Wi-Fi, 60 Гц, Android TV, HDMI х 2, USB х 1 шт",
+  "specs": [
+   [
+    "Экран",
+    "32\", HD, 1366x768, QLED"
+   ],
+   [
+    "Тип подсветки LED",
+    "Direct LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "60 Гц"
+   ],
+   [
+    "ОС",
+    "Android TV"
+   ],
+   [
+    "Память",
+    "оперативная 1 Гб, постоянная 8 Гб"
+   ]
+  ],
+  "price": 16999,
+  "rating": 4.66,
+  "reviews": 3500,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/7574c0d33670d086d22a7137912ce6ad/6907afaded53456788a56ee3d3706bf8af42d904d8453d2acba7f40f323c1828.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/1cfb64d2d014d582/32-80-sm-televizor-xiaomi-tv-a-pro-32-2026-seryj/",
+  "dnsCode": "5651993",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "717a77a32fd5b64f",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "43\" (108 см) Телевизор Hisense 43E7S черный",
+  "shortSpecs": "Direct LED, QLED, 4K UltraHD, Wi-Fi, 60 Гц, HomeOS, HDMI х 3, USB х 2 шт",
+  "specs": [
+   [
+    "Экран",
+    "43\", 4K UltraHD, 3840x2160, QLED"
+   ],
+   [
+    "Тип подсветки LED",
+    "Direct LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "60 Гц"
+   ],
+   [
+    "ОС",
+    "HomeOS"
+   ],
+   [
+    "Размер VESA",
+    "200 x 300"
+   ]
+  ],
+  "price": 31999,
+  "rating": 4.75,
+  "reviews": 211,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/eb1a7ca9afd1e5d4319c1d6fc9ffa59a/9442c4404e8157d750288a18ec24ffc1481d8f6e230d0c33058aabce6af535b4.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/717a77a32fd5b64f/43-108-sm-televizor-hisense-43e7s-cernyj/",
+  "dnsCode": "9355684",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "2adab9d5938c8628",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "55\" (139 см) Телевизор TCL 55P7L черный",
+  "shortSpecs": "Direct LED, QLED, 4K UltraHD, Wi-Fi, 60 Гц, Google TV, HDMI х 2, USB х 2 шт",
+  "specs": [
+   [
+    "Экран",
+    "55\", 4K UltraHD, 3840x2160, QLED"
+   ],
+   [
+    "Тип подсветки LED",
+    "Direct LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "60 Гц"
+   ],
+   [
+    "ОС",
+    "Google TV"
+   ],
+   [
+    "Память",
+    "оперативная 2 Гб, постоянная 16 Гб"
+   ]
+  ],
+  "price": 43999,
+  "rating": 4.78,
+  "reviews": 344,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/71e15c011d7e97401bcb29f080948afb/0ac8184fbde445abcb01701a2c26da558bb3b4fd2d066fd1ddadbffc4c48384b.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/2adab9d5938c8628/55-139-sm-televizor-tcl-55p7l-cernyj/",
+  "dnsCode": "9357699",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "1d6e9386087bd582",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "75\" (190.5 см) Телевизор TCL 75C6K черный",
+  "shortSpecs": "Mini LED, QLED, 4K UltraHD, Wi-Fi, 144 Гц, Google TV, HDMI х 4, USB х 1 шт",
+  "specs": [
+   [
+    "Экран",
+    "75\", 4K UltraHD, 3840x2160, QLED"
+   ],
+   [
+    "Тип подсветки LED",
+    "Mini LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "144 Гц"
+   ],
+   [
+    "ОС",
+    "Google TV"
+   ],
+   [
+    "Память",
+    "оперативная 3 Гб, постоянная 32 Гб"
+   ]
+  ],
+  "price": null,
+  "rating": 4.83,
+  "reviews": 3000,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/9c19ad10d3fa3e3b8c54c44520d7e177/e5c5ef0e55be7e839f79cacb9b4bc90b6883f1451859c6a18d8a42638b5b32c7.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/1d6e9386087bd582/75-1905-sm-televizor-tcl-75c6k-cernyj/",
+  "dnsCode": "5622795",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "ebc325e2e6ce0661",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "32\" (80 см) Телевизор Hisense 32A5S черный",
+  "shortSpecs": "Direct LED, QLED, FullHD, Wi-Fi, 60 Гц, HomeOS, HDMI х 2, USB х 1 шт",
+  "specs": [
+   [
+    "Экран",
+    "32\", FullHD, 1920x1080, QLED"
+   ],
+   [
+    "Тип подсветки LED",
+    "Direct LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "60 Гц"
+   ],
+   [
+    "ОС",
+    "HomeOS"
+   ],
+   [
+    "Размер VESA",
+    "100 x 100"
+   ]
+  ],
+  "price": 20999,
+  "rating": 4.8,
+  "reviews": 121,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/6ffc5cf3977619999b04b655eb70775a/71756d6192718d7f993216ff184431e573fa58d913f34eb241dc5813231c55d4.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/ebc325e2e6ce0661/32-80-sm-televizor-hisense-32a5s-cernyj/",
+  "dnsCode": "9356720",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "5870d6ec794f7e04",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "24\" (61 см) Телевизор EVO TV 24 White New белый",
+  "shortSpecs": "Direct LED, HD, Wi-Fi, 60 Гц, Google TV, HDMI х 3, USB х 2 шт",
+  "specs": [
+   [
+    "Экран",
+    "24\", HD, 1366x768"
+   ],
+   [
+    "Тип подсветки LED",
+    "Direct LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "60 Гц"
+   ],
+   [
+    "ОС",
+    "Google TV"
+   ],
+   [
+    "Память",
+    "оперативная 1 Гб, постоянная 64 Гб"
+   ]
+  ],
+  "price": 11999,
+  "rating": 4.8,
+  "reviews": 155,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/179dbede8898ef5c22a14bda1fd3339d/139e244829145fba95c0db8b4c874ded7e4a9538cfb2eb2de8867f3a64271755.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/5870d6ec794f7e04/24-61-sm-televizor-evo-tv-24-white-new-belyj/",
+  "dnsCode": "9370317",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "c37ceae102fed9cb",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "55\" (140 см) Телевизор Haier 55 HQLED S2 Pro черный",
+  "shortSpecs": "Direct LED, HQLED, 4K UltraHD, Wi-Fi, 60 Гц, Android TV, HDMI х 4, USB х 2 шт",
+  "specs": [
+   [
+    "Экран",
+    "55\", 4K UltraHD, 3840x2160, HQLED"
+   ],
+   [
+    "Тип подсветки LED",
+    "Direct LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "60 Гц"
+   ],
+   [
+    "ОС",
+    "Android TV"
+   ],
+   [
+    "Память",
+    "оперативная 2 Гб, постоянная 32 Гб"
+   ]
+  ],
+  "price": 42799,
+  "rating": 4.72,
+  "reviews": 307,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/609aa0cbbf23a395095508cc72877e46/7d7874147cbadc80c9d69202a177903b593b71ed4b28892489a71c6430168bb3.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/c37ceae102fed9cb/55-140-sm-televizor-haier-55-hqled-s2-pro-cernyj/",
+  "dnsCode": "5661931",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "024239fcc3ff09f0",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "50\" (126 см) Телевизор Hisense 50E7S черный",
+  "shortSpecs": "Direct LED, QLED, 4K UltraHD, Wi-Fi, 60 Гц, HomeOS, HDMI х 3, USB х 2 шт",
+  "specs": [
+   [
+    "Экран",
+    "50\", 4K UltraHD, 3840x2160, QLED"
+   ],
+   [
+    "Тип подсветки LED",
+    "Direct LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "60 Гц"
+   ],
+   [
+    "ОС",
+    "HomeOS"
+   ],
+   [
+    "Размер VESA",
+    "200 x 400"
+   ]
+  ],
+  "price": 36999,
+  "rating": 4.75,
+  "reviews": 211,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/2010c77a214ffbe29a4da3309bf83ea4/c86418cfed5f67e1ebc3592c8d8158ccda17ff91496aba19cd18834120edbbe7.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/024239fcc3ff09f0/50-126-sm-televizor-hisense-50e7s-cernyj/",
+  "dnsCode": "9356724",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "b584c5fe8934d9cb",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "65\" (163 см) Телевизор Xiaomi TV A Pro 65 2026 серый",
+  "shortSpecs": "Direct LED, QLED, 4K UltraHD, Wi-Fi, 60 Гц, Android TV, HDMI х 3, USB х 1 шт",
+  "specs": [
+   [
+    "Экран",
+    "65\", 4K UltraHD, 3840x2160, QLED"
+   ],
+   [
+    "Тип подсветки LED",
+    "Direct LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "60 Гц"
+   ],
+   [
+    "ОС",
+    "Android TV"
+   ],
+   [
+    "Память",
+    "оперативная 2 Гб, постоянная 8 Гб"
+   ]
+  ],
+  "price": null,
+  "rating": 4.66,
+  "reviews": 3500,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/c663248aaac8f6d27b3b320cdbe1b95d/4a3289ac7321ee50a28014d8fcff8a7059d4f6ca68b31be7d0789cdbf0d739ae.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/b584c5fe8934d9cb/65-163-sm-televizor-xiaomi-tv-a-pro-65-2026-seryj/",
+  "dnsCode": "5639553",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "06066c1a8931d9cb",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "50\" (127 см) Телевизор Xiaomi TV A 50 2026 черный",
+  "shortSpecs": "Direct LED, 4K UltraHD, Wi-Fi, 60 Гц, Android TV, HDMI х 3, USB х 1 шт",
+  "specs": [
+   [
+    "Экран",
+    "50\", 4K UltraHD, 3840x2160"
+   ],
+   [
+    "Тип подсветки LED",
+    "Direct LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "60 Гц"
+   ],
+   [
+    "ОС",
+    "Android TV"
+   ],
+   [
+    "Память",
+    "оперативная 2 Гб, постоянная 8 Гб"
+   ]
+  ],
+  "price": 30499,
+  "rating": 4.68,
+  "reviews": 1400,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/344c8736c1d1672908b16ef62b568f72/661e422ca759e801c00f7d5d08d57fca1041b59a020f42c3bd4f8c87b2b4848a.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/06066c1a8931d9cb/50-127-sm-televizor-xiaomi-tv-a-50-2026-cernyj/",
+  "dnsCode": "5639550",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "1cc17167f8a32f8f",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "43\" (108 см) Телевизор Samsung UE43U7000HUXPY черный",
+  "shortSpecs": "Direct LED, 4K UltraHD, Wi-Fi, 60 Гц, Tizen, HDMI х 3, USB х 1 шт",
+  "specs": [
+   [
+    "Экран",
+    "43\", 4K UltraHD, 3840x2160"
+   ],
+   [
+    "Тип подсветки LED",
+    "Direct LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "60 Гц"
+   ],
+   [
+    "ОС",
+    "Tizen"
+   ],
+   [
+    "Размер VESA",
+    "200 x 200"
+   ]
+  ],
+  "price": null,
+  "rating": 4.83,
+  "reviews": 100,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/0e129db2e0ff405619a8ac0a0eafb0c5/95529f20c733f943042206675d91623391e2386629236f5c0949800ec3a0d5e3.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/1cc17167f8a32f8f/43-108-sm-televizor-samsung-ue43u7000huxpy-cernyj/",
+  "dnsCode": "9370645",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "110847c350639def",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "32\" (80 см) Телевизор Aceline 32HSN1 черный",
+  "shortSpecs": "Direct LED, HD, 60 Гц, HDMI х 2, USB х 2 шт",
+  "specs": [
+   [
+    "Экран",
+    "32\", HD, 1366x768"
+   ],
+   [
+    "Тип подсветки LED",
+    "Direct LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "60 Гц"
+   ],
+   [
+    "Размер VESA",
+    "200 x 100"
+   ],
+   [
+    "С подставкой",
+    "718 мм х477.6 мм x214.4 мм"
+   ]
+  ],
+  "price": 9499,
+  "rating": 4.6,
+  "reviews": 46,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/c15a5e360a962447d43ca6cb7bc70e5d/e5e9044a451537a5b23f0df92c47ace4e5ec230940ebedb860110f65f3393158.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/110847c350639def/32-80-sm-televizor-aceline-32hsn1-cernyj/",
+  "dnsCode": "9320739",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "1c122b737d909d9f",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "43\" (109 см) Телевизор DEXP 43UEG1 черный",
+  "shortSpecs": "Direct LED, 4K UltraHD, Wi-Fi, 60 Гц, Google TV, HDMI х 3, USB х 2 шт",
+  "specs": [
+   [
+    "Экран",
+    "43\", 4K UltraHD, 3840x2160"
+   ],
+   [
+    "Тип подсветки LED",
+    "Direct LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "60 Гц"
+   ],
+   [
+    "ОС",
+    "Google TV"
+   ],
+   [
+    "Память",
+    "оперативная 2 Гб, постоянная 64 Гб"
+   ]
+  ],
+  "price": 24999,
+  "rating": 4.78,
+  "reviews": 45,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/d25462ff40c8aa4ca25aea0d9e608788/94d1418a752fe4a88e7f0f435192ccf89357ec6ef2835ba80b9c9f4a47899b20.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/1c122b737d909d9f/43-109-sm-televizor-dexp-43ueg1-cernyj/",
+  "dnsCode": "9298403",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "43f198e53d90ae42",
+  "category": "televizory",
+  "categoryName": "Телевизоры",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/",
+  "title": "65\" (164 см) Телевизор TCL 65C7L черный",
+  "shortSpecs": "Mini LED, SQD, 4K UltraHD, Wi-Fi, 144 Гц, Google TV, HDMI х 4, USB х 1 шт",
+  "specs": [
+   [
+    "Экран",
+    "65\", 4K UltraHD, 3840x2160, SQD"
+   ],
+   [
+    "Тип подсветки LED",
+    "Mini LED"
+   ],
+   [
+    "Частота обновления экрана",
+    "144 Гц"
+   ],
+   [
+    "ОС",
+    "Google TV"
+   ],
+   [
+    "Память",
+    "оперативная 3 Гб, постоянная 64 Гб"
+   ]
+  ],
+  "price": 109999,
+  "rating": 4.81,
+  "reviews": 225,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/acf7b87230383cb9c6cd92bdec9c65ab/97c9a5e8d3c0ab519673e0838cddb1ae4546be36967c394e24271cd2c230148e.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/43f198e53d90ae42/65-164-sm-televizor-tcl-65c7l-cernyj/",
+  "dnsCode": "9358505",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ }
+]

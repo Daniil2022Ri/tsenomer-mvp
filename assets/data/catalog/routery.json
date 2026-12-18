@@ -1,0 +1,786 @@
+[
+ {
+  "dnsId": "7e3b8b2f3479d9cb",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер TP-Link Archer AX3000",
+  "shortSpecs": "1x WAN, 4x LAN, 100 Мбит/с, 1000 Мбит/с, 4 (802.11n), 5 (802.11ac), 6 (802.11ax), Wi-Fi 2976 Мбит/с, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "1x WAN, 4x LAN"
+   ],
+   [
+    "Передача данных",
+    "100 Мбит/с, 1000 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac), 6 (802.11ax)"
+   ]
+  ],
+  "price": 4499,
+  "rating": 4.81,
+  "reviews": 2000,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/8ac6bbbdb9203ba3f48ddcd8665764a4/ef54b23cce47180a5f8753d7b487f72d0582b758a666ff6c8932f827c6713940.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/7e3b8b2f3479d9cb/wi-fi-router-tp-link-archer-ax3000/",
+  "dnsCode": "5629247",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "a1ba40ddbebeed20",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер TP-Link Archer AX1500",
+  "shortSpecs": "1x WAN, 4x LAN, 100 Мбит/с, 1000 Мбит/с, 4 (802.11n), 5 (802.11ac), 6 (802.11ax), Wi-Fi 1501 Мбит/с, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "1x WAN, 4x LAN"
+   ],
+   [
+    "Передача данных",
+    "1000 Мбит/с, 100 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac), 6 (802.11ax)"
+   ]
+  ],
+  "price": 3999,
+  "rating": 4.84,
+  "reviews": 6600,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/8ea1406267de09397d766c97842322a4/15e2358066dae75d83199739030e13d6370935716ada7d6dd36764a33bed68b9.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/a1ba40ddbebeed20/wi-fi-router-tp-link-archer-ax1500/",
+  "dnsCode": "5032016",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "c18a4465a12f2ff4",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер TP-Link Archer A64",
+  "shortSpecs": "1x WAN, 4x LAN, 100 Мбит/с, 1000 Мбит/с, 4 (802.11n), 5 (802.11ac), Wi-Fi 1267 Мбит/с, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "1x WAN, 4x LAN"
+   ],
+   [
+    "Передача данных",
+    "100 Мбит/с, 1000 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac)"
+   ]
+  ],
+  "price": 2950,
+  "rating": 4.85,
+  "reviews": 1100,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/5f4b787f806ddc9f9b086a9035ab68b0/aec9c9df807f1a3938863d9eecf2b3c605859cea44c8dac9f4ed2c563f4d69d2.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/c18a4465a12f2ff4/wi-fi-router-tp-link-archer-a64/",
+  "dnsCode": "5358636",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "0be3e34741bdd9cb",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер HUAWEI WiFi BE3 Pro YGJN-BE33-20",
+  "shortSpecs": "4x LAN/WAN, 100 Мбит/с, 1000 Мбит/с, 2500 Мбит/с, 4 (802.11n), 5 (802.11ac), 6 (802.11ax), 7 (802.11be), Wi-Fi 3570 Мбит/с, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "4x LAN/WAN"
+   ],
+   [
+    "Передача данных",
+    "100 Мбит/с, 1000 Мбит/с, 2500 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac), 6 (802.11ax), 7 (802.11be)"
+   ]
+  ],
+  "price": 4399,
+  "rating": 4.79,
+  "reviews": 1200,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/2a1b27f8b92ffab1bfdb02a30ea202cf/cc9da5130a683ef19df9c301c84da2aeaab145b04f2f98051c5598c879817ad2.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/0be3e34741bdd9cb/wi-fi-router-huawei-wifi-be3-pro-ygjn-be33-20/",
+  "dnsCode": "5631329",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "97c461cff0b61b80",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер TP-Link Archer C54",
+  "shortSpecs": "1x WAN, 4x LAN, 100 Мбит/с, 4 (802.11n), 5 (802.11ac), Wi-Fi 1167 Мбит/с, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "1x WAN, 4x LAN"
+   ],
+   [
+    "Передача данных",
+    "100 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac)"
+   ]
+  ],
+  "price": 2199,
+  "rating": 4.79,
+  "reviews": 5400,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st4/fit/300/300/1c14a555df19784c5ef9e92e66f58d3b/ea540c1c041cccc74f6635ca3f74404ccb6769328e5697c455da48106c1e7c97.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/97c461cff0b61b80/wi-fi-router-tp-link-archer-c54/",
+  "dnsCode": "4709201",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "da1260926539d582",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер Huawei AX1",
+  "shortSpecs": "4x LAN/WAN, 100 Мбит/с, 1000 Мбит/с, 10 Мбит/с, 4 (802.11n), 5 (802.11ac), Wi-Fi 1167 Мбит/с, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "4x LAN/WAN"
+   ],
+   [
+    "Передача данных",
+    "100 Мбит/с, 1000 Мбит/с, 10 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac)"
+   ]
+  ],
+  "price": 2199,
+  "rating": 4.76,
+  "reviews": 3800,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/c7651852d8537075a6b838682bc24de8/a703baa5692b2e6ef8afd7e7a4f83682a741f180b882fb6487d58b271510e3bb.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/da1260926539d582/wi-fi-router-huawei-ax1/",
+  "dnsCode": "5487629",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "710c07ed64d71b80",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер TP-Link Archer A5",
+  "shortSpecs": "1x WAN, 4x LAN, 100 Мбит/с, 4 (802.11n), 5 (802.11ac), Wi-Fi 1167 Мбит/с, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "1x WAN, 4x LAN"
+   ],
+   [
+    "Передача данных",
+    "100 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac)"
+   ]
+  ],
+  "price": 2299,
+  "rating": 4.78,
+  "reviews": 2400,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/d28225326dd0279fa075e55d30a5471a/d3a05492daadd7ab545ced770ee42692779ab5527573ad848fe6fd6cbd4b9f5f.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/710c07ed64d71b80/wi-fi-router-tp-link-archer-a5/",
+  "dnsCode": "1359528",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "e52d4a4c1c35d582",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер Netcraze Hopper NC-3811",
+  "shortSpecs": "4x LAN/WAN, 1000 Мбит/с, 4 (802.11n), 5 (802.11ac), 6 (802.11ax), Wi-Fi 2976 Мбит/с, USB 3.2 Gen 1 Type-A x 1, 3G, 4G, 4G/LTE, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "4x LAN/WAN"
+   ],
+   [
+    "Передача данных",
+    "1000 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac), 6 (802.11ax)"
+   ],
+   [
+    "Функции USB",
+    "DLNA-сервер, FTP-сервер, Time Machine, Torrent-клиент"
+   ]
+  ],
+  "price": 11799,
+  "rating": 4.9,
+  "reviews": 1200,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/09de1042f39ebdecda3b1ed6339b022e/dcc91201fbc6a49a58f3ab3a10467d4f38f628cb2243bb4e8532045e492def66.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/e52d4a4c1c35d582/wi-fi-router-netcraze-hopper-nc-3811/",
+  "dnsCode": "5667755",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "8c4e60719294d582",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер Netcraze GIGA NC-1012",
+  "shortSpecs": "5x LAN/WAN, 1000 Мбит/с, 2500 Мбит/с, 4 (802.11n), 5 (802.11ac), 6 (802.11ax), Wi-Fi 2976 Мбит/с, USB 2.0 Type-A x 1, USB 3.2 Gen 1 Type-A x 1, 3G, 4G, 4G/LTE, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "5x LAN/WAN"
+   ],
+   [
+    "Передача данных",
+    "2500 Мбит/с, 1000 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac), 6 (802.11ax)"
+   ],
+   [
+    "Функции USB",
+    "CDC‑Ethernet, DLNA-сервер, FTP-сервер, NDIS"
+   ]
+  ],
+  "price": 15399,
+  "rating": 4.91,
+  "reviews": 1400,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/90e98c529e23f1aba8c1fb0f86c2456a/8a74da563855abde7662e21209e5fb8539969346138de285940a92aba4c92b11.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/8c4e60719294d582/wi-fi-router-netcraze-giga-nc-1012/",
+  "dnsCode": "5641172",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "64c6a150f411d9cb",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер Huawei AX1",
+  "shortSpecs": "4x LAN/WAN, 100 Мбит/с, 1000 Мбит/с, 4 (802.11n), 5 (802.11ac), Wi-Fi 1167 Мбит/с, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "4x LAN/WAN"
+   ],
+   [
+    "Передача данных",
+    "100 Мбит/с, 1000 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac)"
+   ]
+  ],
+  "price": 2199,
+  "rating": 4.76,
+  "reviews": 3800,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/73690c5dbb04287977c48b6005b6d2e1/11465cc6130344ec69ed516864d2feb06b71887cf445768df004f33fc8948c17.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/64c6a150f411d9cb/wi-fi-router-huawei-ax1/",
+  "dnsCode": "5619121",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "1c0153a5ecd0d582",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер Xiaomi Router AX3000T",
+  "shortSpecs": "4x LAN/WAN, 100 Мбит/с, 1000 Мбит/с, 10 Мбит/с, 4 (802.11n), 5 (802.11ac), 6 (802.11ax), Wi-Fi 2976 Мбит/с, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "4x LAN/WAN"
+   ],
+   [
+    "Передача данных",
+    "100 Мбит/с, 1000 Мбит/с, 10 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac), 6 (802.11ax)"
+   ]
+  ],
+  "price": 3499,
+  "rating": 4.83,
+  "reviews": 1500,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/92fbf8e00409b790ea1228b2d0b7725b/64883fd465ea2200ce1df5d397332a9ebb8c32aa6f12259e495e03bcd6368e60.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/1c0153a5ecd0d582/wi-fi-router-xiaomi-router-ax3000t/",
+  "dnsCode": "5454418",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "5ace61a6da97ed20",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер TP-Link Archer C86",
+  "shortSpecs": "1x WAN, 4x LAN, 100 Мбит/с, 1000 Мбит/с, 4 (802.11n), 5 (802.11ac), Wi-Fi 1900 Мбит/с, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "1x WAN, 4x LAN"
+   ],
+   [
+    "Передача данных",
+    "1000 Мбит/с, 100 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac)"
+   ]
+  ],
+  "price": 3299,
+  "rating": 4.86,
+  "reviews": 1200,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st4/fit/300/300/6ed4ed86bcb8c3411e84126d113051bb/59844f74a6a52b2a212d6b19fc2cbe08dad3c6e5a2dca1cb7434d946f23190de.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/5ace61a6da97ed20/wi-fi-router-tp-link-archer-c86/",
+  "dnsCode": "5411419",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "5cfadc45937ad582",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер Netcraze Speedster NC-3013",
+  "shortSpecs": "4x LAN/WAN, 100 Мбит/с, 1000 Мбит/с, 4 (802.11n), 5 (802.11ac), Wi-Fi 1167 Мбит/с, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "4x LAN/WAN"
+   ],
+   [
+    "Передача данных",
+    "100 Мбит/с, 1000 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac)"
+   ]
+  ],
+  "price": null,
+  "rating": 4.88,
+  "reviews": 1400,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/0d1051f72416270e83bc4cb9511a24b4/a1ff925c6c6d843e8f8571e4d1bf28594e3fed3304a0c078ab0300f8a841adbe.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/5cfadc45937ad582/wi-fi-router-netcraze-speedster-nc-3013/",
+  "dnsCode": "5641342",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "660499f7a93f3332",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер TP-Link Archer C80",
+  "shortSpecs": "1x WAN, 4x LAN, 100 Мбит/с, 1000 Мбит/с, 10 Мбит/с, 4 (802.11n), 5 (802.11ac), Wi-Fi 1900 Мбит/с, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "1x WAN, 4x LAN"
+   ],
+   [
+    "Передача данных",
+    "10 Мбит/с, 1000 Мбит/с, 100 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac)"
+   ]
+  ],
+  "price": 3399,
+  "rating": 4.85,
+  "reviews": 7100,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/c43c9a8cb755a49714dbdf02550d9fd8/7fd640a0becff386de38fd4d8aaceaf9ac067d03a15fe30d4d15417468f29d94.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/660499f7a93f3332/wi-fi-router-tp-link-archer-c80/",
+  "dnsCode": "1669483",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "9e0982ef7f21d582",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер Netcraze Explorer NC-1621",
+  "shortSpecs": "3x LAN/WAN, 100 Мбит/с, 4 (802.11n), 5 (802.11ac), Wi-Fi 1167 Мбит/с, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "3x LAN/WAN"
+   ],
+   [
+    "Передача данных",
+    "100 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac)"
+   ]
+  ],
+  "price": 2999,
+  "rating": 4.85,
+  "reviews": 1100,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/b799e0783a8c78e4ba024bfc7e57c9f5/409c170bd707e2a411315b546b5a67945e12c3ae0e3cdfe84071a43549efd0e2.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/9e0982ef7f21d582/wi-fi-router-netcraze-explorer-nc-1621/",
+  "dnsCode": "5638330",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "aed7b6c1f0b61b80",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер TP-Link Archer C24",
+  "shortSpecs": "1x WAN, 4x LAN, 100 Мбит/с, 4 (802.11n), 5 (802.11ac), Wi-Fi 733 Мбит/с, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "1x WAN, 4x LAN"
+   ],
+   [
+    "Передача данных",
+    "100 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac)"
+   ]
+  ],
+  "price": null,
+  "rating": 4.71,
+  "reviews": 2000,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/733341a3f479beb77367e0f1fa7ad0a9/25b6c63e2148dbb4f5294059fdde23c52d3bfb85471ea868979d7913f0dccbd8.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/aed7b6c1f0b61b80/wi-fi-router-tp-link-archer-c24/",
+  "dnsCode": "4709202",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "11870edb937bd582",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер Netcraze Ultra NC-1812",
+  "shortSpecs": "6x LAN/WAN, 100 Мбит/с, 1000 Мбит/с, 2500 Мбит/с, 10000 Мбит/с, 4 (802.11n), 5 (802.11ac), 6 (802.11ax), 7 (802.11be), Wi-Fi 7140 Мбит/с, USB 2.0 Type-A x 1, USB 3.2 Gen 1 Type-A x 1, 3G, 4G, 4G/LTE, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "6x LAN/WAN"
+   ],
+   [
+    "Передача данных",
+    "100 Мбит/с, 1000 Мбит/с, 2500 Мбит/с, 10000 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac), 6 (802.11ax), 7 (802.11be)"
+   ],
+   [
+    "Функции USB",
+    "DLNA-сервер, FTP-сервер, внешний накопитель, подключение USB модема"
+   ]
+  ],
+  "price": 19899,
+  "rating": 4.92,
+  "reviews": 747,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/63483b65dd29e65a97b9e4ad0c795764/c97996fffb1c491940333935e501eb5e356dd61e339ee5a11fa48a58f6b550b5.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/11870edb937bd582/wi-fi-router-netcraze-ultra-nc-1812/",
+  "dnsCode": "5641349",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "191436adb43eed20",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер HUAWEI AX2 NEW WS7001-22",
+  "shortSpecs": "3x LAN/WAN, 100 Мбит/с, 1000 Мбит/с, 4 (802.11n), 5 (802.11ac), 6 (802.11ax), Wi-Fi 1501 Мбит/с, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "3x LAN/WAN"
+   ],
+   [
+    "Передача данных",
+    "1000 Мбит/с, 100 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac), 6 (802.11ax)"
+   ]
+  ],
+  "price": 2499,
+  "rating": 4.73,
+  "reviews": 1100,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st4/fit/300/300/a911b306242967ac8fe353181e005c16/2b21835d34e3da136d6d27c2355fae47c9b789ffe3ade5b9ccf58ffc0abcad32.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/191436adb43eed20/wi-fi-router-huawei-ax2-new-ws7001-22/",
+  "dnsCode": "5445379",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "624282a5b9b73332",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер TP-Link TL-WR844N",
+  "shortSpecs": "1x WAN, 4x LAN, 100 Мбит/с, 4 (802.11n), Wi-Fi 300 Мбит/с, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "1x WAN, 4x LAN"
+   ],
+   [
+    "Передача данных",
+    "100 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n)"
+   ]
+  ],
+  "price": 1599,
+  "rating": 4.69,
+  "reviews": 2500,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st4/fit/300/300/589790979ce6a881eb9a69f865e7b5c4/5713c8a4f849c757d6786294b1449052c9a9d668c27f333f62709f273b31fd91.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/624282a5b9b73332/wi-fi-router-tp-link-tl-wr844n/",
+  "dnsCode": "1680400",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "8e9f3ba3937bd582",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер Netcraze Viva NC-1913",
+  "shortSpecs": "4x LAN/WAN, 100 Мбит/с, 1000 Мбит/с, 4 (802.11n), 5 (802.11ac), Wi-Fi 1167 Мбит/с, USB 2.0 Type-A x 1, 3G, 4G, 4G/LTE, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "4x LAN/WAN"
+   ],
+   [
+    "Передача данных",
+    "100 Мбит/с, 1000 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac)"
+   ],
+   [
+    "Функции USB",
+    "CDC‑Ethernet, DLNA-сервер, FTP-сервер, NDIS"
+   ]
+  ],
+  "price": 7899,
+  "rating": 4.88,
+  "reviews": 1200,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/8d628cb8319ff5e3a16884f3936bc698/0937ece2e7bd1be8c2405c0cb79a8116b22dc5f1b08a273399ad37a52f90357c.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/8e9f3ba3937bd582/wi-fi-router-netcraze-viva-nc-1913/",
+  "dnsCode": "5641350",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "bb8808b59cdbd582",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер Cudy WR3000S",
+  "shortSpecs": "1x WAN, 4x LAN, 100 Мбит/с, 1000 Мбит/с, 10 Мбит/с, 4 (802.11n), 5 (802.11ac), 6 (802.11ax), Wi-Fi 2976 Мбит/с, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "1x WAN, 4x LAN"
+   ],
+   [
+    "Передача данных",
+    "100 Мбит/с, 1000 Мбит/с, 10 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac), 6 (802.11ax)"
+   ]
+  ],
+  "price": 4299,
+  "rating": 4.89,
+  "reviews": 386,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/11a0c86addf51a5fac2c78f6603b53a4/5c385cd11c24e1354d83c8625d0a0e313aea9b32c4ba632912823d47bec7be31.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/bb8808b59cdbd582/wi-fi-router-cudy-wr3000s/",
+  "dnsCode": "5603450",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "bfdc05e8937bd582",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер Netcraze Starter NC-1121",
+  "shortSpecs": "3x LAN/WAN, 100 Мбит/с, 4 (802.11n), Wi-Fi 300 Мбит/с, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "3x LAN/WAN"
+   ],
+   [
+    "Передача данных",
+    "100 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n)"
+   ]
+  ],
+  "price": 2299,
+  "rating": 4.82,
+  "reviews": 864,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/a689b2d3915ca34d356a064d023b1659/c34f13fae5f477fed86a2e40e3a8c2ccc2ec37a10a1cb9e82193b1ec80e066d0.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/bfdc05e8937bd582/wi-fi-router-netcraze-starter-nc-1121/",
+  "dnsCode": "5641351",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "c2dd391015ecd9cb",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер HUAWEI AX3 WS7100 V4",
+  "shortSpecs": "4x LAN/WAN, 100 Мбит/с, 1000 Мбит/с, 10 Мбит/с, 4 (802.11n), 5 (802.11ac), 6 (802.11ax), Wi-Fi 2976 Мбит/с, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "4x LAN/WAN"
+   ],
+   [
+    "Передача данных",
+    "100 Мбит/с, 1000 Мбит/с, 10 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac), 6 (802.11ax)"
+   ]
+  ],
+  "price": 2999,
+  "rating": 4.82,
+  "reviews": 129,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/c9126212b569366e09e5e816469cc648/0ce9696281736702215a59c2c9644c37cd5250f487d20cf0d3b1171d66e312d1.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/c2dd391015ecd9cb/wi-fi-router-huawei-ax3-ws7100-v4/",
+  "dnsCode": "5666439",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "616ddec8952dd9cb",
+  "category": "routery",
+  "categoryName": "Роутеры Wi-Fi",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/",
+  "title": "Wi-Fi-роутер Netcraze Air NC-1613",
+  "shortSpecs": "4x LAN/WAN, 100 Мбит/с, 4 (802.11n), 5 (802.11ac), Wi-Fi 1167 Мбит/с, IPv6",
+  "specs": [
+   [
+    "Количество портов",
+    "4x LAN/WAN"
+   ],
+   [
+    "Передача данных",
+    "100 Мбит/с"
+   ],
+   [
+    "Стандарты Wi-Fi",
+    "4 (802.11n), 5 (802.11ac)"
+   ]
+  ],
+  "price": 4199,
+  "rating": 4.83,
+  "reviews": 1600,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/44c4c583969a761beda4360e91a63088/1793b023895b895377bde8336acbf2616c1acf9bede812d250f16f4ba262be9a.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/616ddec8952dd9cb/wi-fi-router-netcraze-air-nc-1613/",
+  "dnsCode": "5641664",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ }
+]

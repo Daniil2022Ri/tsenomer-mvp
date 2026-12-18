@@ -6265,6 +6265,224 @@ ul {
   }
 }
 
+/* --------------------------------------------------------------------------
+   Полный каталог DNS (страница #/full, выгрузка парсера)
+   -------------------------------------------------------------------------- */
+
+.catnav__link--full .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.dns-search {
+  flex: 1;
+  max-width: 420px;
+  min-width: 220px;
+  height: 42px;
+  border-color: var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.dns-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.dns-search input {
+  font-size: 12.5px;
+}
+
+.dns-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.dns-chip {
+  padding: 8px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 700;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.dns-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.dns-chip.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.dns-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dns-item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.dns-item:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.dns-item__media {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f3f6fc;
+}
+
+.dns-item__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6px;
+}
+
+.dns-item__media--empty {
+  color: var(--muted-2);
+}
+
+.dns-item__body {
+  min-width: 0;
+}
+
+.dns-item__cat {
+  display: block;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dns-item__title {
+  margin: 3px 0 4px;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.dns-item__title a:hover {
+  color: var(--accent);
+}
+
+.dns-item__specs {
+  display: -webkit-box;
+  margin: 0 0 8px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.dns-item__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.dns-item__price {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.dns-item__avail {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dns-item__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.dns-item__link:hover {
+  text-decoration: underline;
+}
+
+.dns-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.dns-more-wrap .btn {
+  min-width: 220px;
+}
+
+.page-head__sub code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-2);
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .dns-search {
+    max-width: none;
+    width: 100%;
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .dns-item {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .dns-item__media {
+    width: 72px;
+    height: 72px;
+  }
+
+  .dns-item__title {
+    font-size: 13px;
+  }
+
+  .dns-item__link {
+    margin-left: 0;
+  }
+}
+
 /* Позиционирование плашки «Выгода» на узких экранах */
 @media (max-width: 1020px) {
   .float-chip--two {

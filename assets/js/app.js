@@ -604,8 +604,10 @@
   function renderCatNav() {
     const route = ui.route;
     const allActive = route.name === 'catalog';
+    const fullActive = route.name === 'full';
     const items = [
-      '<a class="catnav__link catnav__link--all' + (allActive ? ' is-active' : '') + '" href="#/catalog">' + icon('sparkles') + 'Все категории</a>'
+      '<a class="catnav__link catnav__link--all' + (allActive ? ' is-active' : '') + '" href="#/catalog">' + icon('sparkles') + 'Все категории</a>',
+      '<a class="catnav__link catnav__link--full' + (fullActive ? ' is-active' : '') + '" href="#/full">' + icon('package') + 'Каталог DNS</a>'
     ];
     CATEGORIES.forEach((category) => {
       const active = route.name === 'category' && route.slug === category.slug;
@@ -659,6 +661,7 @@
     if (segments[0] === 'category' && segments[1]) return { name: 'category', slug: segments[1], q };
     if (segments[0] === 'account') return { name: 'account', q };
     if (segments[0] === 'about') return { name: 'about', q };
+    if (segments[0] === 'full') return { name: 'full', q };
     return { name: 'notfound', q };
   }
 
@@ -728,6 +731,9 @@
     } else if (route.name === 'about') {
       renderAboutPage();
       document.title = 'Как это работает — Ценомер';
+    } else if (route.name === 'full') {
+      renderFullPage();
+      document.title = 'Каталог DNS — все товары — Ценомер';
     } else {
       renderNotFound();
       document.title = 'Страница не найдена — Ценомер';
@@ -1802,6 +1808,187 @@
   /* ------------------------------------------------------------------ */
   /* Страница «Как это работает»                                         */
   /* ------------------------------------------------------------------ */
+
+  /* ------------------------------------------------------------------ */
+  /* Полный каталог DNS (выгрузка парсера: assets/data/catalog)          */
+  /* ------------------------------------------------------------------ */
+
+  const FULL_CATALOG_DIR = 'assets/data/catalog/';
+  const fullCache = {};
+  let fullIndex = null;
+  const fullState = { slug: 'all', query: '', limit: 24, items: [], loading: false, error: '' };
+
+  async function fetchCatalogJson(path) {
+    const response = await fetch(path, { cache: 'no-store' });
+    if (!response.ok) throw new Error('HTTP ' + response.status + ' — ' + path);
+    return response.json();
+  }
+
+  async function loadFullIndex() {
+    if (!fullIndex) fullIndex = await fetchCatalogJson(FULL_CATALOG_DIR + 'index.json');
+    return fullIndex;
+  }
+
+  async function loadFullItems(slug) {
+    if (slug === 'all') {
+      const index = await loadFullIndex();
+      const lists = await Promise.all(index.categories.map((category) => loadFullItems(category.slug)));
+      return lists.flat();
+    }
+    if (!fullCache[slug]) fullCache[slug] = await fetchCatalogJson(FULL_CATALOG_DIR + slug + '.json');
+    return fullCache[slug];
+  }
+
+  function fullItemCard(item) {
+    const rating = item.rating
+      ? '<div class="rating dns-item__rating">' + icon('star') + '<strong>' + Number(item.rating).toFixed(1) + '</strong>' +
+        (item.reviews ? '<span class="rating__dot"></span><span>' + formatNumber(item.reviews) + ' ' + plural(item.reviews, ['отзыв', 'отзыва', 'отзывов']) + '</span>' : '') + '</div>'
+      : '';
+    const image = item.image
+      ? '<a class="dns-item__media" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="' + escapeHtml(item.image) + '" alt="" loading="lazy"></a>'
+      : '<span class="dns-item__media dns-item__media--empty">' + icon('package') + '</span>';
+    return '<article class="dns-item">' + image +
+      '<div class="dns-item__body">' +
+        '<span class="dns-item__cat">' + escapeHtml(item.categoryName || '') + '</span>' +
+        '<h3 class="dns-item__title"><a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener">' + escapeHtml(item.title) + '</a></h3>' +
+        (item.shortSpecs ? '<p class="dns-item__specs">' + escapeHtml(item.shortSpecs) + '</p>' : '') +
+        '<div class="dns-item__foot">' +
+          (item.price ? '<span class="dns-item__price">' + formatPrice(item.price) + '</span>' : '') +
+          (item.availability ? '<span class="dns-item__avail">' + escapeHtml(item.availability) + '</span>' : '') +
+          rating +
+          '<a class="dns-item__link" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener">На DNS ' + icon('arrow-up-right', 'icon--sm') + '</a>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function fullFilteredItems() {
+    const query = normalize(fullState.query);
+    if (!query) return fullState.items;
+    const tokens = query.split(' ').filter(Boolean);
+    return fullState.items.filter((item) => {
+      const haystack = normalize([
+        item.title,
+        item.shortSpecs,
+        item.categoryName,
+        (item.specs || []).map((pair) => pair.join(' ')).join(' ')
+      ].join(' '));
+      return tokens.every((token) => haystack.includes(token));
+    });
+  }
+
+  function paintFullChips(index) {
+    const box = document.getElementById('fullChips');
+    if (!box || !index) return;
+    const chips = [['all', 'Все товары (' + formatNumber(index.total) + ')']].concat(
+      index.categories.filter((category) => category.count > 0).map((category) => [category.slug, category.name + ' (' + formatNumber(category.count) + ')'])
+    );
+    box.innerHTML = chips.map(([slug, label]) =>
+      '<button type="button" class="dns-chip' + (fullState.slug === slug ? ' is-active' : '') + '" data-full-slug="' + slug + '">' + escapeHtml(label) + '</button>'
+    ).join('');
+  }
+
+  function paintFullList() {
+    const list = document.getElementById('fullList');
+    const more = document.getElementById('fullMore');
+    const result = document.getElementById('fullResult');
+    if (!list) return;
+    if (fullState.error) {
+      if (result) result.textContent = 'Каталог недоступен';
+      list.innerHTML = '<div class="empty-state"><h2>Не удалось загрузить каталог</h2><p>' + escapeHtml(fullState.error) + '</p></div>';
+      if (more) more.hidden = true;
+      return;
+    }
+    if (fullState.loading && !fullState.items.length) {
+      if (result) result.textContent = 'Загружаем каталог…';
+      list.innerHTML = '<div class="empty-state"><h2>Загружаем каталог…</h2><p>Читаем выгрузку парсера из assets/data/catalog.</p></div>';
+      if (more) more.hidden = true;
+      return;
+    }
+    const items = fullFilteredItems();
+    if (result) {
+      result.innerHTML = '<strong>' + countLabel(items.length, 'товар', 'товара', 'товаров') + '</strong> ' +
+        (fullState.query ? 'по запросу <em>«' + escapeHtml(fullState.query) + '»</em>' : 'в выгрузке парсера DNS');
+    }
+    if (!items.length) {
+      list.innerHTML = '<div class="empty-state"><h2>Ничего не нашлось</h2><p>Попробуйте другой запрос или выберите другую категорию.</p></div>';
+      if (more) more.hidden = true;
+      return;
+    }
+    list.innerHTML = items.slice(0, fullState.limit).map(fullItemCard).join('');
+    if (more) {
+      const left = items.length - fullState.limit;
+      more.hidden = left <= 0;
+      more.textContent = 'Показать ещё ' + Math.min(24, left) + ' из ' + formatNumber(items.length);
+    }
+  }
+
+  async function loadFullData() {
+    fullState.loading = true;
+    fullState.error = '';
+    paintFullList();
+    try {
+      const index = await loadFullIndex();
+      const items = await loadFullItems(fullState.slug);
+      fullState.items = items;
+      fullState.loading = false;
+      paintFullChips(index);
+      paintFullList();
+    } catch (error) {
+      fullState.loading = false;
+      fullState.error = error && error.message ? error.message : String(error);
+      paintFullList();
+    }
+  }
+
+  function renderFullPage() {
+    view.innerHTML =
+      '<section class="page-head"><div class="container">' +
+        breadcrumbs([{ label: 'Главная', href: '#/' }, { label: 'Каталог DNS' }]) +
+        '<div class="page-head__title">' +
+          '<span class="page-head__icon" style="--tint: var(--accent-soft)">' + icon('package') + '</span>' +
+          '<div><h1>Каталог DNS</h1>' +
+          '<p class="page-head__sub">Все товары, которые собрал парсер по нашим 12 категориям: название, категория, цена, рейтинг, отзывы, характеристики и ссылка на карточку DNS. Данные на ' + DNS_DATE + ', обновляются запуском <code>tools/dns-parser/full/supervisor.py</code>.</p></div>' +
+        '</div>' +
+      '</div></section>' +
+      '<section class="catalog-section"><div class="container">' +
+        '<div class="catalog-toolbar">' +
+          '<p class="catalog-result" id="fullResult">Загружаем…</p>' +
+          '<label class="search dns-search">' + icon('search') +
+            '<input id="fullSearch" type="search" placeholder="Поиск: iPhone, 4K, Wi-Fi…" aria-label="Поиск по выгрузке DNS">' +
+          '</label>' +
+        '</div>' +
+        '<div class="dns-chips" id="fullChips"></div>' +
+        '<div class="dns-list" id="fullList"></div>' +
+        '<div class="dns-more-wrap"><button type="button" class="btn btn--outline" id="fullMore" hidden>Показать ещё</button></div>' +
+      '</div></section>';
+
+    const search = document.getElementById('fullSearch');
+    if (search) {
+      search.value = fullState.query;
+      search.addEventListener('input', () => {
+        fullState.query = search.value;
+        fullState.limit = 24;
+        paintFullList();
+      });
+    }
+    const chips = document.getElementById('fullChips');
+    if (chips) {
+      chips.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-full-slug]');
+        if (!button || button.dataset.fullSlug === fullState.slug) return;
+        fullState.slug = button.dataset.fullSlug;
+        fullState.limit = 24;
+        loadFullData();
+      });
+    }
+    const more = document.getElementById('fullMore');
+    if (more) more.addEventListener('click', () => { fullState.limit += 24; paintFullList(); });
+
+    if (fullIndex) paintFullChips(fullIndex);
+    paintFullList();
+    loadFullData();
+  }
 
   function renderAboutPage() {
     const pipeline = [

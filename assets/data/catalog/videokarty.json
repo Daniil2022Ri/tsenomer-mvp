@@ -1,0 +1,962 @@
+[
+ {
+  "dnsId": "701949711f27d9cb",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта Palit GeForce RTX 5060 Dual [NE75060019P1-GB2063D]",
+  "shortSpecs": "PCIe 5.0, GPU 2280 МГц, 8 ГБ GDDR7, 128 бит, 3 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 5.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 2280 МГц до 2497 МГц"
+   ],
+   [
+    "Видеопамять",
+    "8 ГБ GDDR7"
+   ],
+   [
+    "Шина памяти",
+    "128 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "3 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 70999,
+  "rating": 4.88,
+  "reviews": 2500,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/e8b99659174e00ad175889d4a595e37d/0783077cf860895ce4d2d105c675df02a8e49ca2e3787a2c2cba6899ee131331.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/701949711f27d9cb/videokarta-palit-geforce-rtx-5060-dual-ne75060019p1-gb2063d/",
+  "dnsCode": "5625910",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "55cc9b9165b71b80",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта MSI GeForce RTX 3060 VENTUS 2X OC (LHR) [RTX 3060 VENTUS 2X 12G OC]",
+  "shortSpecs": "PCIe 4.0, GPU 1320 МГц, 12 ГБ GDDR6, 192 бит, 3 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 4.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 1320 МГц до 1807 МГц"
+   ],
+   [
+    "Видеопамять",
+    "12 ГБ GDDR6"
+   ],
+   [
+    "Шина памяти",
+    "192 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "3 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 54999,
+  "rating": 4.87,
+  "reviews": 1600,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st4/fit/300/300/0859289ff17245ab5c18610b2b4ad63e/fc564f8c7d94ad9491ecc65804ca366f019a2413bf5ce145dc4b0ca0141d4de9.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/55cc9b9165b71b80/videokarta-msi-geforce-rtx-3060-ventus-2x-oc-lhr-rtx-3060-ventus-2x-12g-oc/",
+  "dnsCode": "4758926",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "1ae78cdd169ed9cb",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта MSI GeForce RTX 5060 VENTUS 2X OC [RTX 5060 8G VENTUS 2X OC]",
+  "shortSpecs": "PCIe 5.0, GPU 2280 МГц, 8 ГБ GDDR7, 128 бит, 3 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 5.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 2280 МГц до 2535 МГц"
+   ],
+   [
+    "Видеопамять",
+    "8 ГБ GDDR7"
+   ],
+   [
+    "Шина памяти",
+    "128 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "3 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 70999,
+  "rating": 4.86,
+  "reviews": 1400,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/25042299bd2156663bc28ca34a96d598/fa075840f3b14f836eccd5741cb41b5a75a1a4a6780ed0ac2d67437ddfd42a45.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/1ae78cdd169ed9cb/videokarta-msi-geforce-rtx-5060-ventus-2x-oc-rtx-5060-8g-ventus-2x-oc/",
+  "dnsCode": "5624891",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "e8a9342d587fd582",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта GIGABYTE GeForce RTX 5060 WINDFORCE MAX OC [GV-N5060WF2MAX OC-8GD]",
+  "shortSpecs": "PCIe 5.0, GPU 2280 МГц, 8 ГБ GDDR7, 128 бит, 3 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 5.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 2280 МГц до 2512 МГц"
+   ],
+   [
+    "Видеопамять",
+    "8 ГБ GDDR7"
+   ],
+   [
+    "Шина памяти",
+    "128 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "3 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 69999,
+  "rating": 4.88,
+  "reviews": 740,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/443516a73b8e9b261400e08eaeacf72f/fc6c298f894ea5b5a72111cd43199066559d7796becaec9472843d42acb09576.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/e8a9342d587fd582/videokarta-gigabyte-geforce-rtx-5060-windforce-max-oc-gv-n5060wf2max-oc-8gd/",
+  "dnsCode": "5633565",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "f6a696bd3b11ed20",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта MSI GeForce RTX 3050 VENTUS 2X XS OC [RTX 3050 VENTUS 2X XS 8G OC]",
+  "shortSpecs": "PCIe 4.0, GPU 1552 МГц, 8 ГБ GDDR6, 128 бит, DisplayPort, DVI-D, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 4.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 1552 МГц до 1807 МГц"
+   ],
+   [
+    "Видеопамять",
+    "8 ГБ GDDR6"
+   ],
+   [
+    "Шина памяти",
+    "128 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "DisplayPort, DVI-D, HDMI"
+   ]
+  ],
+  "price": 37999,
+  "rating": 4.86,
+  "reviews": 1100,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st4/fit/300/300/7cd04eb129e5fb8481957c055c0a7439/3a6a710235a7d28bf6ca67ad60cfac5d9fc724bb1e3d368b5d22a6294684f83e.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/f6a696bd3b11ed20/videokarta-msi-geforce-rtx-3050-ventus-2x-xs-oc-rtx-3050-ventus-2x-xs-8g-oc/",
+  "dnsCode": "5428799",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "98cba08705f4d9cb",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта Palit GeForce RTX 5060 Ti Dual [NE7506T019P1-GB2062D]",
+  "shortSpecs": "PCIe 5.0, GPU 2407 МГц, 8 ГБ GDDR7, 128 бит, 3 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 5.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 2407 МГц до 2572 МГц"
+   ],
+   [
+    "Видеопамять",
+    "8 ГБ GDDR7"
+   ],
+   [
+    "Шина памяти",
+    "128 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "3 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 75999,
+  "rating": 4.85,
+  "reviews": 355,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/b68da880cf2dc3d220a897312a308a12/4fc22a86cf9bd2fb9206cf61bd21e26c8adf400bede3e141cfb824d57ec337d0.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/98cba08705f4d9cb/videokarta-palit-geforce-rtx-5060-ti-dual-ne7506t019p1-gb2062d/",
+  "dnsCode": "5622526",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "3e9973b9d4b9d582",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта GIGABYTE GeForce RTX 5070 WINDFORCE OC SFF [GV-N5070WF3OC-12GD]",
+  "shortSpecs": "PCIe 5.0, GPU 2330 МГц, 12 ГБ GDDR7, 192 бит, 3 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 5.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 2330 МГц до 2542 МГц"
+   ],
+   [
+    "Видеопамять",
+    "12 ГБ GDDR7"
+   ],
+   [
+    "Шина памяти",
+    "192 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "3 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 149999,
+  "rating": 4.93,
+  "reviews": 888,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/4351e742f6bccd539fd9983d46c3f5b3/d7f26a2ee399902df4f934aec861cc63c0c50c20d515077ac1cb4ce0754bf64d.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/3e9973b9d4b9d582/videokarta-gigabyte-geforce-rtx-5070-windforce-oc-sff-gv-n5070wf3oc-12gd/",
+  "dnsCode": "5613399",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "8f0eced0eaa9d582",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта MSI GeForce RTX 5070 VENTUS 3X OC [RTX 5070 12G VENTUS 3X OC]",
+  "shortSpecs": "PCIe 5.0, GPU 2330 МГц, 12 ГБ GDDR7, 192 бит, 3 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 5.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 2330 МГц до 2557 МГц"
+   ],
+   [
+    "Видеопамять",
+    "12 ГБ GDDR7"
+   ],
+   [
+    "Шина памяти",
+    "192 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "3 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 149999,
+  "rating": 4.89,
+  "reviews": 1300,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/9d3ad6b1970f116e36efc58938622243/78c137ab73fe27968dc6d69420d40a6d19ba40d33c0376b296f112bf88aa9c7c.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/8f0eced0eaa9d582/videokarta-msi-geforce-rtx-5070-ventus-3x-oc-rtx-5070-12g-ventus-3x-oc/",
+  "dnsCode": "5617114",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "2a180a821699d9cb",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта MSI GeForce RTX 5060 Ti VENTUS 2X OC PLUS [RTX 5060 Ti 16G VENTUS 2X OC PLUS]",
+  "shortSpecs": "PCIe 5.0, GPU 2407 МГц, 16 ГБ GDDR7, 128 бит, 3 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 5.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 2407 МГц до 2617 МГц"
+   ],
+   [
+    "Видеопамять",
+    "16 ГБ GDDR7"
+   ],
+   [
+    "Шина памяти",
+    "128 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "3 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 119999,
+  "rating": 4.87,
+  "reviews": 519,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/8ec36cd08d1d3005e5745e136ceb27b8/31720ba293e07b42c89bf5a8062599bf10766a4e8d0f871702cc3bab4245ef4c.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/2a180a821699d9cb/videokarta-msi-geforce-rtx-5060-ti-ventus-2x-oc-plus-rtx-5060-ti-16g-ventus-2x-oc-plus/",
+  "dnsCode": "5624873",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "b58aaa7e00a9d582",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта Palit GeForce RTX 5070 Infinity 3 [NE75070019K9-GB2050S]",
+  "shortSpecs": "PCIe 5.0, GPU 2325 МГц, 12 ГБ GDDR7, 192 бит, 3 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 5.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 2325 МГц до 2512 МГц"
+   ],
+   [
+    "Видеопамять",
+    "12 ГБ GDDR7"
+   ],
+   [
+    "Шина памяти",
+    "192 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "3 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 144999,
+  "rating": 4.86,
+  "reviews": 1700,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/dbcd1bbd76759c5deb892a4ced2646cb/a55767791fb51d47eb182ebcd4af6c9337b5dcf64ade4f28d4a293c07471120f.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/b58aaa7e00a9d582/videokarta-palit-geforce-rtx-5070-infinity-3-ne75070019k9-gb2050s/",
+  "dnsCode": "5621412",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "22c5e41f2afbd9cb",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта Palit GeForce RTX 5070 Ti GamingPro-S [NE7507T019T2-GB2031U]",
+  "shortSpecs": "PCIe 5.0, GPU 2295 МГц, 16 ГБ GDDR7, 256 бит, 3 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 5.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 2295 МГц до 2452 МГц"
+   ],
+   [
+    "Видеопамять",
+    "16 ГБ GDDR7"
+   ],
+   [
+    "Шина памяти",
+    "256 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "3 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 199999,
+  "rating": 4.88,
+  "reviews": 719,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/e5e863bb5f9ed7abfb93aa2a9fbdd41a/6aae56b7b8a75d7a7be02cd00ea3191dfd2625998327ebc788739a1087fbf19c.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/22c5e41f2afbd9cb/videokarta-palit-geforce-rtx-5070-ti-gamingpro-s-ne7507t019t2-gb2031u/",
+  "dnsCode": "5628031",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "9e97af23169bd9cb",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта MSI GeForce RTX 5060 Ti VENTUS 2X PLUS OC [RTX 5060 Ti 8G VENTUS 2X OC PLUS]",
+  "shortSpecs": "PCIe 5.0, GPU 2407 МГц, 8 ГБ GDDR7, 128 бит, 3 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 5.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 2407 МГц до 2617 МГц"
+   ],
+   [
+    "Видеопамять",
+    "8 ГБ GDDR7"
+   ],
+   [
+    "Шина памяти",
+    "128 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "3 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 76999,
+  "rating": 4.88,
+  "reviews": 245,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/5fe034121f024a2bd5115cd9cf2733f5/e08393eca7648afd709d059bb5418d7e511531a8f759957d948c865aa69bcd62.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/9e97af23169bd9cb/videokarta-msi-geforce-rtx-5060-ti-ventus-2x-plus-oc-rtx-5060-ti-8g-ventus-2x-oc-plus/",
+  "dnsCode": "5624881",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "9f2c15f17978d582",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта Palit GeForce RTX 5060 Ti Infinity 3 V1 [NE7506T019T1-GB2061Y]",
+  "shortSpecs": "PCIe 5.0, GPU 2407 МГц, 16 ГБ GDDR7, 128 бит, 3 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 5.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 2407 МГц до 2572 МГц"
+   ],
+   [
+    "Видеопамять",
+    "16 ГБ GDDR7"
+   ],
+   [
+    "Шина памяти",
+    "128 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "3 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 121999,
+  "rating": 4.92,
+  "reviews": 534,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/8bcdc88ea0af18d61250164c4290c9d7/ce51f59ac4338d4eaf6c2f772bacdac1c60b865ca899bb465def1ece79cd6644.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/9f2c15f17978d582/videokarta-palit-geforce-rtx-5060-ti-infinity-3-v1-ne7506t019t1-gb2061y/",
+  "dnsCode": "5637556",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "b6e863df638dd582",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта PowerColor AMD Radeon RX 9060 XT Reaper [RX9060XT 16G-A]",
+  "shortSpecs": "PCIe 5.0, 16 ГБ GDDR6, 128 бит, 2 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 5.0"
+   ],
+   [
+    "Частота видеочипа",
+    "до 3230 МГц"
+   ],
+   [
+    "Видеопамять",
+    "16 ГБ GDDR6"
+   ],
+   [
+    "Шина памяти",
+    "128 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "2 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 94999,
+  "rating": 4.86,
+  "reviews": 670,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/3e2dbd425141fe870ba5536a94605ee8/6df3403e4614501184f81294d25427113ae29f534a7e8d218ca6012ca0fa6c9d.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/b6e863df638dd582/videokarta-powercolor-amd-radeon-rx-9060-xt-reaper-rx9060xt-16g-a/",
+  "dnsCode": "5634992",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "ec521346410ed9cb",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта ASUS GeForce RTX 5060 Dual OC Edition [DUAL-RTX5060-O8G]",
+  "shortSpecs": "PCIe 5.0, GPU 2280 МГц, 8 ГБ GDDR7, 128 бит, 3 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 5.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 2280 МГц до 2565 МГц"
+   ],
+   [
+    "Видеопамять",
+    "8 ГБ GDDR7"
+   ],
+   [
+    "Шина памяти",
+    "128 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "3 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 70999,
+  "rating": 4.93,
+  "reviews": 485,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/aea0c2c3767fa91b5f7fa40dec0cc1bd/80b4a85d0136a567c8c4bd9ea4a38144da172877a39aae566ddfa9730435769d.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/ec521346410ed9cb/videokarta-asus-geforce-rtx-5060-dual-oc-edition-dual-rtx5060-o8g/",
+  "dnsCode": "5631273",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "a7c2b65e20d6d9cb",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта ASUS GeForce RTX 5060 Ti DUAL OC [DUAL-RTX5060TI-O16G]",
+  "shortSpecs": "PCIe 5.0, GPU 2407 МГц, 16 ГБ GDDR7, 128 бит, 3 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 5.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 2407 МГц до 2632 МГц"
+   ],
+   [
+    "Видеопамять",
+    "16 ГБ GDDR7"
+   ],
+   [
+    "Шина памяти",
+    "128 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "3 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 124999,
+  "rating": 4.92,
+  "reviews": 417,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/ad8885b7c91dd46cf2a9d226a52f0fea/10b37126f8ea2bface789202b3fc93360e41b46bf9d43724d828351a8a4d6903.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/a7c2b65e20d6d9cb/videokarta-asus-geforce-rtx-5060-ti-dual-oc-dual-rtx5060ti-o16g/",
+  "dnsCode": "5626206",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "377909ebf813d582",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта GIGABYTE GeForce RTX 3050 WINDFORCE V2 OC [GV-N3050WF2OCV2-6GD]",
+  "shortSpecs": "PCIe 4.0, GPU 1042 МГц, 6 ГБ GDDR6, 96 бит, 2 x DisplayPort, 2 x HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 4.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 1042 МГц до 1477 МГц"
+   ],
+   [
+    "Видеопамять",
+    "6 ГБ GDDR6"
+   ],
+   [
+    "Шина памяти",
+    "96 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "2 x DisplayPort, 2 x HDMI"
+   ]
+  ],
+  "price": 33999,
+  "rating": 4.88,
+  "reviews": 96,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/d86fefcdfcb183a86f5a50f363ad6859/f8a2938e67bf5b1e62e77958f84e91b0a109dc24cdc002d3e41dca48f47e0d9f.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/377909ebf813d582/videokarta-gigabyte-geforce-rtx-3050-windforce-v2-oc-gv-n3050wf2ocv2-6gd/",
+  "dnsCode": "5619572",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "03fee507169ad9cb",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта MSI GeForce RTX 5060 Ti GAMING OC [RTX 5060 Ti 8G GAMING OC]",
+  "shortSpecs": "PCIe 5.0, GPU 2407 МГц, 8 ГБ GDDR7, 128 бит, 3 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 5.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 2407 МГц до 2662 МГц"
+   ],
+   [
+    "Видеопамять",
+    "8 ГБ GDDR7"
+   ],
+   [
+    "Шина памяти",
+    "128 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "3 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 76999,
+  "rating": 4.97,
+  "reviews": 194,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/784e9b515044d4e64a5a07c59d7f223d/10cb6ccad145a938ad8471fcf60f9abe49d7eda10ada7562f7d00bbd1af09f94.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/03fee507169ad9cb/videokarta-msi-geforce-rtx-5060-ti-gaming-oc-rtx-5060-ti-8g-gaming-oc/",
+  "dnsCode": "5624876",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "fcb0dd3f65f2d582",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта MSI GeForce RTX 5060 Ti VENTUS 2X OC WHITE PLUS [RTX 5060 Ti 8G VENTUS 2X OC WHITE PLUS]",
+  "shortSpecs": "PCIe 5.0, GPU 2407 МГц, 8 ГБ GDDR7, 128 бит, 3 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 5.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 2407 МГц до 2617 МГц"
+   ],
+   [
+    "Видеопамять",
+    "8 ГБ GDDR7"
+   ],
+   [
+    "Шина памяти",
+    "128 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "3 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 77999,
+  "rating": 4.99,
+  "reviews": 90,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/c0c702fb93b23f2627bb7ab8cfd9ffe2/ee6acb0d4d71581ec13ca6c68b482cbf1c4995501dcdabb63b15b5c163650fcc.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/fcb0dd3f65f2d582/videokarta-msi-geforce-rtx-5060-ti-ventus-2x-oc-white-plus-rtx-5060-ti-8g-ventus-2x-oc-white-plus/",
+  "dnsCode": "5635066",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "f0ae171b06ead9cb",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта MSI GeForce RTX 5060 SHADOW 2X OC MAX [RTX 5060 8G SHADOW 2X OC MAX]",
+  "shortSpecs": "PCIe 5.0, GPU 2280 МГц, 8 ГБ GDDR7, 128 бит, 3 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 5.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 2280 МГц до 2535 МГц"
+   ],
+   [
+    "Видеопамять",
+    "8 ГБ GDDR7"
+   ],
+   [
+    "Шина памяти",
+    "128 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "3 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 70999,
+  "rating": 4.94,
+  "reviews": 57,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/84f89bf227e31fc7f98e5d290ba799f9/3d8c9bb1b8d3463c4316cd51fd02cf930f619ec660361bb8a8bdb4fb7d0baf43.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/f0ae171b06ead9cb/videokarta-msi-geforce-rtx-5060-shadow-2x-oc-max-rtx-5060-8g-shadow-2x-oc-max/",
+  "dnsCode": "5662556",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "1ce0285fd4b4d582",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта GIGABYTE GeForce RTX 5070 Ti GAMING OC [GV-N507TGAMING OC-16GD]",
+  "shortSpecs": "PCIe 5.0, GPU 2300 МГц, 16 ГБ GDDR7, 256 бит, 3 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 5.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 2300 МГц до 2588 МГц"
+   ],
+   [
+    "Видеопамять",
+    "16 ГБ GDDR7"
+   ],
+   [
+    "Шина памяти",
+    "256 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "3 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 214999,
+  "rating": 4.95,
+  "reviews": 450,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/61b9a462b3cece3fad96e0e52d2b39ed/b764d74bee9bd5cf409ba2ab569e35d8815f27e5009e15e42ca3dc7091d50ab9.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/1ce0285fd4b4d582/videokarta-gigabyte-geforce-rtx-5070-ti-gaming-oc-gv-n507tgaming-oc-16gd/",
+  "dnsCode": "5613389",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "6eb69e7b500fd309",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта DEXP GeForce 210",
+  "shortSpecs": "PCIe 2.0, GPU 500 МГц, 1 ГБ DDR3, 64 бит, DVI-I, HDMI, VGA (D-Sub)",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 2.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 500 МГц до 589 МГц"
+   ],
+   [
+    "Видеопамять",
+    "1 ГБ DDR3"
+   ],
+   [
+    "Шина памяти",
+    "64 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "DVI-I, HDMI, VGA (D-Sub)"
+   ]
+  ],
+  "price": 2399,
+  "rating": 4.7,
+  "reviews": 256,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/4ff639367c56686b9a8d732ea41ac87d/4abb33ef2df90a377c1516ec455b99cb49de117dc59a264ae6ecd4428e976d44.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/6eb69e7b500fd309/videokarta-dexp-geforce-210/",
+  "dnsCode": "9087240",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "2bbebbb105f8d9cb",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта GIGABYTE GeForce RTX 5060 Ti GAMING OC [GV-N506TGAMING OC-16GD]",
+  "shortSpecs": "PCIe 5.0, GPU 2407 МГц, 16 ГБ GDDR7, 128 бит, 3 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 5.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 2407 МГц до 2647 МГц"
+   ],
+   [
+    "Видеопамять",
+    "16 ГБ GDDR7"
+   ],
+   [
+    "Шина памяти",
+    "128 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "3 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 129999,
+  "rating": 4.91,
+  "reviews": 453,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/06fe91129e75507d4a652f8a31f4b9f5/38e4556290a73e41c81304b0256b9481608f38e2aeecb21c7c3a6547f015a399.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/2bbebbb105f8d9cb/videokarta-gigabyte-geforce-rtx-5060-ti-gaming-oc-gv-n506tgaming-oc-16gd/",
+  "dnsCode": "5622538",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ },
+ {
+  "dnsId": "a356cf29eaa7d9cb",
+  "category": "videokarty",
+  "categoryName": "Видеокарты",
+  "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "title": "Видеокарта MSI GeForce RTX 5070 GAMING TRIO OC [RTX 5070 12G GAMING TRIO OC]",
+  "shortSpecs": "PCIe 5.0, GPU 2330 МГц, 12 ГБ GDDR7, 192 бит, 3 x DisplayPort, HDMI",
+  "specs": [
+   [
+    "Интерфейс",
+    "PCIe 5.0"
+   ],
+   [
+    "Частота видеочипа",
+    "от 2330 МГц до 2625 МГц"
+   ],
+   [
+    "Видеопамять",
+    "12 ГБ GDDR7"
+   ],
+   [
+    "Шина памяти",
+    "192 бит"
+   ],
+   [
+    "Видеоразъемы",
+    "3 x DisplayPort, HDMI"
+   ]
+  ],
+  "price": 164999,
+  "rating": 4.87,
+  "reviews": 491,
+  "availability": "В наличии",
+  "availabilityCode": "now",
+  "image": "https://c.dns-shop.ru/thumb/st1/fit/300/300/f3f8965b2eab95cfce5dc627120f4c5f/ea8cabcd1715842c5dcad7e7f45309ab0e62ae7a41d820a51f3e04f6522c75c1.jpg.webp",
+  "url": "https://www.dns-shop.ru/product/a356cf29eaa7d9cb/videokarta-msi-geforce-rtx-5070-gaming-trio-oc-rtx-5070-12g-gaming-trio-oc/",
+  "dnsCode": "5617108",
+  "page": 1,
+  "parsedAt": "2026-12-18"
+ }
+]

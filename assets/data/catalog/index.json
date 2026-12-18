@@ -1,0 +1,103 @@
+{
+ "parsedAt": "2026-12-18",
+ "source": "https://www.dns-shop.ru/catalog/",
+ "total": 303,
+ "categories": [
+  {
+   "slug": "smartfony",
+   "name": "Смартфоны",
+   "count": 48,
+   "pages": 2,
+   "file": "smartfony.json",
+   "categoryUrl": "https://www.dns-shop.ru/catalog/17a8a01d16404e77/smartfony/"
+  },
+  {
+   "slug": "noutbuki",
+   "name": "Ноутбуки",
+   "count": 24,
+   "pages": 1,
+   "file": "noutbuki.json",
+   "categoryUrl": "https://www.dns-shop.ru/catalog/17a892f816404e77/noutbuki/"
+  },
+  {
+   "slug": "televizory",
+   "name": "Телевизоры",
+   "count": 24,
+   "pages": 1,
+   "file": "televizory.json",
+   "categoryUrl": "https://www.dns-shop.ru/catalog/17a8ae4916404e77/televizory/"
+  },
+  {
+   "slug": "naushniki",
+   "name": "Наушники и гарнитуры",
+   "count": 24,
+   "pages": 1,
+   "file": "naushniki.json",
+   "categoryUrl": "https://www.dns-shop.ru/catalog/17a9ef1716404e77/nausniki-i-garnitury/"
+  },
+  {
+   "slug": "videokarty",
+   "name": "Видеокарты",
+   "count": 24,
+   "pages": 1,
+   "file": "videokarty.json",
+   "categoryUrl": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/"
+  },
+  {
+   "slug": "monitory",
+   "name": "Мониторы",
+   "count": 24,
+   "pages": 1,
+   "file": "monitory.json",
+   "categoryUrl": "https://www.dns-shop.ru/catalog/17a8943716404e77/monitory/"
+  },
+  {
+   "slug": "planshety",
+   "name": "Планшеты",
+   "count": 24,
+   "pages": 1,
+   "file": "planshety.json",
+   "categoryUrl": "https://www.dns-shop.ru/catalog/17a8a05316404e77/plansety/"
+  },
+  {
+   "slug": "chasy",
+   "name": "Смарт-часы и браслеты",
+   "count": 24,
+   "pages": 1,
+   "file": "chasy.json",
+   "categoryUrl": "https://www.dns-shop.ru/catalog/251c82c88ed24e77/smart-casy-i-braslety/"
+  },
+  {
+   "slug": "konsoli",
+   "name": "Консоли PlayStation",
+   "count": 15,
+   "pages": 1,
+   "file": "konsoli.json",
+   "categoryUrl": "https://www.dns-shop.ru/catalog/17a8978216404e77/konsoli-playstation/"
+  },
+  {
+   "slug": "roboty-pylesosy",
+   "name": "Роботы-пылесосы",
+   "count": 24,
+   "pages": 1,
+   "file": "roboty-pylesosy.json",
+   "categoryUrl": "https://www.dns-shop.ru/catalog/17a8face16404e77/roboty-pylesosy/"
+  },
+  {
+   "slug": "routery",
+   "name": "Роутеры Wi-Fi",
+   "count": 24,
+   "pages": 1,
+   "file": "routery.json",
+   "categoryUrl": "https://www.dns-shop.ru/catalog/17a8aa1c16404e77/routery-wi-fi/"
+  },
+  {
+   "slug": "kofemashiny",
+   "name": "Кофемашины",
+   "count": 24,
+   "pages": 1,
+   "file": "kofemashiny.json",
+   "categoryUrl": "https://www.dns-shop.ru/catalog/17a8c93a16404e77/kofemasiny-avtomaticeskie/"
+  }
+ ]
+}

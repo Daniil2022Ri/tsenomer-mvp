@@ -34,6 +34,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(BASE, "cache")
 DB_PATH = os.path.join(BASE, "catalog.db")
 EXPORT = os.path.join(BASE, "export")
+SITE_DIR = os.path.abspath(os.path.join(BASE, "..", "..", "..", "assets", "data", "catalog"))
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 PARSED_AT = "2026-12-18"
@@ -280,8 +281,15 @@ def crawl_category(con, cat, refresh=False, delay=2.0, max_pages=0, parse_only=F
     return done, blocked
 
 
+def write_json(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(obj, fh, ensure_ascii=False, indent=1)
+
+
 def export_json(con, categories):
     os.makedirs(EXPORT, exist_ok=True)
+    os.makedirs(SITE_DIR, exist_ok=True)
     index = []
     for cat in categories:
         rows = con.execute(
@@ -310,19 +318,21 @@ def export_json(con, categories):
                 "page": page,
                 "parsedAt": parsed_at,
             })
-        out = os.path.join(EXPORT, cat["slug"] + ".json")
-        json.dump(items, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        for target_dir in (EXPORT, SITE_DIR):
+            out = os.path.join(target_dir, cat["slug"] + ".json")
+            write_json(out, items)
         index.append({
             "slug": cat["slug"], "name": cat["name"], "count": len(items),
             "pages": max([i["page"] for i in items], default=0),
             "file": cat["slug"] + ".json",
             "categoryUrl": f"https://www.dns-shop.ru/catalog/{cat['dnsId']}/{cat['dnsSlug']}/",
         })
-        print(f"export {cat['slug']}: {len(items)} товаров -> {out}", flush=True)
-    json.dump({"parsedAt": PARSED_AT, "source": "https://www.dns-shop.ru/catalog/",
-               "total": sum(x["count"] for x in index), "categories": index},
-              open(os.path.join(EXPORT, "index.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"ИТОГО в выгрузке: {sum(x['count'] for x in index)} товаров", flush=True)
+        print(f"export {cat['slug']}: {len(items)} товаров -> export/ и assets/data/catalog/", flush=True)
+    summary = {"parsedAt": PARSED_AT, "source": "https://www.dns-shop.ru/catalog/",
+               "total": sum(x["count"] for x in index), "categories": index}
+    for target_dir in (EXPORT, SITE_DIR):
+        write_json(os.path.join(target_dir, "index.json"), summary)
+    print(f"ИТОГО в выгрузке: {summary['total']} товаров", flush=True)
 
 
 def main():
