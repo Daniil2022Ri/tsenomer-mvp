@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "DNS-парсер: супервизор (все категории)",
+      "type": "shell",
+      "command": "python",
+      "args": ["-u", "supervisor.py"],
+      "options": { "cwd": "${workspaceFolder}/tools/dns-parser/full" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "DNS-парсер: обход (crawl.py)",
+      "type": "shell",
+      "command": "python",
+      "args": ["-u", "crawl.py", "--delay", "1"],
+      "options": { "cwd": "${workspaceFolder}/tools/dns-parser/full" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "DNS-парсер: статус",
+      "type": "shell",
+      "command": "python",
+      "args": ["status.py"],
+      "options": { "cwd": "${workspaceFolder}/tools/dns-parser/full" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    }
+  ]
+}
