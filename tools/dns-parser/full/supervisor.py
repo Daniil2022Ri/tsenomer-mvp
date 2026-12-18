@@ -95,6 +95,7 @@ def main():
     args = ap.parse_args()
     acquire_lock()
     started = time.time()
+    blocked_streak = 0
     try:
         while True:
             have, expected, prods = progress()
@@ -106,8 +107,12 @@ def main():
                 log("лимит времени вышел — выхожу, прогресс в catalog.db")
                 return
             if not jina_ready():
-                time.sleep(240)
+                blocked_streak += 1
+                wait = min(1800, 300 * (2 ** (blocked_streak - 1)))  # 5, 10, 20, 30 мин
+                log(f"ждём разблокировки {wait // 60} мин (подряд неудач: {blocked_streak})")
+                time.sleep(wait)
                 continue
+            blocked_streak = 0
             log("рендерер доступен — запускаю crawl.py")
             with subprocess.Popen([sys.executable, "-u", os.path.join(BASE, "crawl.py"), "--delay", str(args.delay)],
                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,

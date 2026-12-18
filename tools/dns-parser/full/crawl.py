@@ -219,7 +219,12 @@ def fetch_html(url, dest, refresh=False, delay=2.0, attempts=5):
         if code == "200" and is_valid(body):
             time.sleep(delay)
             return body
-        err = f"http={code} bytes={len(body)}" + (" (заглушка Qrator)" if 0 < len(body) <= CHALLENGE_MAX else "")
+        if code == "200" and 0 < len(body) <= CHALLENGE_MAX:
+            # заглушка Qrator: ретраи бессмысленны (блокировка на стороне рендерера),
+            # а частые попытки только продлевают бан — выходим сразу
+            print(f"    заглушка Qrator ({len(body)} Б) — ретраи не помогут, выхожу", flush=True)
+            break
+        err = f"http={code} bytes={len(body)}"
     if os.path.exists(dest):
         os.remove(dest)  # не оставляем заглушку в кеше
     return None
