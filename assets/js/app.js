@@ -24,6 +24,7 @@
   } = window.SHOP;
 
   const DNS_DATE = String(PARSED_AT || '').split('-').reverse().join('.');
+  const REAL_DATE = '21.12.2026';
 
   const STORAGE_KEY = 'tsenomer_demo_v1';
   const THEME_KEY = 'tsenomer_theme';
@@ -1229,7 +1230,7 @@
           '<div class="hero__copy">' +
             '<span class="hero__eyebrow"><span class="pulse-dot"></span>Цены DNS на ' + DNS_DATE + ' · остальные магазины — демо</span>' +
             '<h1>Один товар.<br><span class="hero__accent">Пять цен.</span><br>Одна <span class="hero__highlight">выгода.</span></h1>' +
-            '<p class="hero__lead">Техника, мебель и продукты — в одном месте. В каталоге — <span data-catalog-total-label>' + catalogTotalLabel() + '</span> DNS с реальными ценами, а также разделы маркетплейсов, магазинов мебели и 10 продуктовых сетей.</p>' +
+            '<p class="hero__lead">Техника, мебель и продукты — в одном месте. В каталоге — <span data-catalog-total-label>' + catalogTotalLabel() + '</span> DNS с реальными ценами, реальные каталоги Ситилинка и Divan.ru, разделы маркетплейсов и 10 продуктовых сетей.</p>' +
             '<form class="hero-search" id="heroSearch" role="search" autocomplete="off">' +
               icon('search') +
               '<input id="heroSearchInput" name="q" type="search" placeholder="Что ищете? Например, iPhone 15 или PlayStation 5" aria-label="Поиск по товарам">' +
@@ -1401,7 +1402,7 @@
       '<div class="filters__top"><div><span class="eyebrow">Подбор</span><h2>Фильтры</h2></div><button type="button" class="filters__reset" data-action="reset-filters">Сбросить</button></div>' +
       '<div class="filters__group"><h3>Категории</h3><div class="filters__cat-list">' + categoryItems.join('') + '</div></div>' +
       '<div class="filters__group"><h3>Магазины для сравнения</h3>' + storeItems +
-        '<p class="filters__hint">DNS — реальные цены из каталога на ' + DNS_DATE + '. Остальные магазины и маркетплейсы — демо-предложения.</p>' +
+        '<p class="filters__hint">DNS, Ситилинк и Divan.ru — реальные цены из каталогов. Остальные магазины и маркетплейсы — демо-предложения.</p>' +
       '</div>' +
       '<div class="filters__group"><h3>Цена, ₽</h3>' +
         '<div class="price-inputs">' +
@@ -1510,7 +1511,7 @@
         : '';
       return '<section class="group-section">' +
         '<div class="group-section__head">' +
-          '<div class="group-section__title">' + storeMark(store, 'sm') + '<div><h2>' + escapeHtml(store.name) + ' <em class="tag tag--demo">демо</em></h2><p>' + countLabel(products.length, 'товар', 'товара', 'товаров') + ' · ' + escapeHtml(store.delivery) + '</p></div></div>' +
+          '<div class="group-section__title">' + storeMark(store, 'sm') + '<div><h2>' + escapeHtml(store.name) + (store.real ? ' <em class="tag tag--real">реальные цены</em>' : ' <em class="tag tag--demo">демо</em>') + '</h2><p>' + countLabel(products.length, 'товар', 'товара', 'товаров') + ' · ' + escapeHtml(store.delivery) + '</p></div></div>' +
         '</div>' +
         '<div class="product-grid product-grid--catalog">' + shown.map((product) => productCard(product, storeIds)).join('') + '</div>' + moreBtn +
       '</section>';
@@ -1690,14 +1691,16 @@
           ratingMarkup(product, 'product-modal__rating') +
           (product.dnsUrl
             ? '<p class="product-modal__source">' + icon('check') + '<span>Данные DNS на ' + DNS_DATE + ' · <a href="' + escapeHtml(product.dnsUrl) + '" target="_blank" rel="noopener">открыть товар на DNS ' + icon('arrow-up-right') + '</a></span></p>'
-            : '<p class="product-modal__source">' + icon('check') + '<span>Демо-данные · ' + escapeHtml(product.subtitle) + (product.storeUrl ? ' · <a href="' + escapeHtml(product.storeUrl) + '" target="_blank" rel="noopener">найти товар на сайте магазина ' + icon('arrow-up-right') + '</a>' : '') + '</span></p>') +
+            : '<p class="product-modal__source">' + icon('check') + '<span>' + (product.source === 'real' ? 'Данные магазина на ' + REAL_DATE : 'Демо-данные') + ' · ' + escapeHtml(product.subtitle) + (product.storeUrl ? ' · <a href="' + escapeHtml(product.storeUrl) + '" target="_blank" rel="noopener">' + (product.source === 'real' ? 'открыть товар на сайте магазина' : 'найти товар на сайте магазина') + ' ' + icon('arrow-up-right') + '</a>' : '') + '</span></p>') +
           specTable +
           '<p class="product-modal__description">' + escapeHtml(product.description) + '</p>' +
           offerBlock +
           pickupSection +
           (product.source === 'dns'
             ? '<p class="modal__note">' + icon('info') + 'Цена и характеристики DNS спарсены с dns-shop.ru ' + DNS_DATE + '. Предложения остальных магазинов — демонстрационные, для сравнения. Фото товаров — из каталога DNS.</p>'
-            : '<p class="modal__note">' + icon('info') + 'Название, цены, рейтинг, отзывы, характеристики и наличие — демонстрационные данные для примера сравнения магазинов. Цены DNS — из каталога dns-shop.ru на ' + DNS_DATE + '.</p>') +
+            : product.source === 'real'
+              ? '<p class="modal__note">' + icon('info') + 'Цена, характеристики, рейтинг, отзывы и фото — из каталога магазина на ' + REAL_DATE + '. Доставка, наличие и оплата — демонстрационные данные.</p>'
+              : '<p class="modal__note">' + icon('info') + 'Название, цены, рейтинг, отзывы, характеристики и наличие — демонстрационные данные для примера сравнения магазинов. Цены DNS — из каталога dns-shop.ru на ' + DNS_DATE + '.</p>') +
         '</div>' +
       '</div>';
 

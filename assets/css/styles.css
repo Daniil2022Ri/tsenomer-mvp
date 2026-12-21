@@ -3040,3 +3040,5 @@ button.pickup-item { cursor: pointer; }
 }
 .pickup__map--courier { height: 220px; }
 .courier-map { margin-top: 12px; }
+.store-mark--citilink { background: #00a2a6; font-size: 8px; }
+.store-mark--divan { background: #8b5e3c; font-size: 8px; }

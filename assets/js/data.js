@@ -17,7 +17,9 @@
     { id: 'ozon', name: 'Ozon', short: 'OZON', mark: 'O', delivery: 'Пункт выдачи, 1–2 дня', color: '#005bff', real: false, demoFactor: 1.052, searchUrl: 'https://www.ozon.ru/search/?text={q}' },
     { id: 'wb', name: 'WB', short: 'WB', mark: 'WB', delivery: 'ПВЗ, 2–3 дня', color: '#e6007e', real: false, demoFactor: 1.081, searchUrl: 'https://www.wildberries.ru/catalog/0/search.aspx?search={q}' },
     { id: 'tehnosklad', name: 'Техно Склад', short: 'ТС', mark: 'ТС', delivery: 'Самовывоз, сегодня', color: '#0e7a69', real: false, demoFactor: 1.104, searchUrl: 'https://market.yandex.ru/search?text={q}' },
-    { id: 'alexpress', name: 'Alexpress', short: 'A', mark: 'A', delivery: 'Доставка, 4–7 дней', color: '#e8481c', real: false, demoFactor: 1.031 }
+    { id: 'alexpress', name: 'Alexpress', short: 'A', mark: 'A', delivery: 'Доставка, 4–7 дней', color: '#e8481c', real: false, demoFactor: 1.031 },
+    { id: 'citilink', name: 'Ситилинк', short: 'CL', mark: 'CL', delivery: 'Пункт выдачи, сегодня', color: '#00a2a6', real: true, searchUrl: 'https://www.citilink.ru/search/?text={q}' },
+    { id: 'divan', name: 'Divan.ru', short: 'DV', mark: 'DV', delivery: 'Доставка, 1–3 дня', color: '#8b5e3c', real: true, searchUrl: 'https://www.divan.ru/search?q={q}' }
   ];
 
   /* Продуктовые сети и сервисы доставки (демо-данные, catalog-demo.js) */
@@ -32,20 +34,22 @@
   const GROUPS = [
     {
       slug: 'tehnika', kind: 'group', name: 'Техника', icon: 'tv', tint: '#e3eaff',
-      description: 'Смартфоны, ноутбуки, телевизоры и другая техника: 12 категорий DNS и разделы маркетплейсов',
+      description: 'Смартфоны, ноутбуки, телевизоры и другая техника: 12 категорий DNS и разделы Ozon, Wildberries и Ситилинка',
       sections: [
         { storeId: 'dns', kind: 'dns', note: '12 категорий · 303 товара DNS' },
         { storeId: 'ozon' },
-        { storeId: 'wb' }
+        { storeId: 'wb' },
+        { storeId: 'citilink' }
       ]
     },
     {
       slug: 'mebel', kind: 'group', name: 'Мебель', icon: 'sofa', tint: '#f3e4d4',
-      description: 'Диваны, столы, стулья и мебель для дома — цены маркетплейсов и магазинов',
+      description: 'Диваны, кресла, кровати и мебель для дома — цены маркетплейсов, Divan.ru и магазинов',
       sections: [
         { storeId: 'ozon' },
         { storeId: 'wb' },
-        { storeId: 'tehnosklad' }
+        { storeId: 'tehnosklad' },
+        { storeId: 'divan' }
       ]
     },
     {
@@ -2100,6 +2104,20 @@
     product.source = 'demo';
     product.hit = false;
     product.offers = [{ storeId: store.id, price: product.price, delivery: store.delivery, url: product.storeUrl, real: false, demo: true }];
+    PRODUCTS.push(product);
+  });
+
+  /* Реальные товары других компаний — Ситилинк и Divan.ru (catalog-real.js) */
+  (Array.isArray(window.SHOP_REAL_PRODUCTS) ? window.SHOP_REAL_PRODUCTS : []).forEach((product) => {
+    const store = STORES.find((item) => item.id === product.storeId) || STORES[0];
+    product.subtitle = product.subtitle || ((DEMO_GROUP_TITLES[product.category] || '') + ' · ' + store.name);
+    product.specs = (product.specPairs || []).map((pair) => pair[0] + ': ' + pair[1]);
+    product.imageFallback = demoImage(product.emoji || '🛍️', product.category);
+    product.image = product.image || product.imageFallback;
+    product.imageFit = product.imageFit || 'contain';
+    product.source = 'real';
+    product.hit = false;
+    product.offers = [{ storeId: store.id, price: product.price, delivery: store.delivery, url: product.storeUrl, real: true, demo: false }];
     PRODUCTS.push(product);
   });
 
