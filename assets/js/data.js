@@ -20,6 +20,22 @@
     { id: 'alexpress', name: 'Alexpress', short: 'A', mark: 'A', delivery: 'Доставка, 4–7 дней', color: '#e8481c', real: false, demoFactor: 1.031 }
   ];
 
+  /* Пункты выдачи и салоны (демо-данные, координаты — Москва) */
+  const CITY = { name: 'Москва', lat: 55.7512, lng: 37.6184 };
+  const PICKUP_POINTS = [
+    { id: 'dns-tverskaya', storeId: 'dns', name: 'DNS на Тверской', address: 'ул. Тверская, 8, стр. 1', metro: 'Тверская', hours: '10:00–22:00', lat: 55.7576, lng: 37.6117 },
+    { id: 'dns-arbat', storeId: 'dns', name: 'DNS на Новом Арбате', address: 'ул. Новый Арбат, 15', metro: 'Арбатская', hours: '10:00–22:00', lat: 55.7521, lng: 37.5901 },
+    { id: 'dns-vdnh', storeId: 'dns', name: 'DNS у ВДНХ', address: 'пр-т Мира, 119', metro: 'ВДНХ', hours: '10:00–22:00', lat: 55.829, lng: 37.637 },
+    { id: 'dns-sokolniki', storeId: 'dns', name: 'DNS в Сокольниках', address: 'ул. Стромынка, 15', metro: 'Сокольники', hours: '10:00–21:00', lat: 55.79, lng: 37.681 },
+    { id: 'dns-profsouz', storeId: 'dns', name: 'DNS на Профсоюзной', address: 'ул. Профсоюзная, 61', metro: 'Калужская', hours: '10:00–21:00', lat: 55.6502, lng: 37.5303 },
+    { id: 'ozon-mayak', storeId: 'ozon', name: 'Ozon ПВЗ на Маяковской', address: 'ул. Малая Дмитровка, 10', metro: 'Маяковская', hours: '09:00–21:00', lat: 55.768, lng: 37.606 },
+    { id: 'ozon-yasenevo', storeId: 'ozon', name: 'Ozon ПВЗ в Ясеневе', address: 'ул. Ясеневая, 34', metro: 'Ясенево', hours: '09:00–21:00', lat: 55.606, lng: 37.534 },
+    { id: 'wb-pyatnitskaya', storeId: 'wb', name: 'WB ПВЗ на Пятницкой', address: 'ул. Пятницкая, 37', metro: 'Новокузнецкая', hours: '10:00–21:00', lat: 55.738, lng: 37.628 },
+    { id: 'wb-mitino', storeId: 'wb', name: 'WB ПВЗ в Митине', address: 'Митинская ул., 36', metro: 'Митино', hours: '09:00–21:00', lat: 55.842, lng: 37.362 },
+    { id: 'tehnosklad-kutuzovsky', storeId: 'tehnosklad', name: 'Техно Склад на Кутузовском', address: 'Кутузовский пр-т, 26', metro: 'Кутузовская', hours: '10:00–20:00', lat: 55.741, lng: 37.545 },
+    { id: 'alexpress-mitino', storeId: 'alexpress', name: 'Alexpress ПВЗ в Митине', address: 'ул. Митинская, 42', metro: 'Митино', hours: '09:00–21:00', lat: 55.845, lng: 37.37 }
+  ];
+
   const CATEGORIES = [
   {
     "slug": "smartfony",
@@ -2069,6 +2085,8 @@
   const STORE_MAP = Object.fromEntries(STORES.map((store) => [store.id, store]));
 
   window.SHOP = {
+    CITY,
+    PICKUP_POINTS,
     STORES,
     CATEGORIES,
     PRODUCTS,

@@ -6,6 +6,8 @@
   'use strict';
 
   const {
+    CITY,
+    PICKUP_POINTS,
     STORES,
     CATEGORIES,
     PRODUCTS,
@@ -23,7 +25,8 @@
   const STORAGE_KEY = 'tsenomer_demo_v1';
   const DEMO_CREDENTIALS = { email: 'demo@tsenomer.ru', password: 'demo1234', salt: 'tsenomer-demo-salt' };
   const FREE_DELIVERY_FROM = 5000;
-  const DELIVERY_LABELS = { courier: 'Курьером', pickup: 'В пункт выдачи' };
+  const DELIVERY_LABELS = { courier: 'Курьером', pickup: 'Самовывоз' };
+  const STOCK_LABELS = { many: 'В наличии', few: 'Осталось мало', none: 'Нет в наличии' };
   const PAYMENT_LABELS = { card: 'Картой онлайн (демо)', cash: 'При получении' };
   const SORT_OPTIONS = [
     { value: 'popular', label: 'По популярности' },
@@ -57,6 +60,8 @@
   let filtersOpen = false;
   let accountTab = 'orders';
   let scrimTimer = null;
+  let pickup = { delivery: 'courier', pointId: null, origin: null, views: [] };
+  const pickupMaps = {};
 
   const ui = {
     route: { name: 'home', q: '' },
@@ -400,6 +405,229 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* Пункты выдачи: наличие, расстояния, карта                           */
+  /* ------------------------------------------------------------------ */
+
+  function hashString(value) {
+    let hash = 2166136261;
+    for (let index = 0; index < value.length; index += 1) {
+      hash ^= value.charCodeAt(index);
+      hash = Math.imul(hash, 16777619);
+    }
+    return hash >>> 0;
+  }
+
+  function pointStock(product, point) {
+    const score = hashString(product.id + '|' + point.id) % 100;
+    if (score < 48) return 'many';
+    if (score < 74) return 'few';
+    return 'none';
+  }
+
+  function distanceKm(from, to) {
+    const rad = (deg) => (deg * Math.PI) / 180;
+    const dLat = rad(to.lat - from.lat);
+    const dLng = rad(to.lng - from.lng);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(from.lat)) * Math.cos(rad(to.lat)) * Math.sin(dLng / 2) ** 2;
+    return Math.round(6371 * 2 * Math.asin(Math.sqrt(h)) * 10) / 10;
+  }
+
+  function buildPickupViews(products, origin) {
+    const from = origin || CITY;
+    return PICKUP_POINTS.map((point) => {
+      const levels = products.map((product) => ({ product, level: pointStock(product, point) }));
+      const availableCount = levels.filter((entry) => entry.level !== 'none').length;
+      return { point, store: STORE_MAP[point.storeId], levels, availableCount, total: products.length, distance: distanceKm(from, point) };
+    }).sort((a, b) => b.availableCount - a.availableCount || a.distance - b.distance);
+  }
+
+  function pickupAvailability(view) {
+    if (view.total === 1) {
+      const level = view.levels[0].level;
+      return { text: STOCK_LABELS[level], tone: level === 'many' ? 'ok' : level === 'few' ? 'warn' : 'bad' };
+    }
+    if (!view.availableCount) return { text: 'Товаров нет в наличии', tone: 'bad' };
+    if (view.availableCount === view.total) return { text: 'Все ' + countLabel(view.total, 'товар', 'товара', 'товаров') + ' в наличии', tone: 'ok' };
+    return { text: 'В наличии ' + view.availableCount + ' из ' + view.total, tone: 'warn' };
+  }
+
+  function pickupItemMarkup(view, options) {
+    const opts = options || {};
+    const avail = pickupAvailability(view);
+    const point = view.point;
+    const tag = opts.interactive ? 'button' : 'div';
+    const attrs = opts.interactive
+      ? ' type="button" data-action="pickup-select" data-point-id="' + point.id + '" aria-pressed="' + Boolean(opts.selected) + '"'
+      : '';
+    return '<' + tag + ' class="pickup-item' + (opts.selected ? ' is-active' : '') + (opts.compact ? ' pickup-item--compact' : '') + '"' + attrs + '>' +
+      '<span class="pickup-item__top">' + storeMark(view.store, 'xs') + '<strong>' + escapeHtml(point.name) + '</strong>' +
+        (opts.closest ? '<em class="pickup-item__badge">ближайший</em>' : '') +
+        '<span class="pickup-item__distance">' + view.distance.toFixed(1).replace('.', ',') + ' км</span>' +
+      '</span>' +
+      '<span class="pickup-item__address">' + escapeHtml(point.address) + ' · м. ' + escapeHtml(point.metro) + ' · ' + escapeHtml(point.hours) + '</span>' +
+      '<span class="pickup-item__meta"><em class="pickup-item__avail pickup-item__avail--' + avail.tone + '">' + escapeHtml(avail.text) + '</em></span>' +
+    '</' + tag + '>';
+  }
+
+  function pickupListMarkup(views, options) {
+    const opts = options || {};
+    const closest = views.filter((view) => view.availableCount > 0).sort((a, b) => a.distance - b.distance)[0];
+    return views.map((view) => pickupItemMarkup(view, {
+      interactive: opts.interactive,
+      compact: opts.compact,
+      selected: opts.selectedId === view.point.id,
+      closest: Boolean(closest) && closest.point.id === view.point.id
+    })).join('');
+  }
+
+  function destroyPickupMaps() {
+    Object.keys(pickupMaps).forEach((id) => {
+      pickupMaps[id].remove();
+      delete pickupMaps[id];
+    });
+  }
+
+  function ensurePickupMap(containerId, views, selectedId, onSelect) {
+    const container = document.getElementById(containerId);
+    if (!container) return null;
+    if (pickupMaps[containerId]) return pickupMaps[containerId];
+    if (!window.L) {
+      container.classList.add('pickup-map--fallback');
+      container.innerHTML = '<span>' + icon('map-pin') + 'Карта недоступна — выберите пункт из списка.</span>';
+      return null;
+    }
+    const map = window.L.map(container, { scrollWheelZoom: false, zoomControl: true });
+    window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+    const bounds = [];
+    const markers = {};
+    views.forEach((view) => {
+      const avail = pickupAvailability(view);
+      const marker = window.L.marker([view.point.lat, view.point.lng], {
+        title: view.point.name,
+        keyboard: false,
+        icon: window.L.divIcon({
+          className: 'pickup-marker pickup-marker--' + avail.tone + (view.point.id === selectedId ? ' is-active' : ''),
+          html: '<span>' + escapeHtml(view.store.short) + '</span>',
+          iconSize: [32, 32],
+          iconAnchor: [16, 16]
+        })
+      });
+      if (onSelect) marker.on('click', () => onSelect(view.point.id));
+      marker.addTo(map);
+      markers[view.point.id] = marker;
+      bounds.push([view.point.lat, view.point.lng]);
+    });
+    if (bounds.length) map.fitBounds(bounds, { padding: [26, 26], maxZoom: 12 });
+    map.selectPoint = (pointId, pan) => {
+      Object.keys(markers).forEach((id) => {
+        const element = markers[id].getElement();
+        if (element) element.classList.toggle('is-active', id === pointId);
+        markers[id].setZIndexOffset(id === pointId ? 500 : 0);
+      });
+      const view = views.find((item) => item.point.id === pointId);
+      if (view && pan) map.panTo([view.point.lat, view.point.lng], { animate: true });
+    };
+    pickupMaps[containerId] = map;
+    window.setTimeout(() => map.invalidateSize(), 60);
+    return map;
+  }
+
+  function checkoutPickupViews() {
+    return buildPickupViews(cartTotals().details.map((item) => item.product), pickup.origin);
+  }
+
+  function ensureCheckoutPickupMap(rebuild) {
+    if (rebuild && pickupMaps.pickupMap) {
+      pickupMaps.pickupMap.remove();
+      delete pickupMaps.pickupMap;
+    }
+    const map = ensurePickupMap('pickupMap', pickup.views, pickup.pointId, selectPickupPoint);
+    if (map) map.selectPoint(pickup.pointId, true);
+  }
+
+  function updateCheckoutSummary() {
+    const totals = cartTotals();
+    const isPickup = pickup.delivery === 'pickup';
+    const deliveryCost = isPickup ? 0 : totals.delivery;
+    const total = totals.subtotal + deliveryCost;
+    const cost = document.getElementById('checkoutDeliveryCost');
+    if (cost) cost.textContent = isPickup ? 'Самовывоз · бесплатно' : (deliveryCost === 0 ? 'Бесплатно' : formatPrice(deliveryCost));
+    const totalEl = document.getElementById('checkoutTotal');
+    if (totalEl) totalEl.textContent = formatPrice(total);
+    const submitEl = document.getElementById('checkoutSubmitTotal');
+    if (submitEl) submitEl.textContent = formatPrice(total);
+    const note = document.getElementById('pickupSummary');
+    if (note) {
+      const view = pickup.views.find((item) => item.point.id === pickup.pointId);
+      note.textContent = view ? view.point.name + ' · ' + view.point.address + ' · ' + view.point.hours : 'Выберите пункт на карте или в списке';
+      note.classList.toggle('is-empty', !view);
+    }
+  }
+
+  function selectPickupPoint(pointId) {
+    const view = pickup.views.find((item) => item.point.id === pointId);
+    if (!view) return;
+    pickup.pointId = pointId;
+    const input = document.getElementById('pickupId');
+    if (input) input.value = pointId;
+    $$('#pickupList .pickup-item').forEach((element) => {
+      const active = element.dataset.pointId === pointId;
+      element.classList.toggle('is-active', active);
+      element.setAttribute('aria-pressed', String(active));
+    });
+    if (pickupMaps.pickupMap) pickupMaps.pickupMap.selectPoint(pointId, true);
+    updateCheckoutSummary();
+  }
+
+  function setDeliveryMethod(value) {
+    pickup.delivery = value === 'pickup' ? 'pickup' : 'courier';
+    const isPickup = pickup.delivery === 'pickup';
+    const block = document.getElementById('pickupBlock');
+    const addressField = document.getElementById('addressField');
+    if (block) block.hidden = !isPickup;
+    if (addressField) addressField.hidden = isPickup;
+    if (isPickup) ensureCheckoutPickupMap(false);
+    updateCheckoutSummary();
+  }
+
+  function paintCheckoutPickup() {
+    const list = document.getElementById('pickupList');
+    const input = document.getElementById('pickupId');
+    if (!list) return;
+    list.innerHTML = pickupListMarkup(pickup.views, { interactive: true, selectedId: pickup.pointId });
+    if (input) input.value = pickup.pointId || '';
+    updateCheckoutSummary();
+  }
+
+  function locatePickup() {
+    if (!navigator.geolocation) {
+      showToast('Геолокация недоступна — пункты отсортированы от центра города.', 'error');
+      return;
+    }
+    const apply = (origin) => {
+      pickup.origin = origin;
+      pickup.views = checkoutPickupViews();
+      const preferred = pickup.views.find((view) => view.availableCount === view.total) || pickup.views[0];
+      pickup.pointId = preferred ? preferred.point.id : null;
+      paintCheckoutPickup();
+      ensureCheckoutPickupMap(true);
+      if (preferred) showToast('Ближайший пункт: ' + preferred.point.name + ' · ' + preferred.distance.toFixed(1).replace('.', ',') + ' км');
+    };
+    showToast('Определяем местоположение…');
+    navigator.geolocation.getCurrentPosition(
+      (position) => apply({ lat: position.coords.latitude, lng: position.coords.longitude }),
+      () => {
+        showToast('Не удалось определить местоположение — считаем расстояния от центра города.', 'error');
+        if (!pickup.origin) apply(null);
+      },
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
+    );
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Модальные окна и оверлеи                                             */
   /* ------------------------------------------------------------------ */
 
@@ -486,6 +714,7 @@
     if (!currentModal) return;
     const closing = currentModal;
     if (closing.type === 'auth') pendingCheckout = false;
+    destroyPickupMaps();
     currentModal = null;
     modalRoot.innerHTML = '';
     updateBodyLock();
@@ -526,12 +755,29 @@
       default:
         markup = '';
     }
+    destroyPickupMaps();
     modalRoot.innerHTML = markup;
     if (!markup) return;
+    afterModalRender();
     window.requestAnimationFrame(() => {
       const target = modalRoot.querySelector('[data-autofocus]') || modalRoot.querySelector('.modal__close');
       if (target) target.focus({ preventScroll: true });
     });
+  }
+
+  function afterModalRender() {
+    if (!currentModal) return;
+    if (currentModal.type === 'product') {
+      const product = PRODUCT_MAP[currentModal.productId];
+      if (product) {
+        const inStock = buildPickupViews([product]).filter((view) => view.availableCount > 0).slice(0, 4);
+        if (inStock.length) ensurePickupMap('productPickupMap', inStock, null, null);
+      }
+    }
+    if (currentModal.type === 'checkout') {
+      const checked = modalRoot.querySelector('input[name="delivery"]:checked');
+      setDeliveryMethod(checked ? checked.value : 'courier');
+    }
   }
 
   function handleTabKey(event) {
@@ -1221,6 +1467,18 @@
     const specTable = product.specPairs && product.specPairs.length
       ? '<dl class="spec-table">' + product.specPairs.map((pair) => '<div class="spec-table__row"><dt>' + escapeHtml(pair[0]) + '</dt><dd>' + escapeHtml(pair[1]) + '</dd></div>').join('') + '</dl>'
       : '<div class="spec-list">' + product.specs.map((spec) => '<span class="spec-chip">' + escapeHtml(spec) + '</span>').join('') + '</div>';
+    const pickupList = buildPickupViews([product]);
+    const pickupInStock = pickupList.filter((entry) => entry.availableCount > 0);
+    const pickupSection = pickupInStock.length
+      ? '<div class="pickup-note">' +
+          '<div class="pickup-note__head"><h3>Забрать в пункте выдачи</h3><span>В наличии: ' + countLabel(pickupInStock.length, 'пункт', 'пункта', 'пунктов') + ' из ' + PICKUP_POINTS.length + '</span></div>' +
+          '<div class="pickup pickup--compact">' +
+            '<div class="pickup__map pickup__map--compact" id="productPickupMap"></div>' +
+            '<div class="pickup__list pickup__list--compact">' + pickupListMarkup(pickupInStock.slice(0, 4), { compact: true }) + '</div>' +
+          '</div>' +
+          '<p class="pickup-note__hint">' + icon('info') + 'Пункт самовывоза можно выбрать при оформлении заказа — доставка в него бесплатная.</p>' +
+        '</div>'
+      : '';
 
     const body =
       '<div class="product-modal">' +
@@ -1246,6 +1504,7 @@
           '</div>' +
           '<div class="offer-list__head"><h3>Сравнение магазинов</h3><span>DNS — реальная цена, остальные — демо</span></div>' +
           '<div class="offer-list">' + offerRowsMarkup(product, viewData.offers) + '</div>' +
+          pickupSection +
           '<p class="modal__note">' + icon('info') + 'Цена и характеристики DNS спарсены с dns-shop.ru ' + DNS_DATE + '. Предложения Ozon, WB, Техно Склад и Alexpress — демонстрационные, для сравнения. Фото товаров — из каталога DNS.</p>' +
         '</div>' +
       '</div>';
@@ -1492,6 +1751,7 @@
       showToast('Корзина пуста — сначала добавьте товар.', 'error');
       return;
     }
+    pickup = { delivery: 'courier', pointId: null, origin: null, views: [] };
     openModal({ type: 'checkout' });
   }
 
@@ -1514,6 +1774,27 @@
       items += '<div class="checkout-total-row" style="padding-top:2px"><span>и ещё ' + (totals.details.length - 5) + ' ' + plural(totals.details.length - 5, ['позиция', 'позиции', 'позиций']) + '</span><span></span></div>';
     }
 
+    if (!pickup.views.length) {
+      pickup.views = checkoutPickupViews();
+      const preferred = pickup.views.find((view) => view.availableCount === view.total) || pickup.views[0];
+      pickup.pointId = preferred ? preferred.point.id : null;
+    }
+    const isPickup = pickup.delivery === 'pickup';
+    const deliveryCost = isPickup ? 0 : totals.delivery;
+    const grandTotal = totals.subtotal + deliveryCost;
+    const pickupMarkup =
+      '<div class="pickup" id="pickupBlock"' + (isPickup ? '' : ' hidden') + '>' +
+        '<div class="pickup__head">' +
+          '<div><strong>Пункты выдачи</strong><span id="pickupSummary"></span></div>' +
+          '<button type="button" class="btn btn--outline btn--sm" data-action="pickup-geo">' + icon('map-pin') + 'Рядом со мной</button>' +
+        '</div>' +
+        '<div class="pickup__layout">' +
+          '<div class="pickup__map" id="pickupMap"></div>' +
+          '<div class="pickup__list" id="pickupList">' + pickupListMarkup(pickup.views, { interactive: true, selectedId: pickup.pointId }) + '</div>' +
+        '</div>' +
+        '<input type="hidden" name="pickupId" id="pickupId" value="' + escapeHtml(pickup.pointId || '') + '">' +
+      '</div>';
+
     const body =
       '<div class="checkout">' +
         '<div class="checkout__main">' +
@@ -1531,13 +1812,14 @@
             '<fieldset class="checkout-section">' +
               '<legend><span>2</span> Доставка</legend>' +
               '<div class="radio-cards">' +
-                '<label class="radio-card"><input type="radio" name="delivery" value="courier" checked><span class="radio-card__dot"></span><span><strong>Курьером</strong><small>1–2 дня · бесплатно</small></span></label>' +
-                '<label class="radio-card"><input type="radio" name="delivery" value="pickup"><span class="radio-card__dot"></span><span><strong>В пункт выдачи</strong><small>2–4 дня · бесплатно</small></span></label>' +
+                '<label class="radio-card"><input type="radio" name="delivery" value="courier"' + (isPickup ? '' : ' checked') + '><span class="radio-card__dot"></span><span><strong>Курьером</strong><small>1–2 дня · бесплатно от 5 000 ₽</small></span></label>' +
+                '<label class="radio-card"><input type="radio" name="delivery" value="pickup"' + (isPickup ? ' checked' : '') + '><span class="radio-card__dot"></span><span><strong>Самовывоз</strong><small>Сегодня · бесплатно · пункты на карте</small></span></label>' +
               '</div>' +
             '</fieldset>' +
             '<fieldset class="checkout-section">' +
-              '<legend><span>3</span> Адрес</legend>' +
-              '<label class="field"><span class="field__label">Город и адрес доставки</span><input type="text" name="address" id="checkoutAddress" value="' + escapeHtml(user.address) + '" placeholder="Москва, ул. Примерная, 1" autocomplete="street-address" required></label>' +
+              '<legend><span>3</span> Получение</legend>' +
+              '<label class="field" id="addressField"' + (isPickup ? ' hidden' : '') + '><span class="field__label">Город и адрес доставки</span><input type="text" name="address" id="checkoutAddress" value="' + escapeHtml(user.address) + '" placeholder="Москва, ул. Примерная, 1" autocomplete="street-address"></label>' +
+              pickupMarkup +
             '</fieldset>' +
             '<fieldset class="checkout-section">' +
               '<legend><span>4</span> Оплата</legend>' +
@@ -1547,7 +1829,7 @@
               '</div>' +
             '</fieldset>' +
             '<div class="form-error" id="checkoutError" role="alert" hidden></div>' +
-            '<button type="submit" class="btn btn--primary btn--lg btn--block">Подтвердить заказ · ' + formatPrice(totals.subtotal + totals.delivery) + '</button>' +
+            '<button type="submit" class="btn btn--primary btn--lg btn--block">Подтвердить заказ · <span id="checkoutSubmitTotal">' + formatPrice(grandTotal) + '</span></button>' +
           '</form>' +
         '</div>' +
         '<aside class="checkout__summary" aria-label="Состав заказа">' +
@@ -1555,8 +1837,8 @@
           '<div class="checkout-items">' + items + '</div>' +
           '<div class="checkout__totals">' +
             '<div class="checkout-total-row"><span>Товары</span><strong>' + formatPrice(totals.subtotal) + '</strong></div>' +
-            '<div class="checkout-total-row"><span>Доставка</span><strong>' + (totals.delivery === 0 ? 'Бесплатно' : formatPrice(totals.delivery)) + '</strong></div>' +
-            '<div class="checkout-total-row checkout-total-row--final"><span>Итого</span><strong>' + formatPrice(totals.subtotal + totals.delivery) + '</strong></div>' +
+            '<div class="checkout-total-row"><span>Доставка</span><strong id="checkoutDeliveryCost">' + (isPickup ? 'Самовывоз · бесплатно' : (deliveryCost === 0 ? 'Бесплатно' : formatPrice(deliveryCost))) + '</strong></div>' +
+            '<div class="checkout-total-row checkout-total-row--final"><span>Итого</span><strong id="checkoutTotal">' + formatPrice(grandTotal) + '</strong></div>' +
           '</div>' +
           '<p class="checkout__safe">' + icon('shield') + 'Демо-режим: заказ сохранится в вашем личном кабинете, но оплата не проводится и доставка не оформляется.</p>' +
         '</aside>' +
@@ -1591,12 +1873,14 @@
     const address = String(data.get('address') || '').trim();
     const delivery = data.get('delivery') === 'pickup' ? 'pickup' : 'courier';
     const payment = data.get('payment') === 'cash' ? 'cash' : 'card';
+    const point = delivery === 'pickup' ? PICKUP_POINTS.find((item) => item.id === String(data.get('pickupId') || '')) || null : null;
     const errorBox = document.getElementById('checkoutError');
 
     let error = '';
     if (name.length < 2) error = 'Укажите имя и фамилию получателя.';
     else if (phone.replace(/\D/g, '').length < 10) error = 'Укажите телефон в формате +7 900 000-00-00.';
-    else if (address.length < 5) error = 'Укажите город и адрес доставки.';
+    else if (delivery === 'courier' && address.length < 5) error = 'Укажите город и адрес доставки.';
+    else if (delivery === 'pickup' && !point) error = 'Выберите пункт выдачи на карте или в списке.';
     if (error) {
       if (errorBox) {
         errorBox.textContent = error;
@@ -1605,6 +1889,10 @@
       return;
     }
 
+    const deliveryCost = delivery === 'pickup' ? 0 : totals.delivery;
+    const pickupInfo = point
+      ? { id: point.id, name: point.name, address: point.address, metro: point.metro, hours: point.hours, storeName: STORE_MAP[point.storeId].name }
+      : null;
     const order = {
       id: 'order-' + Date.now().toString(36),
       number: nextOrderNumber(),
@@ -1612,19 +1900,20 @@
       status: 'Собираем заказ',
       statusType: 'active',
       items: totals.details.map((item) => makeOrderItem(item.product, item.offer, item.line.qty)),
-      total: totals.subtotal + totals.delivery,
+      total: totals.subtotal + deliveryCost,
       delivery,
-      deliveryLabel: DELIVERY_LABELS[delivery],
+      deliveryLabel: pickupInfo ? 'Самовывоз · ' + pickupInfo.name : DELIVERY_LABELS.courier,
+      pickup: pickupInfo,
       payment,
       paymentLabel: PAYMENT_LABELS[payment],
-      customer: { name, phone, address }
+      customer: { name, phone, address: pickupInfo ? pickupInfo.address : address }
     };
 
     if (!Array.isArray(user.orders)) user.orders = [];
     user.orders.unshift(order);
     user.name = name;
     user.phone = phone;
-    user.address = address;
+    if (delivery === 'courier' && address) user.address = address;
     user.updatedAt = new Date().toISOString();
     db.carts[cartKey()] = [];
     saveDb();
@@ -1648,6 +1937,9 @@
         '<p>Мы сохранили его в личном кабинете. Это демо, поэтому оплата не списывалась, а доставка не оформлялась.</p>' +
         '<div class="success__order"><span>Номер заказа</span><strong>' + escapeHtml(order.number) + '</strong></div>' +
         '<div class="success__order"><span>Сумма</span><strong>' + formatPrice(order.total) + '</strong></div>' +
+        (order.pickup
+          ? '<div class="success__pickup">' + icon('map-pin') + '<div><strong>' + escapeHtml(order.pickup.name) + '</strong><span>' + escapeHtml(order.pickup.address) + ' · м. ' + escapeHtml(order.pickup.metro) + ' · ' + escapeHtml(order.pickup.hours) + '</span></div></div>'
+          : '') +
         '<div class="success__actions">' +
           '<button type="button" class="btn btn--primary btn--lg btn--block" data-action="go-account">Личный кабинет ' + icon('arrow-right') + '</button>' +
           '<button type="button" class="btn btn--ghost btn--block" data-action="close-modal">Продолжить покупки</button>' +
@@ -1901,14 +2193,14 @@
     }
     if (fullState.loading && !fullState.items.length) {
       if (result) result.textContent = 'Загружаем каталог…';
-      list.innerHTML = '<div class="empty-state"><h2>Загружаем каталог…</h2><p>Читаем выгрузку парсера из assets/data/catalog.</p></div>';
+      list.innerHTML = '<div class="empty-state"><h2>Загружаем каталог…</h2><p>Подгружаем данные каталога DNS.</p></div>';
       if (more) more.hidden = true;
       return;
     }
     const items = fullFilteredItems();
     if (result) {
       result.innerHTML = '<strong>' + countLabel(items.length, 'товар', 'товара', 'товаров') + '</strong> ' +
-        (fullState.query ? 'по запросу <em>«' + escapeHtml(fullState.query) + '»</em>' : 'в выгрузке парсера DNS');
+        (fullState.query ? 'по запросу <em>«' + escapeHtml(fullState.query) + '»</em>' : 'в каталоге DNS');
     }
     if (!items.length) {
       list.innerHTML = '<div class="empty-state"><h2>Ничего не нашлось</h2><p>Попробуйте другой запрос или выберите другую категорию.</p></div>';
@@ -1948,7 +2240,7 @@
         '<div class="page-head__title">' +
           '<span class="page-head__icon" style="--tint: var(--accent-soft)">' + icon('package') + '</span>' +
           '<div><h1>Каталог DNS</h1>' +
-          '<p class="page-head__sub">Все товары, которые собрал парсер по нашим 12 категориям: название, категория, цена, рейтинг, отзывы, характеристики и ссылка на карточку DNS. Данные на ' + DNS_DATE + ', обновляются запуском <code>tools/dns-parser/full/supervisor.py</code>.</p></div>' +
+          '<p class="page-head__sub">Все товары каталога DNS из нашего снимка: название, категория, цена, рейтинг, отзывы, характеристики и ссылка на карточку DNS. Данные на ' + DNS_DATE + '.</p></div>' +
         '</div>' +
       '</div></section>' +
       '<section class="catalog-section"><div class="container">' +
@@ -2017,9 +2309,9 @@
         '<div class="about-grid">' +
           '<article class="about-card">' +
             '<span class="about-card__icon">' + icon('chart') + '</span>' +
-            '<h2>Как устроен парсер</h2>' +
+            '<h2>Откуда данные</h2>' +
             '<p>В этой версии категории и товары взяты с dns-shop.ru: ' + CATEGORIES.length + ' разделов и ' + PRODUCTS.length + ' товаров. Для каждого товара сохранены название, цена, рейтинг, число отзывов, характеристики и ссылка на карточку на DNS. Цены зафиксированы на дату парсинга — ' + DNS_DATE + '.</p>' +
-            '<p>Сайт закрыт антибот-защитой для прямых запросов, поэтому страницы категорий и карточек открываются в браузерном рендере, а результат разбирается в структурированные данные. Итог лежит в <code>assets/js/data.js</code>, сами товары — в разделе «Каталог».</p>' +
+            '<p>Данные собраны один раз и лежат статикой в <code>assets/js/data.js</code>, поэтому сайту не нужны ни сервер, ни парсер. Расширенный каталог подключён отдельно — раздел «Каталог DNS» (<code>#/full</code>).</p>' +
           '</article>' +
           '<article class="about-card">' +
             '<span class="about-card__icon">' + icon('check') + '</span>' +
@@ -2030,6 +2322,7 @@
               '<li>' + icon('check') + '<span>Фильтры по категориям, магазинам и цене, сортировка и поиск по каталогу.</span></li>' +
               '<li>' + icon('check') + '<span>Корзина с выбором магазина, количеством товара и итоговой суммой.</span></li>' +
               '<li>' + icon('check') + '<span>Регистрация, вход, демо-аккаунт, история и повтор заказов, редактирование профиля.</span></li>' +
+              '<li>' + icon('check') + '<span>Курьерская доставка или самовывоз: карта пунктов выдачи, наличие товара и подсказка ближайшего пункта.</span></li>' +
             '</ul>' +
           '</article>' +
           '<article class="about-card">' +
@@ -2178,6 +2471,12 @@
       case 'logout':
         logout();
         break;
+      case 'pickup-select':
+        selectPickupPoint(trigger.dataset.pointId);
+        break;
+      case 'pickup-geo':
+        locatePickup();
+        break;
       default:
         break;
     }
@@ -2202,6 +2501,10 @@
         const panel = $('#filtersPanel');
         if (panel) panel.classList.add('is-open');
       }
+      return;
+    }
+    if (target.name === 'delivery' && currentModal && currentModal.type === 'checkout') {
+      setDeliveryMethod(target.value);
       return;
     }
     if (target.id === 'sortSelect') {
