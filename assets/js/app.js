@@ -7,6 +7,7 @@
 
   const {
     CITY,
+    CATALOG_TOTAL,
     PICKUP_POINTS,
     STORES,
     CATEGORIES,
@@ -65,6 +66,7 @@
 
   const ui = {
     route: { name: 'home', q: '' },
+    catalogTotal: Number(CATALOG_TOTAL) || 0,
     filters: {
       q: '',
       stores: new Set(STORES.map((store) => store.id)),
@@ -1011,6 +1013,10 @@
       '</div>';
   }
 
+  function catalogTotalLabel() {
+    return countLabel(ui.catalogTotal, 'товар', 'товара', 'товаров');
+  }
+
   function offersFor(product, storeIds) {
     if (!storeIds || storeIds.size === STORES.length) return product.offers;
     const filtered = product.offers.filter((offer) => storeIds.has(offer.storeId));
@@ -1121,7 +1127,7 @@
           '<div class="hero__copy">' +
             '<span class="hero__eyebrow"><span class="pulse-dot"></span>Цены DNS на ' + DNS_DATE + ' · остальные магазины — демо</span>' +
             '<h1>Один товар.<br><span class="hero__accent">Пять цен.</span><br>Одна <span class="hero__highlight">выгода.</span></h1>' +
-            '<p class="hero__lead">Смартфоны, ноутбуки, телевизоры и техника — в одном месте. Реальные цены и характеристики из каталога DNS, а рядом — демо-предложения Ozon, WB, Техно Склад и Alexpress, чтобы было с чем сравнить.</p>' +
+            '<p class="hero__lead">Смартфоны, ноутбуки, телевизоры и техника — в одном месте. В каталоге — <span data-catalog-total-label>' + catalogTotalLabel() + '</span> DNS: ' + PRODUCTS.length + ' популярных моделей открыты с подробным сравнением цен, а рядом — демо-предложения Ozon, WB, Техно Склад и Alexpress.</p>' +
             '<form class="hero-search" id="heroSearch" role="search" autocomplete="off">' +
               icon('search') +
               '<input id="heroSearchInput" name="q" type="search" placeholder="Что ищете? Например, iPhone 15 или PlayStation 5" aria-label="Поиск по товарам">' +
@@ -1132,7 +1138,7 @@
             '</div>' +
             '<div class="hero__stats">' +
               '<div class="hero-stat"><strong>' + STORES.length + '</strong><span>магазинов сравнения</span></div>' +
-              '<div class="hero-stat"><strong>' + formatNumber(PRODUCTS.length) + '</strong><span>товаров из DNS</span></div>' +
+              '<div class="hero-stat"><strong data-catalog-total>' + formatNumber(ui.catalogTotal) + '</strong><span>товаров в каталоге DNS</span></div>' +
               '<div class="hero-stat"><strong>' + CATEGORIES.length + '</strong><span>категорий DNS</span></div>' +
             '</div>' +
           '</div>' +
@@ -1168,15 +1174,15 @@
 
       '<section class="section"><div class="container">' +
         '<div class="section-head">' +
-          '<div><span class="eyebrow">Каталог DNS</span><h2>Начните с категории</h2><p>Разделы и товары взяты из публичного каталога DNS: цены, характеристики, рейтинг и отзывы — как на сайте магазина.</p></div>' +
-          '<a class="section-link" href="#/catalog">Все товары ' + icon('arrow-right', 'icon--sm') + '</a>' +
+          '<div><span class="eyebrow">Каталог DNS</span><h2>Начните с категории</h2><p>Разделы и товары взяты из публичного каталога DNS: всего <span data-catalog-total-label>' + catalogTotalLabel() + '</span> в ' + CATEGORIES.length + ' категориях. Цены, характеристики, рейтинг и отзывы — как на сайте магазина.</p></div>' +
+          '<a class="section-link" href="#/full">Весь каталог DNS (' + formatNumber(ui.catalogTotal) + ') ' + icon('arrow-right', 'icon--sm') + '</a>' +
         '</div>' +
         '<div class="category-grid">' + categories + '</div>' +
       '</div></section>' +
 
       '<section class="section"><div class="container">' +
         '<div class="section-head">' +
-          '<div><span class="eyebrow">Хиты покупателей</span><h2>Товары, где есть из чего выбрать</h2><p>Самые обсуждаемые товары в каждой категории по версии DNS. Рядом с реальной ценой DNS — демо-предложения других магазинов.</p></div>' +
+          '<div><span class="eyebrow">Хиты покупателей</span><h2>Товары, где есть из чего выбрать</h2><p>' + PRODUCTS.length + ' товаров с подробной карточкой и сравнением цен — самые обсуждаемые модели в каждой категории по версии DNS. Рядом с реальной ценой DNS — демо-предложения других магазинов.</p></div>' +
           '<a class="section-link" href="#/catalog">Смотреть каталог ' + icon('arrow-right', 'icon--sm') + '</a>' +
         '</div>' +
         '<div class="product-grid">' + hits.map((product) => productCard(product)).join('') + '</div>' +
@@ -2310,7 +2316,7 @@
           '<article class="about-card">' +
             '<span class="about-card__icon">' + icon('chart') + '</span>' +
             '<h2>Откуда данные</h2>' +
-            '<p>В этой версии категории и товары взяты с dns-shop.ru: ' + CATEGORIES.length + ' разделов и ' + PRODUCTS.length + ' товаров. Для каждого товара сохранены название, цена, рейтинг, число отзывов, характеристики и ссылка на карточку на DNS. Цены зафиксированы на дату парсинга — ' + DNS_DATE + '.</p>' +
+            '<p>В этой версии категории и товары взяты с dns-shop.ru: ' + CATEGORIES.length + ' разделов и ' + catalogTotalLabel() + ' в снимке каталога, из них ' + PRODUCTS.length + ' — с подробной карточкой и сравнением цен. Для каждого товара сохранены название, цена, рейтинг, число отзывов, характеристики и ссылка на карточку на DNS. Цены зафиксированы на дату сбора — ' + DNS_DATE + '.</p>' +
             '<p>Данные собраны один раз и лежат статикой в <code>assets/js/data.js</code>, поэтому сайту не нужны ни сервер, ни парсер. Расширенный каталог подключён отдельно — раздел «Каталог DNS» (<code>#/full</code>).</p>' +
           '</article>' +
           '<article class="about-card">' +
@@ -2720,6 +2726,15 @@
     bindEvents();
     renderRoute();
     updateHeader();
+    loadFullIndex()
+      .then((index) => {
+        const total = Number(index && index.total) || 0;
+        if (!total || total === ui.catalogTotal) return;
+        ui.catalogTotal = total;
+        $$('[data-catalog-total]').forEach((element) => { element.textContent = formatNumber(total); });
+        $$('[data-catalog-total-label]').forEach((element) => { element.textContent = catalogTotalLabel(); });
+      })
+      .catch(() => {});
   }
 
   init().catch((error) => {

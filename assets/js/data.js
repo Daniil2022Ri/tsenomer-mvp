@@ -20,6 +20,9 @@
     { id: 'alexpress', name: 'Alexpress', short: 'A', mark: 'A', delivery: 'Доставка, 4–7 дней', color: '#e8481c', real: false, demoFactor: 1.031 }
   ];
 
+  /* Всего товаров в расширенном каталоге DNS (assets/data/catalog/index.json) */
+  const CATALOG_TOTAL = 303;
+
   /* Пункты выдачи и салоны (демо-данные, координаты — Москва) */
   const CITY = { name: 'Москва', lat: 55.7512, lng: 37.6184 };
   const PICKUP_POINTS = [
@@ -2086,6 +2089,7 @@
 
   window.SHOP = {
     CITY,
+    CATALOG_TOTAL,
     PICKUP_POINTS,
     STORES,
     CATEGORIES,
