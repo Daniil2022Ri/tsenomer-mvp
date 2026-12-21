@@ -1121,6 +1121,11 @@
     };
   }
 
+  function fallbackAttr(product) {
+    if (!product || !product.imageFallback || product.image === product.imageFallback) return '';
+    return ' data-fallback="' + escapeHtml(product.imageFallback) + '" onerror="this.onerror=null;this.src=this.dataset.fallback"';
+  }
+
   function productCard(product, storeIds) {
     const category = CATEGORY_MAP[product.category];
     const viewData = offerView(product, storeIds);
@@ -1152,7 +1157,7 @@
         '</div>';
     return '<article class="product-card">' +
       '<button type="button" class="product-card__media" data-action="open-product" data-product-id="' + product.id + '" aria-label="Открыть ' + escapeHtml(product.title) + '">' +
-        '<img src="' + escapeHtml(product.image) + '" alt="' + escapeHtml(product.title) + '" loading="lazy" class="' + fitClass.trim() + '">' +
+        '<img src="' + escapeHtml(product.image) + '" alt="' + escapeHtml(product.title) + '" loading="lazy"' + fallbackAttr(product) + ' class="' + fitClass.trim() + '">' +
         '<span class="product-card__badges">' + badges.join('') + '</span>' +
       '</button>' +
       '<div class="product-card__body">' +
@@ -1676,7 +1681,7 @@
       '<div class="product-modal">' +
         '<div class="product-modal__media" style="--tint:' + category.tint + '">' +
           '<div class="product-modal__badges">' + badges.join('') + '</div>' +
-          '<div class="product-modal__img-wrap"><img src="' + product.image + '" alt="' + escapeHtml(product.title) + '" class="' + fitClass + '"></div>' +
+          '<div class="product-modal__img-wrap"><img src="' + escapeHtml(product.image) + '" alt="' + escapeHtml(product.title) + '"' + fallbackAttr(product) + ' class="' + fitClass + '"></div>' +
         '</div>' +
         '<div class="product-modal__content">' +
           '<div class="eyebrow eyebrow--muted">' + escapeHtml(category.name) + '</div>' +
@@ -1888,7 +1893,7 @@
     const items = totals.details.map((item) => {
       const fitClass = item.product.imageFit === 'contain' ? 'is-contain' : '';
       return '<div class="cart-item">' +
-        '<div class="cart-item__thumb"><img src="' + item.product.image + '" alt="' + escapeHtml(item.product.title) + '" class="' + fitClass + '"></div>' +
+        '<div class="cart-item__thumb"><img src="' + escapeHtml(item.product.image) + '" alt="' + escapeHtml(item.product.title) + '"' + fallbackAttr(item.product) + ' class="' + fitClass + '"></div>' +
         '<div class="cart-item__info">' +
           '<div class="cart-item__top">' +
             '<h3 class="cart-item__title">' + escapeHtml(item.product.title) + '</h3>' +
@@ -1952,7 +1957,7 @@
     const items = totals.details.slice(0, 5).map((item) => {
       const fitClass = item.product.imageFit === 'contain' ? 'is-contain' : '';
       return '<div class="checkout-item">' +
-        '<div class="checkout-item__thumb"><img src="' + item.product.image + '" alt="" class="' + fitClass + '"></div>' +
+        '<div class="checkout-item__thumb"><img src="' + escapeHtml(item.product.image) + '" alt=""' + fallbackAttr(item.product) + ' class="' + fitClass + '"></div>' +
         '<div class="checkout-item__info"><strong>' + escapeHtml(item.product.title) + '</strong><span>' + escapeHtml(item.store.name) + ' · ' + item.line.qty + ' шт.</span></div>' +
         '<span class="checkout-item__price">' + formatPrice(item.total) + '</span>' +
       '</div>';

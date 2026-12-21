@@ -2094,7 +2094,8 @@
     product.subtitle = (DEMO_GROUP_TITLES[product.category] || '') + ' · ' + store.name;
     product.specs = product.specPairs.map((pair) => pair[0] + ': ' + pair[1]);
     product.storeUrl = store.searchUrl ? store.searchUrl.replace('{q}', encodeURIComponent(product.title)) : '';
-    product.image = demoImage(product.emoji, product.category);
+    product.imageFallback = demoImage(product.emoji, product.category);
+    product.image = product.image || product.imageFallback;
     product.imageFit = 'contain';
     product.source = 'demo';
     product.hit = false;
