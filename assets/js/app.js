@@ -13,6 +13,7 @@
     CATEGORIES,
     GROUPS,
     GROUP_OF_CATEGORY,
+    FURNITURE_CATEGORIES,
     PRODUCTS,
     PRODUCT_MAP,
     CATEGORY_MAP,
@@ -72,6 +73,7 @@
   const GROUP_PAGE = 12;
   const groupLimits = {};
   const catalogSectionLimits = {};
+  let furnitureFilter = null;
   const ui = {
     route: { name: 'home', q: '' },
     catalogTotal: Number(CATALOG_TOTAL) || 0,
@@ -548,7 +550,10 @@
   }
 
   function checkoutPickupViews() {
-    return buildPickupViews(cartTotals().details.map((item) => item.product), pickup.origin);
+    const details = cartTotals().details;
+    const storeIds = new Set(details.map((item) => item.store.id));
+    const views = buildPickupViews(details.map((item) => item.product), pickup.origin);
+    return views.filter((view) => storeIds.has(view.point.storeId));
   }
 
   function ensureCheckoutPickupMap(rebuild) {
@@ -617,6 +622,8 @@
   }
 
   function setDeliveryMethod(value) {
+    const canPickup = cartTotals().details.every((item) => !item.store.deliveryOnly) && pickup.views.length > 0;
+    if (value === 'pickup' && !canPickup) value = 'courier';
     pickup.delivery = value === 'pickup' ? 'pickup' : 'courier';
     const isPickup = pickup.delivery === 'pickup';
     const block = document.getElementById('pickupBlock');
@@ -926,13 +933,13 @@
     const allActive = route.name === 'catalog';
     const fullActive = route.name === 'full';
     const items = [
-      '<a class="catnav__link catnav__link--all' + (allActive ? ' is-active' : '') + '" href="#/catalog">' + icon('sparkles') + 'Все категории</a>',
-      '<a class="catnav__link catnav__link--full' + (fullActive ? ' is-active' : '') + '" href="#/full">' + icon('package') + 'Каталог DNS</a>'
+      '<a class="catnav__link catnav__link--all' + (allActive ? ' is-active' : '') + '" href="#/catalog">' + icon('sparkles') + 'Все категории</a>'
     ];
-    CATEGORIES.forEach((category) => {
-      const active = route.name === 'category' && route.slug === category.slug;
-      items.push('<a class="catnav__link' + (active ? ' is-active' : '') + '" href="#/category/' + category.slug + '">' + escapeHtml(category.name) + '</a>');
+    GROUPS.forEach((group) => {
+      const active = route.name === 'category' && route.slug === group.slug;
+      items.push('<a class="catnav__link' + (active ? ' is-active' : '') + '" href="#/category/' + group.slug + '">' + escapeHtml(group.name) + '</a>');
     });
+    items.push('<a class="catnav__link catnav__link--full' + (fullActive ? ' is-active' : '') + '" href="#/full">' + icon('package') + 'Каталог DNS</a>');
     catNav.innerHTML = items.join('');
   }
 
@@ -946,8 +953,8 @@
       ).join('');
     }
     if (footerCats) {
-      footerCats.innerHTML = CATEGORIES.map((category) =>
-        '<a href="#/category/' + category.slug + '">' + escapeHtml(category.name) + '</a>'
+      footerCats.innerHTML = GROUPS.map((group) =>
+        '<a href="#/category/' + group.slug + '">' + escapeHtml(group.name) + '</a>'
       ).join('');
     }
     if (footerYear) footerYear.textContent = String(new Date().getFullYear());
@@ -1017,6 +1024,7 @@
     closeFilters(false);
     ui.route = parseHash();
     ui.catalogLimit = CATALOG_PAGE;
+    furnitureFilter = null;
     Object.keys(catalogSectionLimits).forEach((key) => delete catalogSectionLimits[key]);
     ui.filters = {
       q: ui.route.q || '',
@@ -1148,7 +1156,7 @@
         '<div class="product-card__best">' + storeMark(bestStore, 'xs') + '<span>' + (product.storeUrl ? 'цена магазина' : 'лучшая цена') + ' · <strong>' + escapeHtml(bestStore.name) + '</strong></span></div>' +
         '<div class="product-card__actions">' +
           '<button type="button" class="btn btn--primary btn--block" data-action="add-to-cart" data-product-id="' + product.id + '" data-store-id="' + viewData.best.storeId + '">' + icon('cart') + 'В корзину</button>' +
-          (product.storeUrl ? '<a class="btn btn--outline btn--block" href="' + escapeHtml(product.storeUrl) + '" target="_blank" rel="noopener">' + icon('arrow-up-right') + 'Открыть на ' + escapeHtml(bestStore.name) + '</a>' : '') +
+          (product.storeUrl ? '<a class="btn btn--outline btn--block" href="' + escapeHtml(product.storeUrl) + '" target="_blank" rel="noopener">' + icon('arrow-up-right') + (product.source === 'demo' ? 'Найти на ' : 'Открыть на ') + escapeHtml(bestStore.name) + '</a>' : '') +
         '</div>'
       : '<div class="product-card__price-row">' +
           '<div class="price-block"><span class="price-block__value price-block__value--text">Цена на сайте DNS</span></div>' +
@@ -1214,7 +1222,7 @@
     }).join('');
 
     const steps = [
-      { num: '01', icon: 'search', title: 'Выберите категорию', text: 'Три больших раздела — Техника, Мебель и Еда. Внутри — 12 категорий DNS, маркетплейсы Ozon и Wildberries и 10 продуктовых сетей.' },
+      { num: '01', icon: 'search', title: 'Выберите категорию', text: 'Четыре больших раздела — Техника, Мебель, Продукты и Кафе с ресторанами. Внутри — 12 категорий DNS, маркетплейсы и магазины, 10 продуктовых сетей и доставка блюд.' },
       { num: '02', icon: 'chart', title: 'Сравните цены', text: 'Цены DNS — реальные, с карточки товара. Предложения Ozon, WB, Техно Склад, Alexpress и продуктовых сетей — демонстрационные.' },
       { num: '03', icon: 'cart', title: 'Соберите корзину', text: 'Добавляйте товары, оформляйте демо-заказ и следите за ним в личном кабинете.' }
     ].map((step) => (
@@ -1232,14 +1240,14 @@
           '<div class="hero__copy">' +
             '<span class="hero__eyebrow"><span class="pulse-dot"></span>Цены DNS на ' + DNS_DATE + ' · остальные магазины — демо</span>' +
             '<h1>Один товар.<br><span class="hero__accent">Пять цен.</span><br>Одна <span class="hero__highlight">выгода.</span></h1>' +
-            '<p class="hero__lead">Техника, мебель и продукты — в одном месте. В каталоге — <span data-catalog-total-label>' + catalogTotalLabel() + '</span> DNS с реальными ценами, реальные каталоги Ситилинка и Divan.ru, разделы маркетплейсов и 10 продуктовых сетей.</p>' +
+            '<p class="hero__lead">Техника, мебель, продукты и доставка блюд — в одном месте. В каталоге — <span data-catalog-total-label>' + catalogTotalLabel() + '</span> DNS с реальными ценами, реальные каталоги Ситилинка и Divan.ru, разделы маркетплейсов, 10 продуктовых сетей и кафе с ресторанами.</p>' +
             '<form class="hero-search" id="heroSearch" role="search" autocomplete="off">' +
               icon('search') +
               '<input id="heroSearchInput" name="q" type="search" placeholder="Что ищете? Например, iPhone 15 или PlayStation 5" aria-label="Поиск по товарам">' +
               '<button class="btn btn--primary" type="submit">Найти</button>' +
             '</form>' +
             '<div class="hero__chips"><span>Часто ищут:</span>' +
-              ['iPhone', 'PlayStation', 'диван', 'наушники', 'молоко'].map((query) => '<button type="button" class="hero__chip" data-action="search-query" data-query="' + query + '">' + query + '</button>').join('') +
+              ['iPhone', 'PlayStation', 'диван', 'наушники', 'молоко', 'пицца'].map((query) => '<button type="button" class="hero__chip" data-action="search-query" data-query="' + query + '">' + query + '</button>').join('') +
             '</div>' +
             '<div class="hero__stats">' +
               '<div class="hero-stat"><strong>' + STORES.length + '</strong><span>магазинов сравнения</span></div>' +
@@ -1279,7 +1287,7 @@
 
       '<section class="section"><div class="container">' +
         '<div class="section-head">' +
-          '<div><span class="eyebrow">Категории</span><h2>Техника, мебель, еда</h2><p>Техника разделена по магазинам: <span data-catalog-total-label>' + catalogTotalLabel() + '</span> DNS в ' + CATEGORIES.length + ' категориях, а рядом — Ozon и Wildberries. Мебель — три магазина, еда — 10 сетей и сервисов доставки.</p></div>' +
+          '<div><span class="eyebrow">Категории</span><h2>Техника, мебель, продукты и кафе</h2><p>Техника разделена по магазинам: <span data-catalog-total-label>' + catalogTotalLabel() + '</span> DNS в ' + CATEGORIES.length + ' категориях, а рядом — Ozon, Wildberries и Ситилинк. Мебель — маркетплейсы и Divan.ru, продукты — 10 сетей, а также кафе и рестораны с доставкой блюд.</p></div>' +
           '<a class="section-link" href="#/catalog">Весь каталог (' + PRODUCTS.length + ') ' + icon('arrow-right', 'icon--sm') + '</a>' +
         '</div>' +
         '<div class="category-grid group-grid">' + categories + '</div>' +
@@ -1481,6 +1489,23 @@
     '</div></section>';
   }
 
+  function furnitureChipsMarkup() {
+    const counts = {};
+    let total = 0;
+    PRODUCTS.forEach((product) => {
+      if (product.category !== 'mebel') return;
+      total += 1;
+      const key = product.subcategory || 'decor';
+      counts[key] = (counts[key] || 0) + 1;
+    });
+    const chips = ['<button type="button" class="catalog-subcat' + (!furnitureFilter ? ' is-active' : '') + '" data-action="furniture-filter" data-sub="">Все товары <em>' + total + '</em></button>'];
+    FURNITURE_CATEGORIES.forEach((category) => {
+      if (!counts[category.slug]) return;
+      chips.push('<button type="button" class="catalog-subcat' + (furnitureFilter === category.slug ? ' is-active' : '') + '" data-action="furniture-filter" data-sub="' + category.slug + '">' + escapeHtml(category.name) + ' <em>' + counts[category.slug] + '</em></button>');
+    });
+    return '<div class="subcat-chips" role="tablist" aria-label="Категории мебели">' + chips.join('') + '</div>';
+  }
+
   function renderGroupPage(group) {
     const head = pageHeadMarkup(group, '');
     const sections = group.sections.map((section) => {
@@ -1504,7 +1529,10 @@
         '</section>';
       }
       const storeIds = new Set([store.id]);
-      const products = PRODUCTS.filter((product) => product.category === group.slug && (product.offers || []).some((offer) => offer.storeId === store.id));
+      const products = PRODUCTS.filter((product) => product.category === group.slug
+        && (group.slug !== 'mebel' || !furnitureFilter || product.subcategory === furnitureFilter)
+        && (product.offers || []).some((offer) => offer.storeId === store.id));
+      if (!products.length) return '';
       const key = group.slug + ':' + store.id;
       const limit = groupLimits[key] || GROUP_PAGE;
       const shown = products.slice(0, limit);
@@ -1513,18 +1541,21 @@
         : '';
       return '<section class="group-section">' +
         '<div class="group-section__head">' +
-          '<div class="group-section__title">' + storeMark(store, 'sm') + '<div><h2>' + escapeHtml(store.name) + (store.real ? ' <em class="tag tag--real">реальные цены</em>' : ' <em class="tag tag--demo">демо</em>') + '</h2><p>' + countLabel(products.length, 'товар', 'товара', 'товаров') + ' · ' + escapeHtml(store.delivery) + '</p></div></div>' +
+          '<div class="group-section__title">' + storeMark(store, 'sm') + '<div><h2>' + escapeHtml(store.name) + (store.real ? ' <em class="tag tag--real">реальные цены</em>' : (store.deliveryOnly ? ' <em class="tag tag--demo">только доставка</em>' : ' <em class="tag tag--demo">демо</em>')) + '</h2><p>' + countLabel(products.length, 'товар', 'товара', 'товаров') + ' · ' + escapeHtml(store.delivery) + '</p></div></div>' +
         '</div>' +
         '<div class="product-grid product-grid--catalog">' + shown.map((product) => productCard(product, storeIds)).join('') + '</div>' + moreBtn +
       '</section>';
     }).join('');
-    view.innerHTML = head + '<section class="catalog-section"><div class="container group-sections">' + sections + '</div></section>';
+    view.innerHTML = head + '<section class="catalog-section"><div class="container group-sections">' + (group.slug === 'mebel' ? furnitureChipsMarkup() : '') + sections + '</div></section>';
   }
 
   function renderCatalogGrouped(products) {
     const score = (product) => product.rating * Math.log10(product.reviews + 10);
     return GROUPS.map((group) => {
-      const groupProducts = products.filter((product) => productGroup(product) === group.slug);
+      let groupProducts = products.filter((product) => productGroup(product) === group.slug);
+      if (group.slug === 'mebel' && furnitureFilter) {
+        groupProducts = groupProducts.filter((product) => product.subcategory === furnitureFilter);
+      }
       if (!groupProducts.length) return '';
       const sorted = groupProducts.slice().sort((a, b) => score(b) - score(a));
       const sections = group.sections.map((section) => {
@@ -1543,7 +1574,7 @@
         const subcats = section.kind === 'dns'
           ? '<div class="catalog-subcats">' + CATEGORIES.map((category) => '<a class="catalog-subcat" href="#/category/' + category.slug + '"><span>' + escapeHtml(category.name) + '</span><em>' + categoryCount(category.slug) + '</em></a>').join('') + '</div>'
           : '';
-        const tag = store.real ? ' <em class="tag tag--real">реальные цены</em>' : (section.kind === 'dns' ? '' : ' <em class="tag tag--demo">демо</em>');
+        const tag = store.real ? ' <em class="tag tag--real">реальные цены</em>' : (section.kind === 'dns' ? '' : (store.deliveryOnly ? ' <em class="tag tag--demo">только доставка</em>' : ' <em class="tag tag--demo">демо</em>'));
         return '<section class="group-section catalog-store">' +
           '<div class="group-section__head">' +
             '<div class="group-section__title">' + storeMark(store, 'sm') + '<div><h3>' + escapeHtml(store.name) + tag + '</h3><p>' + countLabel(sectionProducts.length, 'товар', 'товара', 'товаров') + ' · ' + escapeHtml(store.delivery) + '</p></div></div>' +
@@ -1556,7 +1587,7 @@
           '<span class="page-head__icon catalog-group__icon" style="--tint:' + group.tint + '">' + icon(group.icon) + '</span>' +
           '<div><h2>' + escapeHtml(group.name) + '</h2><p>' + countLabel(sorted.length, 'товар', 'товара', 'товаров') + ' · ' + group.sections.length + ' ' + plural(group.sections.length, ['магазин', 'магазина', 'магазинов']) + '</p></div>' +
           '<a class="section-link" href="#/category/' + group.slug + '">Открыть раздел ' + icon('arrow-right', 'icon--sm') + '</a>' +
-        '</div>' + sections +
+        '</div>' + (group.slug === 'mebel' ? furnitureChipsMarkup() : '') + sections +
       '</section>';
     }).join('');
   }
@@ -2015,11 +2046,20 @@
       items += '<div class="checkout-total-row" style="padding-top:2px"><span>и ещё ' + (totals.details.length - 5) + ' ' + plural(totals.details.length - 5, ['позиция', 'позиции', 'позиций']) + '</span><span></span></div>';
     }
 
-    if (!pickup.views.length) {
-      pickup.views = checkoutPickupViews();
-      const preferred = pickup.views.find((view) => view.availableCount === view.total) || pickup.views[0];
-      pickup.pointId = preferred ? preferred.point.id : null;
+    const canPickup = totals.details.every((item) => !item.store.deliveryOnly);
+    if (!canPickup) {
+      pickup.views = [];
+      pickup.delivery = 'courier';
+    } else {
+      const views = checkoutPickupViews();
+      pickup.views = views;
+      if (!pickup.pointId || !views.some((view) => view.point.id === pickup.pointId)) {
+        const preferred = views.find((view) => view.availableCount === view.total) || views[0];
+        pickup.pointId = preferred ? preferred.point.id : null;
+      }
     }
+    const pickupAvailable = canPickup && pickup.views.length > 0;
+    if (!pickupAvailable) pickup.delivery = 'courier';
     const isPickup = pickup.delivery === 'pickup';
     const deliveryCost = isPickup ? 0 : totals.delivery;
     const grandTotal = totals.subtotal + deliveryCost;
@@ -2062,8 +2102,8 @@
             '<fieldset class="checkout-section">' +
               '<legend><span>2</span> Доставка</legend>' +
               '<div class="radio-cards">' +
-                '<label class="radio-card"><input type="radio" name="delivery" value="courier"' + (isPickup ? '' : ' checked') + '><span class="radio-card__dot"></span><span><strong>Курьером</strong><small>1–2 дня · бесплатно от 5 000 ₽</small></span></label>' +
-                '<label class="radio-card"><input type="radio" name="delivery" value="pickup"' + (isPickup ? ' checked' : '') + '><span class="radio-card__dot"></span><span><strong>Самовывоз</strong><small>Сегодня · бесплатно · пункты на карте</small></span></label>' +
+                '<label class="radio-card"><input type="radio" name="delivery" value="courier"' + (isPickup ? '' : ' checked') + '><span class="radio-card__dot"></span><span><strong>Курьером</strong><small>' + (canPickup ? '1–2 дня · бесплатно от 5 000 ₽' : 'Доставка на дом · бесплатно от 5 000 ₽') + '</small></span></label>' +
+                '<label class="radio-card' + (pickupAvailable ? '' : ' is-disabled') + '"><input type="radio" name="delivery" value="pickup"' + (isPickup ? ' checked' : '') + (pickupAvailable ? '' : ' disabled') + '><span class="radio-card__dot"></span><span><strong>Самовывоз</strong><small>' + (pickupAvailable ? 'Сегодня · бесплатно · пункты на карте' : (canPickup ? 'Нет пунктов выдачи для магазинов заказа' : 'Недоступен: продукты и блюда — только доставка')) + '</small></span></label>' +
               '</div>' +
             '</fieldset>' +
             '<fieldset class="checkout-section">' +
@@ -2561,7 +2601,7 @@
           '<article class="about-card">' +
             '<span class="about-card__icon">' + icon('chart') + '</span>' +
             '<h2>Откуда данные</h2>' +
-            '<p>В этой версии товары раздела «Техника» взяты с dns-shop.ru: ' + CATEGORIES.length + ' разделов и ' + catalogTotalLabel() + ' в снимке каталога, у каждого — цена (если указана на DNS), рейтинг, отзывы, характеристики и ссылка на карточку на DNS. Разделы «Мебель», «Еда» и маркетплейсы Ozon/Wildberries наполнены демо-товарами: у каждого есть описание, характеристики, иллюстрация и ссылка на поиск товара на сайте магазина. Цены DNS зафиксированы на дату сбора — ' + DNS_DATE + '.</p>' +
+            '<p>В этой версии товары раздела «Техника» взяты с dns-shop.ru: ' + CATEGORIES.length + ' разделов и ' + catalogTotalLabel() + ' в снимке каталога, у каждого — цена (если указана на DNS), рейтинг, отзывы, характеристики и ссылка на карточку на DNS. Разделы «Мебель», «Продукты», «Кафе и рестораны» и маркетплейсы Ozon/Wildberries наполнены демо-товарами: у каждого есть описание, характеристики, фото и ссылка на поиск товара на сайте магазина. Цены DNS зафиксированы на дату сбора — ' + DNS_DATE + '.</p>' +
             '<p>Данные собраны один раз и лежат статикой в <code>assets/js/data.js</code>, поэтому сайту не нужны ни сервер, ни парсер. Расширенный каталог подключён отдельно — раздел «Каталог DNS» (<code>#/full</code>).</p>' +
           '</article>' +
           '<article class="about-card">' +
@@ -2747,6 +2787,12 @@
         const key = trigger.dataset.key;
         catalogSectionLimits[key] = (catalogSectionLimits[key] || GROUP_PAGE) + GROUP_PAGE;
         renderCatalogPage(ui.route);
+        break;
+      }
+      case 'furniture-filter': {
+        furnitureFilter = trigger.dataset.sub || null;
+        if (ui.route.name === 'category' && ui.route.slug === 'mebel') renderGroupPage(CATEGORY_MAP.mebel);
+        else if (ui.route.name === 'catalog') renderCatalogPage(ui.route);
         break;
       }
       default:

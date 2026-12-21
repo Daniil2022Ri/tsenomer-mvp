@@ -3011,7 +3011,7 @@ button.pickup-item { cursor: pointer; }
 :root[data-theme="dark"] .theme-btn .icon-moon { display: inline-block; }
 
 /* Группы каталога: Техника, Мебель, Еда */
-.group-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.group-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .group-grid .group-card { min-height: 196px; padding: 22px; }
 .group-card .category-card__name { max-width: none; font-size: 18px; margin-top: 14px; }
 .group-card__stores { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
@@ -3034,6 +3034,9 @@ button.pickup-item { cursor: pointer; }
 .store-mark--yandexlavka { background: #fc3f1d; }
 .store-mark--ozonfresh { background: #005bff; font-size: 12px; }
 
+@media (max-width: 1180px) {
+  .group-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
   .group-grid { grid-template-columns: 1fr; }
   .group-grid .group-card { min-height: 0; }
@@ -3062,3 +3065,15 @@ button.pickup-item { cursor: pointer; }
   .catalog-group__head h2 { font-size: 20px; }
   .catalog-group__head .section-link { margin-left: 0; }
 }
+/* Фильтр категорий мебели */
+.subcat-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+button.catalog-subcat { cursor: pointer; font-family: inherit; line-height: 1.2; }
+.catalog-subcat.is-active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.catalog-subcat.is-active em { color: var(--accent); }
+.radio-card.is-disabled { opacity: 0.55; cursor: not-allowed; }
+.store-mark--dodo { background: #ff6900; font-size: 9px; }
+.store-mark--vkusno { background: #e4002b; font-size: 8px; }
+.store-mark--rostics { background: #d4380d; font-size: 8px; }
+.store-mark--tanuki { background: #a32a2e; font-size: 8px; }
+.store-mark--yakitoria { background: #d1492e; font-size: 8px; }
+.store-mark--shoko { background: #6f4e37; font-size: 8px; }

@@ -25,7 +25,7 @@
   /* Продуктовые сети и сервисы доставки (демо-данные, catalog-demo.js) */
   (window.SHOP_DEMO_STORES || []).forEach((store) => STORES.push(store));
 
-  /* Три больших раздела каталога: Техника, Мебель, Еда. Внутри — разделы магазинов. */
+  /* Большие разделы каталога: Техника, Мебель, Продукты, Кафе и рестораны. Внутри — разделы магазинов. */
   const GROUP_OF_CATEGORY = {
     smartfony: 'tehnika', noutbuki: 'tehnika', televizory: 'tehnika', naushniki: 'tehnika',
     videokarty: 'tehnika', monitory: 'tehnika', planshety: 'tehnika', chasy: 'tehnika',
@@ -53,7 +53,7 @@
       ]
     },
     {
-      slug: 'eda', kind: 'group', name: 'Еда', icon: 'basket', tint: '#e1f4e7',
+      slug: 'eda', kind: 'group', name: 'Продукты', icon: 'basket', tint: '#e1f4e7',
       description: 'Продукты повседневного спроса — цены в 10 сетях и сервисах доставки',
       sections: [
         { storeId: 'vkusvill' }, { storeId: 'samokat' }, { storeId: 'pyaterochka' },
@@ -61,8 +61,44 @@
         { storeId: 'aushan' }, { storeId: 'metro' }, { storeId: 'yandexlavka' },
         { storeId: 'ozonfresh' }
       ]
+    },
+    {
+      slug: 'kafe', kind: 'group', name: 'Кафе и рестораны', icon: 'coffee', tint: '#ffe9d6',
+      description: 'Блюда из кафе и ресторанов с доставкой на дом — только доставка',
+      sections: [
+        { storeId: 'dodo' }, { storeId: 'vkusno' }, { storeId: 'rostics' },
+        { storeId: 'tanuki' }, { storeId: 'yakitoria' }, { storeId: 'shoko' }
+      ]
     }
   ];
+
+  /* Категории мебели (для фильтра внутри раздела «Мебель») */
+  const FURNITURE_CATEGORIES = [
+    { slug: 'divany', name: 'Диваны' },
+    { slug: 'kresla', name: 'Кресла' },
+    { slug: 'krovati', name: 'Кровати и матрасы' },
+    { slug: 'stoly', name: 'Столы и столики' },
+    { slug: 'stulya', name: 'Стулья и скамьи' },
+    { slug: 'shkafy', name: 'Шкафы' },
+    { slug: 'komody', name: 'Комоды и тумбы' },
+    { slug: 'stellazhi', name: 'Стеллажи и полки' },
+    { slug: 'pufy', name: 'Пуфы' },
+    { slug: 'decor', name: 'Зеркала и прихожие' }
+  ];
+  function furnitureKind(product) {
+    const text = String(product.title || '').toLowerCase();
+    if (text.includes('диван')) return 'divany';
+    if (text.includes('кресло') || text.includes('кресло-кровать')) return 'kresla';
+    if (text.includes('кровать') || text.includes('матрас')) return 'krovati';
+    if (text.includes('стол') || text.includes('столик')) return 'stoly';
+    if (text.includes('стул') || text.includes('табурет') || text.includes('скамья') || text.includes('барный')) return 'stulya';
+    if (text.includes('шкаф')) return 'shkafy';
+    if (text.includes('комод') || text.includes('тумба')) return 'komody';
+    if (text.includes('стеллаж') || text.includes('полка')) return 'stellazhi';
+    if (text.includes('пуф')) return 'pufy';
+    if (text.includes('зеркало') || text.includes('вешалка')) return 'decor';
+    return 'decor';
+  }
 
   /* Всего товаров в расширенном каталоге DNS (assets/data/catalog/index.json) */
   const CATALOG_TOTAL = 303;
@@ -82,8 +118,7 @@
     { id: 'tehnosklad-kutuzovsky', storeId: 'tehnosklad', name: 'Техно Склад на Кутузовском', address: 'Кутузовский пр-т, 26', metro: 'Кутузовская', hours: '10:00–20:00', lat: 55.741, lng: 37.545 },
     { id: 'alexpress-mitino', storeId: 'alexpress', name: 'Alexpress ПВЗ в Митине', address: 'ул. Митинская, 42', metro: 'Митино', hours: '09:00–21:00', lat: 55.845, lng: 37.37 }
   ];
-  /* Точки продуктовых сетей (catalog-demo.js) */
-  (window.SHOP_DEMO_POINTS || []).forEach((point) => PICKUP_POINTS.push(point));
+  /* Продуктовые сети и рестораны — только доставка, пунктов самовывоза у них нет */
 
   const CATEGORIES = [
   {
@@ -2084,10 +2119,12 @@
     if (!curatedDnsIds.has(product.dnsId)) PRODUCTS.push(product);
   });
 
-  /* Демо-товары разделов «Мебель», «Еда» и маркетплейсов «Техника» (catalog-demo.js):
+  /* Демо-товары разделов «Мебель», «Продукты», «Кафе и рестораны» и маркетплейсов «Техника» (catalog-demo.js):
      здесь достраиваем подзаголовок, характеристики, ссылку на магазин, картинку и предложение */
-  const DEMO_GROUP_TITLES = { tehnika: 'Техника', mebel: 'Мебель', eda: 'Продукты' };
-  const DEMO_GRADIENTS = { tehnika: ['#e3eaff', '#c2d4ff'], mebel: ['#f7ebde', '#e6cfb4'], eda: ['#e1f4e7', '#bfe4cb'] };
+  const DEMO_GROUP_TITLES = { tehnika: 'Техника', mebel: 'Мебель', eda: 'Продукты', kafe: 'Кафе и рестораны' };
+  const DEMO_GRADIENTS = { tehnika: ['#e3eaff', '#c2d4ff'], mebel: ['#f7ebde', '#e6cfb4'], eda: ['#e1f4e7', '#bfe4cb'], kafe: ['#ffe9d6', '#ffd0a8'] };
+  /* Демо-магазины без надёжного поиска на сайте: ссылка ведёт в поиск Яндекса по сайту магазина */
+  const DEMO_STORE_SITES = { dodo: 'dodopizza.ru', vkusno: 'vkusnoitochka.ru', rostics: 'rostics.ru', tanuki: 'tanuki.ru', yakitoria: 'yakitoria.ru', shoko: 'shoko.ru' };
   function demoImage(emoji, group) {
     const colors = DEMO_GRADIENTS[group] || DEMO_GRADIENTS.tehnika;
     const svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 240'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='" + colors[0] + "'/><stop offset='1' stop-color='" + colors[1] + "'/></linearGradient></defs><rect width='320' height='240' rx='26' fill='url(#g)'/><text x='160' y='152' font-size='104' text-anchor='middle'>" + emoji + "</text></svg>";
@@ -2097,7 +2134,12 @@
     const store = STORES.find((item) => item.id === product.storeId) || STORES[0];
     product.subtitle = (DEMO_GROUP_TITLES[product.category] || '') + ' · ' + store.name;
     product.specs = product.specPairs.map((pair) => pair[0] + ': ' + pair[1]);
-    product.storeUrl = store.searchUrl ? store.searchUrl.replace('{q}', encodeURIComponent(product.title)) : '';
+    if (store.site) {
+      product.storeUrl = 'https://yandex.ru/search/?text=' + encodeURIComponent('site:' + store.site + ' ' + product.title);
+    } else {
+      product.storeUrl = store.searchUrl ? store.searchUrl.replace('{q}', encodeURIComponent(product.title)) : '';
+    }
+    if (product.category === 'mebel') product.subcategory = furnitureKind(product);
     product.imageFallback = demoImage(product.emoji, product.category);
     product.image = product.image || product.imageFallback;
     product.imageFit = 'contain';
@@ -2111,6 +2153,7 @@
   (Array.isArray(window.SHOP_REAL_PRODUCTS) ? window.SHOP_REAL_PRODUCTS : []).forEach((product) => {
     const store = STORES.find((item) => item.id === product.storeId) || STORES[0];
     product.subtitle = product.subtitle || ((DEMO_GROUP_TITLES[product.category] || '') + ' · ' + store.name);
+    if (product.category === 'mebel') product.subcategory = furnitureKind(product);
     product.specs = (product.specPairs || []).map((pair) => pair[0] + ': ' + pair[1]);
     product.imageFallback = demoImage(product.emoji || '🛍️', product.category);
     product.image = product.image || product.imageFallback;
@@ -2201,6 +2244,7 @@
     CATEGORIES,
     GROUPS,
     GROUP_OF_CATEGORY,
+    FURNITURE_CATEGORIES,
     PRODUCTS,
     PRODUCT_MAP,
     CATEGORY_MAP,
