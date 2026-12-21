@@ -20,6 +20,46 @@
     { id: 'alexpress', name: 'Alexpress', short: 'A', mark: 'A', delivery: 'Доставка, 4–7 дней', color: '#e8481c', real: false, demoFactor: 1.031 }
   ];
 
+  /* Продуктовые сети и сервисы доставки (демо-данные, catalog-demo.js) */
+  (window.SHOP_DEMO_STORES || []).forEach((store) => STORES.push(store));
+
+  /* Три больших раздела каталога: Техника, Мебель, Еда. Внутри — разделы магазинов. */
+  const GROUP_OF_CATEGORY = {
+    smartfony: 'tehnika', noutbuki: 'tehnika', televizory: 'tehnika', naushniki: 'tehnika',
+    videokarty: 'tehnika', monitory: 'tehnika', planshety: 'tehnika', chasy: 'tehnika',
+    konsoli: 'tehnika', 'roboty-pylesosy': 'tehnika', routery: 'tehnika', kofemashiny: 'tehnika'
+  };
+  const GROUPS = [
+    {
+      slug: 'tehnika', kind: 'group', name: 'Техника', icon: 'tv', tint: '#e3eaff',
+      description: 'Смартфоны, ноутбуки, телевизоры и другая техника: 12 категорий DNS и разделы маркетплейсов',
+      sections: [
+        { storeId: 'dns', kind: 'dns', note: '12 категорий · 303 товара DNS' },
+        { storeId: 'ozon' },
+        { storeId: 'wb' }
+      ]
+    },
+    {
+      slug: 'mebel', kind: 'group', name: 'Мебель', icon: 'sofa', tint: '#f3e4d4',
+      description: 'Диваны, столы, стулья и мебель для дома — цены маркетплейсов и магазинов',
+      sections: [
+        { storeId: 'ozon' },
+        { storeId: 'wb' },
+        { storeId: 'tehnosklad' }
+      ]
+    },
+    {
+      slug: 'eda', kind: 'group', name: 'Еда', icon: 'basket', tint: '#e1f4e7',
+      description: 'Продукты повседневного спроса — цены в 10 сетях и сервисах доставки',
+      sections: [
+        { storeId: 'vkusvill' }, { storeId: 'samokat' }, { storeId: 'pyaterochka' },
+        { storeId: 'perekrestok' }, { storeId: 'magnit' }, { storeId: 'lenta' },
+        { storeId: 'aushan' }, { storeId: 'metro' }, { storeId: 'yandexlavka' },
+        { storeId: 'ozonfresh' }
+      ]
+    }
+  ];
+
   /* Всего товаров в расширенном каталоге DNS (assets/data/catalog/index.json) */
   const CATALOG_TOTAL = 303;
 
@@ -2038,6 +2078,11 @@
     if (!curatedDnsIds.has(product.dnsId)) PRODUCTS.push(product);
   });
 
+  /* Демо-товары разделов «Мебель», «Еда» и маркетплейсов «Техника» (catalog-demo.js) */
+  (Array.isArray(window.SHOP_DEMO_PRODUCTS) ? window.SHOP_DEMO_PRODUCTS : []).forEach((product) => {
+    PRODUCTS.push(product);
+  });
+
   function hashString(value) {
     let hash = 2166136261;
     for (let i = 0; i < value.length; i += 1) {
@@ -2059,6 +2104,14 @@
     return Math.max(10, Math.round(value / 10) * 10 - 1);
   }
 
+  function applyOfferStats(product) {
+    product.bestOffer = product.offers[0];
+    product.bestStore = STORES.find((store) => store.id === product.bestOffer.storeId);
+    product.maxPrice = product.offers[product.offers.length - 1].price;
+    product.benefit = product.maxPrice - product.bestOffer.price;
+    product.benefitPercent = Math.round((product.benefit / product.maxPrice) * 100);
+  }
+
   PRODUCTS.forEach((product) => {
     if (!product.price) {
       product.offers = [];
@@ -2067,6 +2120,10 @@
       product.maxPrice = 0;
       product.benefit = 0;
       product.benefitPercent = 0;
+      return;
+    }
+    if (product.offers && product.offers.length) {
+      applyOfferStats(product);
       return;
     }
     const dnsStore = STORES[0];
@@ -2078,7 +2135,7 @@
       real: true,
       demo: false
     };
-    const demoOffers = STORES.slice(1).map((store) => {
+    const demoOffers = STORES.filter((store) => typeof store.demoFactor === 'number').map((store) => {
       const jitter = (seeded(product.id + '|' + store.id) - 0.5) * 0.014;
       const price = Math.max(product.price + 100, nicePrice(product.price * (store.demoFactor + jitter)));
       return {
@@ -2091,16 +2148,11 @@
       };
     });
     product.offers = [dnsOffer].concat(demoOffers).sort((a, b) => a.price - b.price);
-
-    product.bestOffer = product.offers[0];
-    product.bestStore = STORES.find((store) => store.id === product.bestOffer.storeId);
-    product.maxPrice = product.offers[product.offers.length - 1].price;
-    product.benefit = product.maxPrice - product.bestOffer.price;
-    product.benefitPercent = Math.round((product.benefit / product.maxPrice) * 100);
+    applyOfferStats(product);
   });
 
   const PRODUCT_MAP = Object.fromEntries(PRODUCTS.map((product) => [product.id, product]));
-  const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map((category) => [category.slug, category]));
+  const CATEGORY_MAP = Object.fromEntries(CATEGORIES.concat(GROUPS).map((category) => [category.slug, category]));
   const STORE_MAP = Object.fromEntries(STORES.map((store) => [store.id, store]));
 
   window.SHOP = {
@@ -2109,6 +2161,8 @@
     PICKUP_POINTS,
     STORES,
     CATEGORIES,
+    GROUPS,
+    GROUP_OF_CATEGORY,
     PRODUCTS,
     PRODUCT_MAP,
     CATEGORY_MAP,
@@ -2127,6 +2181,9 @@
       return parts[2] + '.' + parts[1] + '.' + parts[0];
     },
     categoryCount(slug) {
+      if (GROUPS.some((group) => group.slug === slug)) {
+        return PRODUCTS.filter((product) => (GROUP_OF_CATEGORY[product.category] || product.category) === slug).length;
+      }
       return PRODUCTS.filter((product) => product.category === slug).length;
     },
     findStore(id) {

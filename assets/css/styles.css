@@ -3009,3 +3009,32 @@ button.pickup-item { cursor: pointer; }
 :root[data-theme="dark"] .theme-btn .icon-sun { display: none; }
 
 :root[data-theme="dark"] .theme-btn .icon-moon { display: inline-block; }
+
+/* Группы каталога: Техника, Мебель, Еда */
+.group-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.group-grid .group-card { min-height: 196px; padding: 22px; }
+.group-card .category-card__name { max-width: none; font-size: 18px; margin-top: 14px; }
+.group-card__stores { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.group-card__store { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 4px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 11px; font-weight: 700; }
+.group-card__store .store-mark { width: 18px; height: 18px; border-radius: 6px; font-size: 6.5px; }
+.group-sections { display: flex; flex-direction: column; gap: 38px; }
+.group-section__head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+.group-section__title { display: flex; align-items: center; gap: 12px; }
+.group-section__title h2 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+.group-section__title p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+.filter-cat--group { font-weight: 800; }
+.store-mark--vkusvill { background: #2f8f4e; }
+.store-mark--samokat { background: #ff6b00; }
+.store-mark--pyaterochka { background: #e01f26; }
+.store-mark--perekrestok { background: #009a44; }
+.store-mark--magnit { background: #c8102e; }
+.store-mark--lenta { background: #0a57a4; font-size: 11px; }
+.store-mark--aushan { background: #d8232a; }
+.store-mark--metro { background: #003b95; font-size: 12px; }
+.store-mark--yandexlavka { background: #fc3f1d; }
+.store-mark--ozonfresh { background: #005bff; font-size: 12px; }
+
+@media (max-width: 760px) {
+  .group-grid { grid-template-columns: 1fr; }
+  .group-grid .group-card { min-height: 0; }
+}

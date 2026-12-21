@@ -11,6 +11,8 @@
     PICKUP_POINTS,
     STORES,
     CATEGORIES,
+    GROUPS,
+    GROUP_OF_CATEGORY,
     PRODUCTS,
     PRODUCT_MAP,
     CATEGORY_MAP,
@@ -998,7 +1000,7 @@
     const route = ui.route;
     if (route.name === 'home') {
       renderHome();
-      document.title = 'Ценомер — один товар, пять магазинов';
+      document.title = 'Ценомер — один товар, цены всех магазинов';
     } else if (route.name === 'catalog') {
       renderCatalogPage(route);
       document.title = route.q ? 'Поиск: ' + route.q + ' — Ценомер' : 'Все товары — Ценомер';
@@ -1006,6 +1008,9 @@
       const category = CATEGORY_MAP[route.slug];
       if (!category) {
         renderNotFound();
+      } else if (category.kind === 'group') {
+        renderGroupPage(category);
+        document.title = category.name + ' — разделы магазинов — Ценомер';
       } else {
         renderCatalogPage(route);
         document.title = category.name + ' — сравнение цен — Ценомер';
@@ -1052,6 +1057,10 @@
 
   function catalogTotalLabel() {
     return countLabel(ui.catalogTotal, 'товар', 'товара', 'товаров');
+  }
+
+  function productGroup(product) {
+    return GROUP_OF_CATEGORY[product.category] || product.category;
   }
 
   function offersFor(product, storeIds) {
@@ -1151,18 +1160,21 @@
       .sort((first, second) => second.benefitPercent - first.benefitPercent)
       .slice(0, 8);
 
-    const categories = CATEGORIES.map((category) => {
-      const count = categoryCount(category.slug);
-      return '<a class="category-card" href="#/category/' + category.slug + '" style="--tint:' + category.tint + '">' +
-        '<span class="category-card__icon">' + icon(category.icon) + '</span>' +
-        '<span><span class="category-card__name">' + escapeHtml(category.name) + '</span>' +
-        '<span class="category-card__meta"><span>' + countLabel(count, 'товар', 'товара', 'товаров') + '</span><span class="category-card__arrow">' + icon('chevron-right') + '</span></span></span>' +
+    const categories = GROUPS.map((group) => {
+      const count = categoryCount(group.slug);
+      const storeChips = group.sections.map((section) => STORE_MAP[section.storeId]).filter(Boolean)
+        .map((store) => '<span class="group-card__store">' + storeMark(store, 'xs') + escapeHtml(store.name) + '</span>').join('');
+      return '<a class="category-card group-card" href="#/category/' + group.slug + '" style="--tint:' + group.tint + '">' +
+        '<span class="category-card__icon">' + icon(group.icon) + '</span>' +
+        '<span><span class="category-card__name">' + escapeHtml(group.name) + '</span>' +
+        '<span class="group-card__stores">' + storeChips + '</span>' +
+        '<span class="category-card__meta"><span>' + countLabel(count, 'товар', 'товара', 'товаров') + ' · ' + group.sections.length + ' ' + plural(group.sections.length, ['раздел', 'раздела', 'разделов']) + '</span><span class="category-card__arrow">' + icon('chevron-right') + '</span></span></span>' +
       '</a>';
     }).join('');
 
     const steps = [
-      { num: '01', icon: 'search', title: 'Выберите категорию', text: 'Двенадцать разделов каталога DNS: смартфоны, ноутбуки, телевизоры, видеокарты, кофемашины и не только.' },
-      { num: '02', icon: 'chart', title: 'Сравните цены', text: 'Цена DNS — реальная, с карточки товара. Ozon, WB, Техно Склад и Alexpress показаны как демо-предложения для сравнения.' },
+      { num: '01', icon: 'search', title: 'Выберите категорию', text: 'Три больших раздела — Техника, Мебель и Еда. Внутри — 12 категорий DNS, маркетплейсы Ozon и Wildberries и 10 продуктовых сетей.' },
+      { num: '02', icon: 'chart', title: 'Сравните цены', text: 'Цены DNS — реальные, с карточки товара. Предложения Ozon, WB, Техно Склад, Alexpress и продуктовых сетей — демонстрационные.' },
       { num: '03', icon: 'cart', title: 'Соберите корзину', text: 'Добавляйте товары, оформляйте демо-заказ и следите за ним в личном кабинете.' }
     ].map((step) => (
       '<article class="step-card">' +
@@ -1179,14 +1191,14 @@
           '<div class="hero__copy">' +
             '<span class="hero__eyebrow"><span class="pulse-dot"></span>Цены DNS на ' + DNS_DATE + ' · остальные магазины — демо</span>' +
             '<h1>Один товар.<br><span class="hero__accent">Пять цен.</span><br>Одна <span class="hero__highlight">выгода.</span></h1>' +
-            '<p class="hero__lead">Смартфоны, ноутбуки, телевизоры и техника — в одном месте. В каталоге — <span data-catalog-total-label>' + catalogTotalLabel() + '</span> DNS с реальными ценами, характеристиками и отзывами, а рядом — демо-предложения Ozon, WB, Техно Склад и Alexpress.</p>' +
+            '<p class="hero__lead">Техника, мебель и продукты — в одном месте. В каталоге — <span data-catalog-total-label>' + catalogTotalLabel() + '</span> DNS с реальными ценами, а также разделы маркетплейсов, магазинов мебели и 10 продуктовых сетей.</p>' +
             '<form class="hero-search" id="heroSearch" role="search" autocomplete="off">' +
               icon('search') +
               '<input id="heroSearchInput" name="q" type="search" placeholder="Что ищете? Например, iPhone 15 или PlayStation 5" aria-label="Поиск по товарам">' +
               '<button class="btn btn--primary" type="submit">Найти</button>' +
             '</form>' +
             '<div class="hero__chips"><span>Часто ищут:</span>' +
-              ['iPhone', 'PlayStation', 'телевизор', 'наушники', 'кофемашина'].map((query) => '<button type="button" class="hero__chip" data-action="search-query" data-query="' + query + '">' + query + '</button>').join('') +
+              ['iPhone', 'PlayStation', 'диван', 'наушники', 'молоко'].map((query) => '<button type="button" class="hero__chip" data-action="search-query" data-query="' + query + '">' + query + '</button>').join('') +
             '</div>' +
             '<div class="hero__stats">' +
               '<div class="hero-stat"><strong>' + STORES.length + '</strong><span>магазинов сравнения</span></div>' +
@@ -1226,10 +1238,10 @@
 
       '<section class="section"><div class="container">' +
         '<div class="section-head">' +
-          '<div><span class="eyebrow">Каталог DNS</span><h2>Начните с категории</h2><p>Разделы и товары взяты из публичного каталога DNS: всего <span data-catalog-total-label>' + catalogTotalLabel() + '</span> в ' + CATEGORIES.length + ' категориях. Цены, характеристики, рейтинг и отзывы — как на сайте магазина.</p></div>' +
-          '<a class="section-link" href="#/full">Весь каталог DNS (' + formatNumber(ui.catalogTotal) + ') ' + icon('arrow-right', 'icon--sm') + '</a>' +
+          '<div><span class="eyebrow">Категории</span><h2>Техника, мебель, еда</h2><p>Техника разделена по магазинам: <span data-catalog-total-label>' + catalogTotalLabel() + '</span> DNS в ' + CATEGORIES.length + ' категориях, а рядом — Ozon и Wildberries. Мебель — три магазина, еда — 10 сетей и сервисов доставки.</p></div>' +
+          '<a class="section-link" href="#/catalog">Весь каталог (' + PRODUCTS.length + ') ' + icon('arrow-right', 'icon--sm') + '</a>' +
         '</div>' +
-        '<div class="category-grid">' + categories + '</div>' +
+        '<div class="category-grid group-grid">' + categories + '</div>' +
       '</div></section>' +
 
       '<section class="section"><div class="container">' +
@@ -1279,7 +1291,11 @@
     const filters = ui.filters;
     const hasPriceFilter = filters.min != null || filters.max != null;
     const list = PRODUCTS.filter((product) => {
-      if (category && product.category !== category.slug) return false;
+      if (category) {
+        if (category.kind === 'group') {
+          if (productGroup(product) !== category.slug) return false;
+        } else if (product.category !== category.slug) return false;
+      }
       if (filters.q && !productMatchesQuery(product, filters.q)) return false;
       const price = productPrice(product);
       if (price == null) return !hasPriceFilter;
@@ -1326,9 +1342,9 @@
     const categoryItems = [
       '<a class="filter-cat' + (!category ? ' is-active' : '') + '" href="#/catalog">' + icon('sparkles') + '<span>Все товары</span><em>' + PRODUCTS.length + '</em></a>'
     ];
-    CATEGORIES.forEach((item) => {
+    [...GROUPS, ...CATEGORIES].forEach((item) => {
       categoryItems.push(
-        '<a class="filter-cat' + (category && category.slug === item.slug ? ' is-active' : '') + '" href="#/category/' + item.slug + '">' +
+        '<a class="filter-cat' + (item.kind === 'group' ? ' filter-cat--group' : '') + (category && category.slug === item.slug ? ' is-active' : '') + '" href="#/category/' + item.slug + '">' +
           icon(item.icon) + '<span>' + escapeHtml(item.name) + '</span><em>' + categoryCount(item.slug) + '</em>' +
         '</a>'
       );
@@ -1347,7 +1363,7 @@
       '<div class="filters__top"><div><span class="eyebrow">Подбор</span><h2>Фильтры</h2></div><button type="button" class="filters__reset" data-action="reset-filters">Сбросить</button></div>' +
       '<div class="filters__group"><h3>Категории</h3><div class="filters__cat-list">' + categoryItems.join('') + '</div></div>' +
       '<div class="filters__group"><h3>Магазины для сравнения</h3>' + storeItems +
-        '<p class="filters__hint">DNS — реальные цены из каталога на ' + DNS_DATE + '. Ozon, WB, Техно Склад и Alexpress — демо-предложения.</p>' +
+        '<p class="filters__hint">DNS — реальные цены из каталога на ' + DNS_DATE + '. Остальные магазины и маркетплейсы — демо-предложения.</p>' +
       '</div>' +
       '<div class="filters__group"><h3>Цена, ₽</h3>' +
         '<div class="price-inputs">' +
@@ -1401,8 +1417,8 @@
     const subtitle = isSearch
       ? 'Нашли всё, что подходит под запрос «' + escapeHtml(query) + '».'
       : (category
-        ? category.description + '. Цены и характеристики — из каталога DNS на ' + DNS_DATE + '.'
-        : 'Весь каталог: ' + CATEGORIES.length + ' категорий DNS и ' + PRODUCTS.length + ' товаров с реальными ценами на ' + DNS_DATE + '.');
+        ? category.description + (category.kind === 'group' ? '. Цены DNS — реальные, остальных магазинов — демо' : '. Цены и характеристики — из каталога DNS') + ' на ' + DNS_DATE + '.'
+        : 'Весь каталог: техника, мебель и продукты — ' + PRODUCTS.length + ' товаров, ' + STORES.length + ' магазинов, цены на ' + DNS_DATE + '.');
     const tint = category ? category.tint : 'var(--lime-soft)';
     const iconName = isSearch ? 'search' : (category ? category.icon : 'sparkles');
     const crumbs = category
@@ -1416,12 +1432,46 @@
       '<div class="page-head__title">' +
         '<span class="page-head__icon" style="--tint:' + tint + '">' + icon(iconName) + '</span>' +
         '<div><h1>' + escapeHtml(title) + '</h1><p class="page-head__sub">' + subtitle + '</p>' +
-          (category
+          (category && category.dnsUrl
             ? '<p class="page-head__source">' + icon('arrow-up-right', 'icon--sm') + '<span>Раздел DNS: <a href="' + category.dnsUrl + '" target="_blank" rel="noopener">' + escapeHtml(category.dnsParent) + ' → ' + escapeHtml(category.name) + '</a></span></p>'
             : '') +
         '</div>' +
       '</div>' +
     '</div></section>';
+  }
+
+  function renderGroupPage(group) {
+    const head = pageHeadMarkup(group, '');
+    const sections = group.sections.map((section) => {
+      const store = STORE_MAP[section.storeId];
+      if (!store) return '';
+      if (section.kind === 'dns') {
+        const cats = CATEGORIES.map((category) => {
+          const count = categoryCount(category.slug);
+          return '<a class="category-card" href="#/category/' + category.slug + '" style="--tint:' + category.tint + '">' +
+            '<span class="category-card__icon">' + icon(category.icon) + '</span>' +
+            '<span><span class="category-card__name">' + escapeHtml(category.name) + '</span>' +
+            '<span class="category-card__meta"><span>' + countLabel(count, 'товар', 'товара', 'товаров') + '</span><span class="category-card__arrow">' + icon('chevron-right') + '</span></span></span>' +
+          '</a>';
+        }).join('');
+        return '<section class="group-section">' +
+          '<div class="group-section__head">' +
+            '<div class="group-section__title">' + storeMark(store, 'sm') + '<div><h2>' + escapeHtml(store.name) + '</h2><p>' + escapeHtml(section.note || '') + '</p></div></div>' +
+            '<a class="section-link" href="#/full">Весь каталог DNS (' + formatNumber(ui.catalogTotal) + ') ' + icon('arrow-right', 'icon--sm') + '</a>' +
+          '</div>' +
+          '<div class="category-grid">' + cats + '</div>' +
+        '</section>';
+      }
+      const storeIds = new Set([store.id]);
+      const products = PRODUCTS.filter((product) => product.category === group.slug && (product.offers || []).some((offer) => offer.storeId === store.id));
+      return '<section class="group-section">' +
+        '<div class="group-section__head">' +
+          '<div class="group-section__title">' + storeMark(store, 'sm') + '<div><h2>' + escapeHtml(store.name) + ' <em class="tag tag--demo">демо</em></h2><p>' + countLabel(products.length, 'товар', 'товара', 'товаров') + ' · ' + escapeHtml(store.delivery) + '</p></div></div>' +
+        '</div>' +
+        '<div class="product-grid product-grid--catalog">' + products.map((product) => productCard(product, storeIds)).join('') + '</div>' +
+      '</section>';
+    }).join('');
+    view.innerHTML = head + '<section class="catalog-section"><div class="container group-sections">' + sections + '</div></section>';
   }
 
   function renderCatalogPage(route) {
@@ -1544,13 +1594,13 @@
     const offerBlock = viewData.best
       ? '<div class="best-offer">' +
           '<div>' +
-            '<div class="best-offer__label">' + icon('sparkles') + 'Лучшая цена · DNS</div>' +
+            '<div class="best-offer__label">' + icon('sparkles') + 'Лучшая цена · ' + escapeHtml(viewData.bestStore.name) + '</div>' +
             '<div class="best-offer__price">' + formatPrice(viewData.best.price) + '</div>' +
             '<div class="best-offer__store">' + storeMark(viewData.bestStore, 'xs') + escapeHtml(viewData.bestStore.name) + ' · ' + escapeHtml(viewData.best.delivery) + '</div>' +
           '</div>' +
           '<div class="best-offer__saving">' + (viewData.benefit > 0 ? 'до ' + formatPrice(viewData.benefit) : 'лучшая цена') + '<span>' + (viewData.benefit > 0 ? 'экономия к самому дорогому' : 'среди магазинов') + '</span></div>' +
         '</div>' +
-        '<div class="offer-list__head"><h3>Сравнение магазинов</h3><span>DNS — реальная цена, остальные — демо</span></div>' +
+        '<div class="offer-list__head"><h3>Сравнение магазинов</h3><span>' + (viewData.offers.some((offer) => offer.real) ? 'DNS — реальная цена, остальные — демо' : 'Цены магазинов — демо-данные') + '</span></div>' +
         '<div class="offer-list">' + offerRowsMarkup(product, viewData.offers) + '</div>'
       : '<div class="best-offer best-offer--noprice">' +
           '<div>' +
@@ -1559,11 +1609,12 @@
           '</div>' +
           '<a class="btn btn--primary" href="' + escapeHtml(product.dnsUrl) + '" target="_blank" rel="noopener">Открыть на DNS ' + icon('arrow-up-right') + '</a>' +
         '</div>';
-    const pickupList = buildPickupViews([product]);
+    const offerStoreIds = new Set(viewData.offers.map((offer) => offer.storeId));
+    const pickupList = buildPickupViews([product]).filter((entry) => offerStoreIds.has(entry.point.storeId));
     const pickupInStock = pickupList.filter((entry) => entry.availableCount > 0);
     const pickupSection = pickupInStock.length
       ? '<div class="pickup-note">' +
-          '<div class="pickup-note__head"><h3>Забрать в пункте выдачи</h3><span>В наличии: ' + countLabel(pickupInStock.length, 'пункт', 'пункта', 'пунктов') + ' из ' + PICKUP_POINTS.length + '</span></div>' +
+          '<div class="pickup-note__head"><h3>Забрать в пункте выдачи</h3><span>В наличии: ' + countLabel(pickupInStock.length, 'пункт', 'пункта', 'пунктов') + ' из ' + pickupList.length + '</span></div>' +
           '<div class="pickup pickup--compact">' +
             '<div class="pickup__map pickup__map--compact" id="productPickupMap"></div>' +
             '<div class="pickup__list pickup__list--compact">' + pickupListMarkup(pickupInStock.slice(0, 4), { compact: true }) + '</div>' +
@@ -1583,12 +1634,16 @@
           '<h2 id="productModalTitle">' + escapeHtml(product.title) + '</h2>' +
           '<p class="product-modal__subtitle">' + escapeHtml(product.subtitle) + '</p>' +
           ratingMarkup(product, 'product-modal__rating') +
-          '<p class="product-modal__source">' + icon('check') + '<span>Данные DNS на ' + DNS_DATE + ' · <a href="' + escapeHtml(product.dnsUrl) + '" target="_blank" rel="noopener">открыть товар на DNS ' + icon('arrow-up-right') + '</a></span></p>' +
+          (product.dnsUrl
+            ? '<p class="product-modal__source">' + icon('check') + '<span>Данные DNS на ' + DNS_DATE + ' · <a href="' + escapeHtml(product.dnsUrl) + '" target="_blank" rel="noopener">открыть товар на DNS ' + icon('arrow-up-right') + '</a></span></p>'
+            : '<p class="product-modal__source">' + icon('check') + '<span>Демонстрационные данные · ' + escapeHtml(product.subtitle) + '</span></p>') +
           specTable +
           '<p class="product-modal__description">' + escapeHtml(product.description) + '</p>' +
           offerBlock +
           pickupSection +
-          '<p class="modal__note">' + icon('info') + 'Цена и характеристики DNS спарсены с dns-shop.ru ' + DNS_DATE + '. Предложения Ozon, WB, Техно Склад и Alexpress — демонстрационные, для сравнения. Фото товаров — из каталога DNS.</p>' +
+          (product.source === 'dns'
+            ? '<p class="modal__note">' + icon('info') + 'Цена и характеристики DNS спарсены с dns-shop.ru ' + DNS_DATE + '. Предложения остальных магазинов — демонстрационные, для сравнения. Фото товаров — из каталога DNS.</p>'
+            : '<p class="modal__note">' + icon('info') + 'Название, цены, рейтинг, отзывы, характеристики и наличие — демонстрационные данные для примера сравнения магазинов. Цены DNS — из каталога dns-shop.ru на ' + DNS_DATE + '.</p>') +
         '</div>' +
       '</div>';
 
