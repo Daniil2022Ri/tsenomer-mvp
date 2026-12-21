@@ -2031,6 +2031,13 @@
   }
 ];
 
+  /* Остальные товары снимка DNS (assets/js/catalog-extra.js): без дублей по dnsId */
+  const EXTRA_PRODUCTS = Array.isArray(window.SHOP_CATALOG_EXTRA) ? window.SHOP_CATALOG_EXTRA : [];
+  const curatedDnsIds = new Set(PRODUCTS.map((product) => product.dnsId).filter(Boolean));
+  EXTRA_PRODUCTS.forEach((product) => {
+    if (!curatedDnsIds.has(product.dnsId)) PRODUCTS.push(product);
+  });
+
   function hashString(value) {
     let hash = 2166136261;
     for (let i = 0; i < value.length; i += 1) {
@@ -2053,6 +2060,15 @@
   }
 
   PRODUCTS.forEach((product) => {
+    if (!product.price) {
+      product.offers = [];
+      product.bestOffer = null;
+      product.bestStore = null;
+      product.maxPrice = 0;
+      product.benefit = 0;
+      product.benefitPercent = 0;
+      return;
+    }
     const dnsStore = STORES[0];
     const dnsOffer = {
       storeId: dnsStore.id,

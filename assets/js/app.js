@@ -1055,6 +1055,7 @@
   }
 
   function offersFor(product, storeIds) {
+    if (!product.offers || !product.offers.length) return [];
     if (!storeIds || storeIds.size === STORES.length) return product.offers;
     const filtered = product.offers.filter((offer) => storeIds.has(offer.storeId));
     return filtered.length ? filtered : product.offers;
@@ -1062,6 +1063,9 @@
 
   function offerView(product, storeIds) {
     const offers = offersFor(product, storeIds);
+    if (!offers.length) {
+      return { offers: [], best: null, bestStore: null, maxPrice: 0, benefit: 0, benefitPercent: 0 };
+    }
     const best = offers[0];
     const highest = offers[offers.length - 1];
     const benefit = highest.price - best.price;
@@ -1086,9 +1090,27 @@
     if (viewData.benefitPercent > 0) {
       badges.push('<span class="pill pill--sale" title="Разница между лучшей и самой высокой ценой">−' + viewData.benefitPercent + '%</span>');
     }
+    const dnsLink = escapeHtml(product.dnsUrl);
+    const priceRow = viewData.best
+      ? '<div class="product-card__price-row">' +
+          '<div class="price-block"><span class="price-block__from">от</span><span class="price-block__value">' + formatPrice(viewData.best.price) + '</span></div>' +
+          '<button type="button" class="compare-link" data-action="open-product" data-product-id="' + product.id + '" aria-label="Сравнить цены на ' + escapeHtml(product.title) + '">' + icon('chart') + 'Сравнить</button>' +
+        '</div>' +
+        '<div class="product-card__best">' + storeMark(bestStore, 'xs') + '<span>лучшая цена · <strong>' + escapeHtml(bestStore.name) + '</strong></span></div>' +
+        '<div class="product-card__actions">' +
+          '<button type="button" class="btn btn--primary btn--block" data-action="add-to-cart" data-product-id="' + product.id + '" data-store-id="' + viewData.best.storeId + '">' + icon('cart') + 'В корзину</button>' +
+        '</div>'
+      : '<div class="product-card__price-row">' +
+          '<div class="price-block"><span class="price-block__value price-block__value--text">Цена на сайте DNS</span></div>' +
+          '<a class="compare-link" href="' + dnsLink + '" target="_blank" rel="noopener" aria-label="Открыть ' + escapeHtml(product.title) + ' на DNS">' + icon('arrow-up-right') + 'DNS</a>' +
+        '</div>' +
+        '<div class="product-card__best"><span>Цену и наличие уточняйте в карточке DNS</span></div>' +
+        '<div class="product-card__actions">' +
+          '<a class="btn btn--outline btn--block" href="' + dnsLink + '" target="_blank" rel="noopener">' + icon('arrow-up-right') + 'Открыть на DNS</a>' +
+        '</div>';
     return '<article class="product-card">' +
       '<button type="button" class="product-card__media" data-action="open-product" data-product-id="' + product.id + '" aria-label="Открыть ' + escapeHtml(product.title) + '">' +
-        '<img src="' + product.image + '" alt="' + escapeHtml(product.title) + '" loading="lazy" class="' + fitClass.trim() + '">' +
+        '<img src="' + escapeHtml(product.image) + '" alt="' + escapeHtml(product.title) + '" loading="lazy" class="' + fitClass.trim() + '">' +
         '<span class="product-card__badges">' + badges.join('') + '</span>' +
       '</button>' +
       '<div class="product-card__body">' +
@@ -1096,14 +1118,7 @@
         '<h3 class="product-card__title"><button type="button" data-action="open-product" data-product-id="' + product.id + '"><span>' + escapeHtml(product.title) + '</span></button></h3>' +
         '<p class="product-card__specs">' + escapeHtml(product.specs.join(' · ')) + '</p>' +
         ratingMarkup(product, 'product-card__rating') +
-        '<div class="product-card__price-row">' +
-          '<div class="price-block"><span class="price-block__from">от</span><span class="price-block__value">' + formatPrice(viewData.best.price) + '</span></div>' +
-          '<button type="button" class="compare-link" data-action="open-product" data-product-id="' + product.id + '" aria-label="Сравнить цены на ' + escapeHtml(product.title) + '">' + icon('chart') + 'Сравнить</button>' +
-        '</div>' +
-        '<div class="product-card__best">' + storeMark(bestStore, 'xs') + '<span>лучшая цена · <strong>' + escapeHtml(bestStore.name) + '</strong></span></div>' +
-        '<div class="product-card__actions">' +
-          '<button type="button" class="btn btn--primary btn--block" data-action="add-to-cart" data-product-id="' + product.id + '" data-store-id="' + viewData.best.storeId + '">' + icon('cart') + 'В корзину</button>' +
-        '</div>' +
+        priceRow +
       '</div>' +
     '</article>';
   }
@@ -1164,7 +1179,7 @@
           '<div class="hero__copy">' +
             '<span class="hero__eyebrow"><span class="pulse-dot"></span>Цены DNS на ' + DNS_DATE + ' · остальные магазины — демо</span>' +
             '<h1>Один товар.<br><span class="hero__accent">Пять цен.</span><br>Одна <span class="hero__highlight">выгода.</span></h1>' +
-            '<p class="hero__lead">Смартфоны, ноутбуки, телевизоры и техника — в одном месте. В каталоге — <span data-catalog-total-label>' + catalogTotalLabel() + '</span> DNS: ' + PRODUCTS.length + ' популярных моделей открыты с подробным сравнением цен, а рядом — демо-предложения Ozon, WB, Техно Склад и Alexpress.</p>' +
+            '<p class="hero__lead">Смартфоны, ноутбуки, телевизоры и техника — в одном месте. В каталоге — <span data-catalog-total-label>' + catalogTotalLabel() + '</span> DNS с реальными ценами, характеристиками и отзывами, а рядом — демо-предложения Ozon, WB, Техно Склад и Alexpress.</p>' +
             '<form class="hero-search" id="heroSearch" role="search" autocomplete="off">' +
               icon('search') +
               '<input id="heroSearchInput" name="q" type="search" placeholder="Что ищете? Например, iPhone 15 или PlayStation 5" aria-label="Поиск по товарам">' +
@@ -1219,7 +1234,7 @@
 
       '<section class="section"><div class="container">' +
         '<div class="section-head">' +
-          '<div><span class="eyebrow">Хиты покупателей</span><h2>Товары, где есть из чего выбрать</h2><p>' + PRODUCTS.length + ' товаров с подробной карточкой и сравнением цен — самые обсуждаемые модели в каждой категории по версии DNS. Рядом с реальной ценой DNS — демо-предложения других магазинов.</p></div>' +
+          '<div><span class="eyebrow">Хиты покупателей</span><h2>Товары, где есть из чего выбрать</h2><p>Самые обсуждаемые модели в каждой категории по версии DNS. Рядом с реальной ценой DNS — демо-предложения других магазинов.</p></div>' +
           '<a class="section-link" href="#/catalog">Смотреть каталог ' + icon('arrow-right', 'icon--sm') + '</a>' +
         '</div>' +
         '<div class="product-grid">' + hits.map((product) => productCard(product)).join('') + '</div>' +
@@ -1256,24 +1271,40 @@
   }
 
   function productPrice(product) {
-    return offerView(product, ui.filters.stores).best.price;
+    const view = offerView(product, ui.filters.stores);
+    return view.best ? view.best.price : null;
   }
 
   function getCatalogProducts(category) {
     const filters = ui.filters;
+    const hasPriceFilter = filters.min != null || filters.max != null;
     const list = PRODUCTS.filter((product) => {
       if (category && product.category !== category.slug) return false;
       if (filters.q && !productMatchesQuery(product, filters.q)) return false;
       const price = productPrice(product);
+      if (price == null) return !hasPriceFilter;
       if (filters.min != null && price < filters.min) return false;
       if (filters.max != null && price > filters.max) return false;
       return true;
     });
 
     const sort = filters.sort;
+    const sortPrice = (product) => {
+      const price = productPrice(product);
+      return price == null ? Infinity : price;
+    };
     return list.slice().sort((first, second) => {
-      if (sort === 'price-asc') return productPrice(first) - productPrice(second);
-      if (sort === 'price-desc') return productPrice(second) - productPrice(first);
+      if (sort === 'price-asc') {
+        const a = sortPrice(first);
+        const b = sortPrice(second);
+        return a === b ? 0 : a - b;
+      }
+      if (sort === 'price-desc') {
+        const a = sortPrice(first);
+        const b = sortPrice(second);
+        if (a === b) return 0;
+        return a === Infinity ? 1 : b === Infinity ? -1 : b - a;
+      }
       if (sort === 'rating') return second.rating - first.rating || second.reviews - first.reviews;
       if (sort === 'benefit') {
         return offerView(second, filters.stores).benefit - offerView(first, filters.stores).benefit;
@@ -1509,7 +1540,25 @@
     if (viewData.benefitPercent > 0) badges.push('<span class="pill pill--sale">−' + viewData.benefitPercent + '%</span>');
     const specTable = product.specPairs && product.specPairs.length
       ? '<dl class="spec-table">' + product.specPairs.map((pair) => '<div class="spec-table__row"><dt>' + escapeHtml(pair[0]) + '</dt><dd>' + escapeHtml(pair[1]) + '</dd></div>').join('') + '</dl>'
-      : '<div class="spec-list">' + product.specs.map((spec) => '<span class="spec-chip">' + escapeHtml(spec) + '</span>').join('') + '</div>';
+      : '<div class="spec-list">' + (product.specs || []).map((spec) => '<span class="spec-chip">' + escapeHtml(spec) + '</span>').join('') + '</div>';
+    const offerBlock = viewData.best
+      ? '<div class="best-offer">' +
+          '<div>' +
+            '<div class="best-offer__label">' + icon('sparkles') + 'Лучшая цена · DNS</div>' +
+            '<div class="best-offer__price">' + formatPrice(viewData.best.price) + '</div>' +
+            '<div class="best-offer__store">' + storeMark(viewData.bestStore, 'xs') + escapeHtml(viewData.bestStore.name) + ' · ' + escapeHtml(viewData.best.delivery) + '</div>' +
+          '</div>' +
+          '<div class="best-offer__saving">' + (viewData.benefit > 0 ? 'до ' + formatPrice(viewData.benefit) : 'лучшая цена') + '<span>' + (viewData.benefit > 0 ? 'экономия к самому дорогому' : 'среди магазинов') + '</span></div>' +
+        '</div>' +
+        '<div class="offer-list__head"><h3>Сравнение магазинов</h3><span>DNS — реальная цена, остальные — демо</span></div>' +
+        '<div class="offer-list">' + offerRowsMarkup(product, viewData.offers) + '</div>'
+      : '<div class="best-offer best-offer--noprice">' +
+          '<div>' +
+            '<div class="best-offer__label">' + icon('info') + 'Цена не указана</div>' +
+            '<div class="best-offer__store">DNS не показал цену в каталоге — уточните её и наличие в карточке товара</div>' +
+          '</div>' +
+          '<a class="btn btn--primary" href="' + escapeHtml(product.dnsUrl) + '" target="_blank" rel="noopener">Открыть на DNS ' + icon('arrow-up-right') + '</a>' +
+        '</div>';
     const pickupList = buildPickupViews([product]);
     const pickupInStock = pickupList.filter((entry) => entry.availableCount > 0);
     const pickupSection = pickupInStock.length
@@ -1537,16 +1586,7 @@
           '<p class="product-modal__source">' + icon('check') + '<span>Данные DNS на ' + DNS_DATE + ' · <a href="' + escapeHtml(product.dnsUrl) + '" target="_blank" rel="noopener">открыть товар на DNS ' + icon('arrow-up-right') + '</a></span></p>' +
           specTable +
           '<p class="product-modal__description">' + escapeHtml(product.description) + '</p>' +
-          '<div class="best-offer">' +
-            '<div>' +
-              '<div class="best-offer__label">' + icon('sparkles') + 'Лучшая цена · DNS</div>' +
-              '<div class="best-offer__price">' + formatPrice(viewData.best.price) + '</div>' +
-              '<div class="best-offer__store">' + storeMark(viewData.bestStore, 'xs') + escapeHtml(viewData.bestStore.name) + ' · ' + escapeHtml(viewData.best.delivery) + '</div>' +
-            '</div>' +
-            '<div class="best-offer__saving">' + (viewData.benefit > 0 ? 'до ' + formatPrice(viewData.benefit) : 'лучшая цена') + '<span>' + (viewData.benefit > 0 ? 'экономия к самому дорогому' : 'среди магазинов') + '</span></div>' +
-          '</div>' +
-          '<div class="offer-list__head"><h3>Сравнение магазинов</h3><span>DNS — реальная цена, остальные — демо</span></div>' +
-          '<div class="offer-list">' + offerRowsMarkup(product, viewData.offers) + '</div>' +
+          offerBlock +
           pickupSection +
           '<p class="modal__note">' + icon('info') + 'Цена и характеристики DNS спарсены с dns-shop.ru ' + DNS_DATE + '. Предложения Ozon, WB, Техно Склад и Alexpress — демонстрационные, для сравнения. Фото товаров — из каталога DNS.</p>' +
         '</div>' +
@@ -2353,14 +2393,14 @@
           '<article class="about-card">' +
             '<span class="about-card__icon">' + icon('chart') + '</span>' +
             '<h2>Откуда данные</h2>' +
-            '<p>В этой версии категории и товары взяты с dns-shop.ru: ' + CATEGORIES.length + ' разделов и ' + catalogTotalLabel() + ' в снимке каталога, из них ' + PRODUCTS.length + ' — с подробной карточкой и сравнением цен. Для каждого товара сохранены название, цена, рейтинг, число отзывов, характеристики и ссылка на карточку на DNS. Цены зафиксированы на дату сбора — ' + DNS_DATE + '.</p>' +
+            '<p>В этой версии категории и товары взяты с dns-shop.ru: ' + CATEGORIES.length + ' разделов и ' + catalogTotalLabel() + ' в снимке каталога — все они открываются в каталоге и категориях. Для каждого товара сохранены название, цена (если указана на DNS), рейтинг, число отзывов, характеристики и ссылка на карточку на DNS. Цены зафиксированы на дату сбора — ' + DNS_DATE + '.</p>' +
             '<p>Данные собраны один раз и лежат статикой в <code>assets/js/data.js</code>, поэтому сайту не нужны ни сервер, ни парсер. Расширенный каталог подключён отдельно — раздел «Каталог DNS» (<code>#/full</code>).</p>' +
           '</article>' +
           '<article class="about-card">' +
             '<span class="about-card__icon">' + icon('check') + '</span>' +
             '<h2>Что уже работает</h2>' +
             '<ul>' +
-              '<li>' + icon('check') + '<span>' + CATEGORIES.length + ' категорий и ' + PRODUCTS.length + ' товаров DNS с реальными ценами, характеристиками, рейтингом и отзывами.</span></li>' +
+              '<li>' + icon('check') + '<span>' + CATEGORIES.length + ' категорий и ' + catalogTotalLabel() + ' DNS с реальными ценами, характеристиками, рейтингом и отзывами.</span></li>' +
               '<li>' + icon('check') + '<span>Реальная цена DNS и ссылка на карточку товара, рядом — демо-предложения Ozon, WB, Техно Склад и Alexpress.</span></li>' +
               '<li>' + icon('check') + '<span>Фильтры по категориям, магазинам и цене, сортировка и поиск по каталогу.</span></li>' +
               '<li>' + icon('check') + '<span>Корзина с выбором магазина, количеством товара и итоговой суммой.</span></li>' +
