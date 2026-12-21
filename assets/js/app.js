@@ -24,6 +24,7 @@
   const DNS_DATE = String(PARSED_AT || '').split('-').reverse().join('.');
 
   const STORAGE_KEY = 'tsenomer_demo_v1';
+  const THEME_KEY = 'tsenomer_theme';
   const DEMO_CREDENTIALS = { email: 'demo@tsenomer.ru', password: 'demo1234', salt: 'tsenomer-demo-salt' };
   const FREE_DELIVERY_FROM = 5000;
   const DELIVERY_LABELS = { courier: 'Курьером', pickup: 'Самовывоз' };
@@ -632,6 +633,42 @@
   /* ------------------------------------------------------------------ */
   /* Модальные окна и оверлеи                                             */
   /* ------------------------------------------------------------------ */
+
+  /* ------------------------------------------------------------------ */
+  /* Тема: светлая / тёмная                                              */
+  /* ------------------------------------------------------------------ */
+
+  function currentTheme() {
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    const next = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#080e1a' : '#0c1424');
+    const button = document.getElementById('themeBtn');
+    if (button) {
+      const label = next === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему';
+      button.setAttribute('aria-label', label);
+      button.setAttribute('title', label);
+      button.setAttribute('aria-pressed', String(next === 'dark'));
+    }
+    const text = document.getElementById('themeLabel');
+    if (text) text.textContent = next === 'dark' ? 'Тёмная' : 'Светлая';
+  }
+
+  function toggleTheme() {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try {
+      window.localStorage.setItem(THEME_KEY, next);
+    } catch (error) { /* приватный режим — тема просто не запомнится */ }
+  }
+
+  function initTheme() {
+    applyTheme(currentTheme());
+  }
 
   function updateBodyLock() {
     const locked = Boolean(currentModal) || cartOpen || filtersOpen;
@@ -2329,6 +2366,7 @@
               '<li>' + icon('check') + '<span>Корзина с выбором магазина, количеством товара и итоговой суммой.</span></li>' +
               '<li>' + icon('check') + '<span>Регистрация, вход, демо-аккаунт, история и повтор заказов, редактирование профиля.</span></li>' +
               '<li>' + icon('check') + '<span>Курьерская доставка или самовывоз: карта пунктов выдачи, наличие товара и подсказка ближайшего пункта.</span></li>' +
+              '<li>' + icon('check') + '<span>Светлая и тёмная тема: переключатель в шапке, выбор запоминается в браузере.</span></li>' +
             '</ul>' +
           '</article>' +
           '<article class="about-card">' +
@@ -2482,6 +2520,9 @@
         break;
       case 'pickup-geo':
         locatePickup();
+        break;
+      case 'toggle-theme':
+        toggleTheme();
         break;
       default:
         break;
@@ -2723,6 +2764,7 @@
       }
       ui.route = parseHash();
     }
+    initTheme();
     bindEvents();
     renderRoute();
     updateHeader();
