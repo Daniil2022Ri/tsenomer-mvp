@@ -54,7 +54,7 @@
     },
     {
       slug: 'eda', kind: 'group', name: 'Продукты', icon: 'basket', tint: '#e1f4e7',
-      description: 'Продукты повседневного спроса — цены в 10 сетях и сервисах доставки',
+      description: 'Продукты повседневного спроса — сравнение цен в 10 сетях и сервисах доставки',
       sections: [
         { storeId: 'vkusvill' }, { storeId: 'samokat' }, { storeId: 'pyaterochka' },
         { storeId: 'perekrestok' }, { storeId: 'magnit' }, { storeId: 'lenta' },
@@ -64,13 +64,52 @@
     },
     {
       slug: 'kafe', kind: 'group', name: 'Кафе и рестораны', icon: 'coffee', tint: '#ffe9d6',
-      description: 'Блюда из кафе и ресторанов с доставкой на дом — только доставка',
+      description: 'Блюда из кафе и ресторанов — сравнение цен, доставка на дом',
       sections: [
         { storeId: 'dodo' }, { storeId: 'vkusno' }, { storeId: 'rostics' },
         { storeId: 'tanuki' }, { storeId: 'yakitoria' }, { storeId: 'shoko' }
       ]
     }
   ];
+
+  /* Категории «Продуктов», «Кафе и ресторанов» и доп. категории «Техники» для фильтров */
+  const FOOD_CATEGORIES = [
+    { slug: 'moloko', name: 'Молочные продукты' },
+    { slug: 'myaso', name: 'Мясо и птица' },
+    { slug: 'ovoshchi', name: 'Овощи и фрукты' },
+    { slug: 'hleb', name: 'Хлеб и выпечка' },
+    { slug: 'bakaleya', name: 'Бакалея' },
+    { slug: 'napitki', name: 'Напитки' },
+    { slug: 'sladosti', name: 'Снеки и сладости' },
+    { slug: 'zamorozka', name: 'Заморозка' }
+  ];
+  const DINING_CATEGORIES = [
+    { slug: 'pizza', name: 'Пицца' },
+    { slug: 'burgers', name: 'Бургеры и закуски' },
+    { slug: 'sushi', name: 'Роллы и суши' },
+    { slug: 'soup', name: 'Супы' },
+    { slug: 'noodles', name: 'Лапша и вок' },
+    { slug: 'salads', name: 'Салаты' },
+    { slug: 'desserts', name: 'Десерты' },
+    { slug: 'drinks', name: 'Напитки' }
+  ];
+  const TECH_CATEGORIES = [
+    { slug: 'audio', name: 'Аудио и наушники' },
+    { slug: 'network', name: 'Сеть и хранение' },
+    { slug: 'tv', name: 'ТВ и проекторы' },
+    { slug: 'photo', name: 'Фото и видео' },
+    { slug: 'home', name: 'Техника для дома' },
+    { slug: 'gadgets', name: 'Гаджеты и аксессуары' }
+  ];
+  function techKind(product) {
+    const text = String(product.title || '').toLowerCase();
+    if (/наушник|колонк|саундбар|гарнитур|микрофон/.test(text)) return 'audio';
+    if (/роутер|wi-fi|nas|хранилищ|ssd|флешк|кабел|хаб|сетевой фильтр|зарядк|пауэрбанк/.test(text)) return 'network';
+    if (/монитор|проектор|приставк|телевизор|тв-/.test(text)) return 'tv';
+    if (/камер|веб-камер|дрон/.test(text)) return 'photo';
+    if (/пылесос|чайник|миксер|утюг|фен|блендер|мультиварк|ламп|лампа/.test(text)) return 'home';
+    return 'gadgets';
+  }
 
   /* Категории мебели (для фильтра внутри раздела «Мебель») */
   const FURNITURE_CATEGORIES = [
@@ -2140,12 +2179,51 @@
       product.storeUrl = store.searchUrl ? store.searchUrl.replace('{q}', encodeURIComponent(product.title)) : '';
     }
     if (product.category === 'mebel') product.subcategory = furnitureKind(product);
+    if (product.category === 'tehnika') product.subcategory = techKind(product);
     product.imageFallback = demoImage(product.emoji, product.category);
     product.image = product.image || product.imageFallback;
     product.imageFit = 'contain';
     product.source = 'demo';
     product.hit = false;
-    product.offers = [{ storeId: store.id, price: product.price, delivery: store.delivery, url: product.storeUrl, real: false, demo: true }];
+    const siblingMap = { tehnika: ['ozon', 'wb', 'tehnosklad', 'alexpress'], mebel: ['ozon', 'wb', 'tehnosklad'] };
+    const siblings = siblingMap[product.category] || [];
+    if (siblings.includes(store.id)) {
+      const offers = [{ storeId: store.id, price: product.price, delivery: store.delivery, url: product.storeUrl, real: false, demo: true }];
+      siblings.forEach((id) => {
+        if (id === store.id) return;
+        const other = STORES.find((item) => item.id === id);
+        if (!other) return;
+        const factor = typeof other.demoFactor === 'number' ? other.demoFactor : 1.05;
+        offers.push({ storeId: id, price: nicePrice(product.price * factor), delivery: other.delivery, url: null, real: false, demo: true });
+      });
+      offers.sort((a, b) => a.price - b.price);
+      product.offers = offers;
+      product.price = offers[0].price;
+    } else {
+      product.offers = [{ storeId: store.id, price: product.price, delivery: store.delivery, url: product.storeUrl, real: false, demo: true }];
+    }
+    PRODUCTS.push(product);
+  });
+
+  /* Общие товары «Продуктов» и «Кафе и ресторанов»: один товар — предложения нескольких сетей/заведений */
+  (Array.isArray(window.SHOP_SHARED_PRODUCTS) ? window.SHOP_SHARED_PRODUCTS : []).forEach((product) => {
+    const pairs = product.specPairs || [];
+    product.specs = pairs.map((pair) => pair[0] + ': ' + pair[1]);
+    const defs = product.category === 'eda' ? FOOD_CATEGORIES : DINING_CATEGORIES;
+    const sub = defs.find((item) => item.slug === product.subcategory);
+    product.subtitle = (sub ? sub.name : '') + ' · ' + (DEMO_GROUP_TITLES[product.category] || '');
+    product.imageFallback = demoImage(product.emoji || '🍽️', product.category);
+    product.image = product.image || product.imageFallback;
+    product.imageFit = 'contain';
+    product.source = 'shared';
+    product.hit = false;
+    product.offers = (product.offers || []).map((offer) => {
+      const store = STORES.find((item) => item.id === offer.storeId) || STORES[0];
+      const url = store.site ? 'https://yandex.ru/search/?text=' + encodeURIComponent('site:' + store.site + ' ' + product.title) : '';
+      return { storeId: offer.storeId, price: offer.price, delivery: store.delivery, url, real: false, demo: true };
+    }).sort((a, b) => a.price - b.price);
+    product.price = product.offers.length ? product.offers[0].price : product.price;
+    product.storeUrl = product.offers.length ? product.offers[0].url : '';
     PRODUCTS.push(product);
   });
 
@@ -2245,6 +2323,9 @@
     GROUPS,
     GROUP_OF_CATEGORY,
     FURNITURE_CATEGORIES,
+    FOOD_CATEGORIES,
+    DINING_CATEGORIES,
+    TECH_CATEGORIES,
     PRODUCTS,
     PRODUCT_MAP,
     CATEGORY_MAP,

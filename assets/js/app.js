@@ -14,6 +14,9 @@
     GROUPS,
     GROUP_OF_CATEGORY,
     FURNITURE_CATEGORIES,
+    FOOD_CATEGORIES,
+    DINING_CATEGORIES,
+    TECH_CATEGORIES,
     PRODUCTS,
     PRODUCT_MAP,
     CATEGORY_MAP,
@@ -73,7 +76,7 @@
   const GROUP_PAGE = 12;
   const groupLimits = {};
   const catalogSectionLimits = {};
-  let furnitureFilter = null;
+  const subFilters = {};
   const ui = {
     route: { name: 'home', q: '' },
     catalogTotal: Number(CATALOG_TOTAL) || 0,
@@ -1024,7 +1027,7 @@
     closeFilters(false);
     ui.route = parseHash();
     ui.catalogLimit = CATALOG_PAGE;
-    furnitureFilter = null;
+    Object.keys(subFilters).forEach((key) => delete subFilters[key]);
     Object.keys(catalogSectionLimits).forEach((key) => delete catalogSectionLimits[key]);
     ui.filters = {
       q: ui.route.q || '',
@@ -1144,10 +1147,14 @@
     const fitClass = product.imageFit === 'contain' ? ' is-contain' : '';
     const badges = [];
     if (product.hit) badges.push('<span class="pill pill--hit">Хит</span>');
-    if (viewData.benefitPercent > 0) {
-      badges.push('<span class="pill pill--sale" title="Разница между лучшей и самой высокой ценой">−' + viewData.benefitPercent + '%</span>');
+    const benefitBadge = viewData.offers.length > 1 ? viewData.benefitPercent : (product.benefitPercent || 0);
+    if (benefitBadge > 0) {
+      badges.push('<span class="pill pill--sale" title="Разница между лучшей и самой высокой ценой">−' + benefitBadge + '%</span>');
     }
     const dnsLink = escapeHtml(product.dnsUrl);
+    const linkOffer = (product.offers || []).find((offer) => offer.storeId === viewData.best.storeId);
+    const linkUrl = (linkOffer && linkOffer.url) || product.storeUrl;
+    const linkLabel = (product.source === 'demo' || product.source === 'shared') ? 'Найти на ' : 'Открыть на ';
     const priceRow = viewData.best
       ? '<div class="product-card__price-row">' +
           '<div class="price-block"><span class="price-block__from">от</span><span class="price-block__value">' + formatPrice(viewData.best.price) + '</span></div>' +
@@ -1156,7 +1163,7 @@
         '<div class="product-card__best">' + storeMark(bestStore, 'xs') + '<span>' + (product.storeUrl ? 'цена магазина' : 'лучшая цена') + ' · <strong>' + escapeHtml(bestStore.name) + '</strong></span></div>' +
         '<div class="product-card__actions">' +
           '<button type="button" class="btn btn--primary btn--block" data-action="add-to-cart" data-product-id="' + product.id + '" data-store-id="' + viewData.best.storeId + '">' + icon('cart') + 'В корзину</button>' +
-          (product.storeUrl ? '<a class="btn btn--outline btn--block" href="' + escapeHtml(product.storeUrl) + '" target="_blank" rel="noopener">' + icon('arrow-up-right') + (product.source === 'demo' ? 'Найти на ' : 'Открыть на ') + escapeHtml(bestStore.name) + '</a>' : '') +
+          (linkUrl ? '<a class="btn btn--outline btn--block" href="' + escapeHtml(linkUrl) + '" target="_blank" rel="noopener">' + icon('arrow-up-right') + linkLabel + escapeHtml(bestStore.name) + '</a>' : '') +
         '</div>'
       : '<div class="product-card__price-row">' +
           '<div class="price-block"><span class="price-block__value price-block__value--text">Цена на сайте DNS</span></div>' +
@@ -1489,21 +1496,37 @@
     '</div></section>';
   }
 
-  function furnitureChipsMarkup() {
+  function groupSubcats(group) {
+    if (group.slug === 'mebel') return FURNITURE_CATEGORIES;
+    if (group.slug === 'eda') return FOOD_CATEGORIES;
+    if (group.slug === 'kafe') return DINING_CATEGORIES;
+    if (group.slug === 'tehnika') return CATEGORIES.map((category) => ({ slug: category.slug, name: category.name })).concat(TECH_CATEGORIES);
+    return [];
+  }
+
+  function productSubkey(product, groupSlug) {
+    if (groupSlug === 'tehnika') return product.subcategory || product.category;
+    return product.subcategory || '';
+  }
+
+  function groupChipsMarkup(group) {
+    const defs = groupSubcats(group);
+    if (!defs.length) return '';
     const counts = {};
     let total = 0;
     PRODUCTS.forEach((product) => {
-      if (product.category !== 'mebel') return;
+      if (productGroup(product) !== group.slug) return;
       total += 1;
-      const key = product.subcategory || 'decor';
-      counts[key] = (counts[key] || 0) + 1;
+      const key = productSubkey(product, group.slug);
+      if (key) counts[key] = (counts[key] || 0) + 1;
     });
-    const chips = ['<button type="button" class="catalog-subcat' + (!furnitureFilter ? ' is-active' : '') + '" data-action="furniture-filter" data-sub="">Все товары <em>' + total + '</em></button>'];
-    FURNITURE_CATEGORIES.forEach((category) => {
-      if (!counts[category.slug]) return;
-      chips.push('<button type="button" class="catalog-subcat' + (furnitureFilter === category.slug ? ' is-active' : '') + '" data-action="furniture-filter" data-sub="' + category.slug + '">' + escapeHtml(category.name) + ' <em>' + counts[category.slug] + '</em></button>');
+    const active = subFilters[group.slug] || '';
+    const chips = ['<button type="button" class="catalog-subcat' + (!active ? ' is-active' : '') + '" data-action="sub-filter" data-group="' + group.slug + '" data-sub="">Все товары <em>' + formatNumber(total) + '</em></button>'];
+    defs.forEach((def) => {
+      if (!counts[def.slug]) return;
+      chips.push('<button type="button" class="catalog-subcat' + (active === def.slug ? ' is-active' : '') + '" data-action="sub-filter" data-group="' + group.slug + '" data-sub="' + def.slug + '">' + escapeHtml(def.name) + ' <em>' + formatNumber(counts[def.slug]) + '</em></button>');
     });
-    return '<div class="subcat-chips" role="tablist" aria-label="Категории мебели">' + chips.join('') + '</div>';
+    return '<div class="subcat-chips" role="tablist" aria-label="Категории раздела">' + chips.join('') + '</div>';
   }
 
   function renderGroupPage(group) {
@@ -1529,9 +1552,11 @@
         '</section>';
       }
       const storeIds = new Set([store.id]);
+      const activeSub = subFilters[group.slug] || '';
+      const sharedGroup = group.slug === 'eda' || group.slug === 'kafe';
       const products = PRODUCTS.filter((product) => product.category === group.slug
-        && (group.slug !== 'mebel' || !furnitureFilter || product.subcategory === furnitureFilter)
-        && (product.offers || []).some((offer) => offer.storeId === store.id));
+        && (sharedGroup ? (product.offers || []).some((offer) => offer.storeId === store.id) : product.storeId === store.id)
+        && (!activeSub || productSubkey(product, group.slug) === activeSub));
       if (!products.length) return '';
       const key = group.slug + ':' + store.id;
       const limit = groupLimits[key] || GROUP_PAGE;
@@ -1546,24 +1571,26 @@
         '<div class="product-grid product-grid--catalog">' + shown.map((product) => productCard(product, storeIds)).join('') + '</div>' + moreBtn +
       '</section>';
     }).join('');
-    view.innerHTML = head + '<section class="catalog-section"><div class="container group-sections">' + (group.slug === 'mebel' ? furnitureChipsMarkup() : '') + sections + '</div></section>';
+    view.innerHTML = head + '<section class="catalog-section"><div class="container group-sections">' + groupChipsMarkup(group) + sections + '</div></section>';
   }
 
   function renderCatalogGrouped(products) {
     const score = (product) => product.rating * Math.log10(product.reviews + 10);
     return GROUPS.map((group) => {
       let groupProducts = products.filter((product) => productGroup(product) === group.slug);
-      if (group.slug === 'mebel' && furnitureFilter) {
-        groupProducts = groupProducts.filter((product) => product.subcategory === furnitureFilter);
+      const activeSub = subFilters[group.slug] || '';
+      if (activeSub) {
+        groupProducts = groupProducts.filter((product) => productSubkey(product, group.slug) === activeSub);
       }
       if (!groupProducts.length) return '';
       const sorted = groupProducts.slice().sort((a, b) => score(b) - score(a));
       const sections = group.sections.map((section) => {
         const store = STORE_MAP[section.storeId];
         if (!store) return '';
+        const sharedGroup = group.slug === 'eda' || group.slug === 'kafe';
         const sectionProducts = sorted.filter((product) => (store.id === 'dns'
           ? Boolean(GROUP_OF_CATEGORY[product.category])
-          : product.storeId === store.id));
+          : (sharedGroup ? (product.offers || []).some((offer) => offer.storeId === store.id) : product.storeId === store.id)));
         if (!sectionProducts.length) return '';
         const key = 'catalog:' + group.slug + ':' + store.id;
         const limit = catalogSectionLimits[key] || GROUP_PAGE;
@@ -1587,7 +1614,7 @@
           '<span class="page-head__icon catalog-group__icon" style="--tint:' + group.tint + '">' + icon(group.icon) + '</span>' +
           '<div><h2>' + escapeHtml(group.name) + '</h2><p>' + countLabel(sorted.length, 'товар', 'товара', 'товаров') + ' · ' + group.sections.length + ' ' + plural(group.sections.length, ['магазин', 'магазина', 'магазинов']) + '</p></div>' +
           '<a class="section-link" href="#/category/' + group.slug + '">Открыть раздел ' + icon('arrow-right', 'icon--sm') + '</a>' +
-        '</div>' + (group.slug === 'mebel' ? furnitureChipsMarkup() : '') + sections +
+        '</div>' + groupChipsMarkup(group) + sections +
       '</section>';
     }).join('');
   }
@@ -2789,9 +2816,13 @@
         renderCatalogPage(ui.route);
         break;
       }
-      case 'furniture-filter': {
-        furnitureFilter = trigger.dataset.sub || null;
-        if (ui.route.name === 'category' && ui.route.slug === 'mebel') renderGroupPage(CATEGORY_MAP.mebel);
+      case 'sub-filter': {
+        const groupSlug = trigger.dataset.group;
+        const sub = trigger.dataset.sub || '';
+        if (sub) subFilters[groupSlug] = sub;
+        else delete subFilters[groupSlug];
+        const activeGroup = ui.route.name === 'category' ? CATEGORY_MAP[ui.route.slug] : null;
+        if (activeGroup && activeGroup.kind === 'group') renderGroupPage(activeGroup);
         else if (ui.route.name === 'catalog') renderCatalogPage(ui.route);
         break;
       }
