@@ -67,9 +67,13 @@
   let pickup = { delivery: 'courier', pointId: null, origin: null, views: [] };
   const pickupMaps = {};
 
+  const CATALOG_PAGE = 24;
+  const GROUP_PAGE = 12;
+  const groupLimits = {};
   const ui = {
     route: { name: 'home', q: '' },
     catalogTotal: Number(CATALOG_TOTAL) || 0,
+    catalogLimit: 24,
     filters: {
       q: '',
       stores: new Set(STORES.map((store) => store.id)),
@@ -1010,6 +1014,7 @@
     closeCart(false);
     closeFilters(false);
     ui.route = parseHash();
+    ui.catalogLimit = CATALOG_PAGE;
     ui.filters = {
       q: ui.route.q || '',
       stores: new Set(STORES.map((store) => store.id)),
@@ -1492,11 +1497,17 @@
       }
       const storeIds = new Set([store.id]);
       const products = PRODUCTS.filter((product) => product.category === group.slug && (product.offers || []).some((offer) => offer.storeId === store.id));
+      const key = group.slug + ':' + store.id;
+      const limit = groupLimits[key] || GROUP_PAGE;
+      const shown = products.slice(0, limit);
+      const moreBtn = products.length > shown.length
+        ? '<div class="dns-more-wrap"><button type="button" class="btn btn--outline" data-action="group-more" data-group-key="' + key + '">Показать ещё ' + Math.min(GROUP_PAGE, products.length - shown.length) + ' из ' + formatNumber(products.length) + '</button></div>'
+        : '';
       return '<section class="group-section">' +
         '<div class="group-section__head">' +
           '<div class="group-section__title">' + storeMark(store, 'sm') + '<div><h2>' + escapeHtml(store.name) + ' <em class="tag tag--demo">демо</em></h2><p>' + countLabel(products.length, 'товар', 'товара', 'товаров') + ' · ' + escapeHtml(store.delivery) + '</p></div></div>' +
         '</div>' +
-        '<div class="product-grid product-grid--catalog">' + products.map((product) => productCard(product, storeIds)).join('') + '</div>' +
+        '<div class="product-grid product-grid--catalog">' + shown.map((product) => productCard(product, storeIds)).join('') + '</div>' + moreBtn +
       '</section>';
     }).join('');
     view.innerHTML = head + '<section class="catalog-section"><div class="container group-sections">' + sections + '</div></section>';
@@ -1511,8 +1522,12 @@
     const query = ui.filters.q;
     const products = getCatalogProducts(category);
     const head = pageHeadMarkup(category, query);
+    const shown = products.slice(0, ui.catalogLimit);
+    const moreBtn = products.length > shown.length
+      ? '<div class="dns-more-wrap"><button type="button" class="btn btn--outline" data-action="catalog-more">Показать ещё ' + Math.min(CATALOG_PAGE, products.length - shown.length) + ' из ' + formatNumber(products.length) + '</button></div>'
+      : '';
     const grid = products.length
-      ? '<div class="product-grid product-grid--catalog">' + products.map((product) => productCard(product, ui.filters.stores)).join('') + '</div>'
+      ? '<div class="product-grid product-grid--catalog">' + shown.map((product) => productCard(product, ui.filters.stores)).join('') + '</div>' + moreBtn
       : emptyCatalogMarkup(query);
 
     view.innerHTML = head +
@@ -1528,6 +1543,7 @@
 
   function renderCatalog() {
     if (ui.route.name !== 'catalog' && ui.route.name !== 'category') return;
+    ui.catalogLimit = CATALOG_PAGE;
     renderCatalogPage(ui.route);
   }
 
@@ -2662,6 +2678,17 @@
       case 'toggle-theme':
         toggleTheme();
         break;
+      case 'catalog-more':
+        ui.catalogLimit += CATALOG_PAGE;
+        renderCatalogPage(ui.route);
+        break;
+      case 'group-more': {
+        const key = trigger.dataset.groupKey;
+        groupLimits[key] = (groupLimits[key] || GROUP_PAGE) + GROUP_PAGE;
+        const group = CATEGORY_MAP[ui.route.slug];
+        if (group) renderGroupPage(group);
+        break;
+      }
       default:
         break;
     }

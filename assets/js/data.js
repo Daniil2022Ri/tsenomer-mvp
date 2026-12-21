@@ -14,9 +14,9 @@
 
   const STORES = [
     { id: 'dns', name: 'DNS', short: 'DNS', mark: 'DNS', delivery: 'Курьер, завтра', color: '#ff6a13', real: true },
-    { id: 'ozon', name: 'Ozon', short: 'OZON', mark: 'O', delivery: 'Пункт выдачи, 1–2 дня', color: '#005bff', real: false, demoFactor: 1.052 },
-    { id: 'wb', name: 'WB', short: 'WB', mark: 'WB', delivery: 'ПВЗ, 2–3 дня', color: '#e6007e', real: false, demoFactor: 1.081 },
-    { id: 'tehnosklad', name: 'Техно Склад', short: 'ТС', mark: 'ТС', delivery: 'Самовывоз, сегодня', color: '#0e7a69', real: false, demoFactor: 1.104 },
+    { id: 'ozon', name: 'Ozon', short: 'OZON', mark: 'O', delivery: 'Пункт выдачи, 1–2 дня', color: '#005bff', real: false, demoFactor: 1.052, searchUrl: 'https://www.ozon.ru/search/?text={q}' },
+    { id: 'wb', name: 'WB', short: 'WB', mark: 'WB', delivery: 'ПВЗ, 2–3 дня', color: '#e6007e', real: false, demoFactor: 1.081, searchUrl: 'https://www.wildberries.ru/catalog/0/search.aspx?search={q}' },
+    { id: 'tehnosklad', name: 'Техно Склад', short: 'ТС', mark: 'ТС', delivery: 'Самовывоз, сегодня', color: '#0e7a69', real: false, demoFactor: 1.104, searchUrl: 'https://market.yandex.ru/search?text={q}' },
     { id: 'alexpress', name: 'Alexpress', short: 'A', mark: 'A', delivery: 'Доставка, 4–7 дней', color: '#e8481c', real: false, demoFactor: 1.031 }
   ];
 
@@ -2080,8 +2080,25 @@
     if (!curatedDnsIds.has(product.dnsId)) PRODUCTS.push(product);
   });
 
-  /* Демо-товары разделов «Мебель», «Еда» и маркетплейсов «Техника» (catalog-demo.js) */
+  /* Демо-товары разделов «Мебель», «Еда» и маркетплейсов «Техника» (catalog-demo.js):
+     здесь достраиваем подзаголовок, характеристики, ссылку на магазин, картинку и предложение */
+  const DEMO_GROUP_TITLES = { tehnika: 'Техника', mebel: 'Мебель', eda: 'Продукты' };
+  const DEMO_GRADIENTS = { tehnika: ['#e3eaff', '#c2d4ff'], mebel: ['#f7ebde', '#e6cfb4'], eda: ['#e1f4e7', '#bfe4cb'] };
+  function demoImage(emoji, group) {
+    const colors = DEMO_GRADIENTS[group] || DEMO_GRADIENTS.tehnika;
+    const svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 240'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='" + colors[0] + "'/><stop offset='1' stop-color='" + colors[1] + "'/></linearGradient></defs><rect width='320' height='240' rx='26' fill='url(#g)'/><text x='160' y='152' font-size='104' text-anchor='middle'>" + emoji + "</text></svg>";
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
   (Array.isArray(window.SHOP_DEMO_PRODUCTS) ? window.SHOP_DEMO_PRODUCTS : []).forEach((product) => {
+    const store = STORES.find((item) => item.id === product.storeId) || STORES[0];
+    product.subtitle = (DEMO_GROUP_TITLES[product.category] || '') + ' · ' + store.name;
+    product.specs = product.specPairs.map((pair) => pair[0] + ': ' + pair[1]);
+    product.storeUrl = store.searchUrl ? store.searchUrl.replace('{q}', encodeURIComponent(product.title)) : '';
+    product.image = demoImage(product.emoji, product.category);
+    product.imageFit = 'contain';
+    product.source = 'demo';
+    product.hit = false;
+    product.offers = [{ storeId: store.id, price: product.price, delivery: store.delivery, url: product.storeUrl, real: false, demo: true }];
     PRODUCTS.push(product);
   });
 
