@@ -78,6 +78,8 @@
     { id: 'tehnosklad-kutuzovsky', storeId: 'tehnosklad', name: 'Техно Склад на Кутузовском', address: 'Кутузовский пр-т, 26', metro: 'Кутузовская', hours: '10:00–20:00', lat: 55.741, lng: 37.545 },
     { id: 'alexpress-mitino', storeId: 'alexpress', name: 'Alexpress ПВЗ в Митине', address: 'ул. Митинская, 42', metro: 'Митино', hours: '09:00–21:00', lat: 55.845, lng: 37.37 }
   ];
+  /* Точки продуктовых сетей (catalog-demo.js) */
+  (window.SHOP_DEMO_POINTS || []).forEach((point) => PICKUP_POINTS.push(point));
 
   const CATEGORIES = [
   {

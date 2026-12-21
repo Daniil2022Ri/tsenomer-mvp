@@ -820,7 +820,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .product-card__best strong { color: var(--ink); font-weight: 800; }
 
-.product-card__actions { margin-top: 12px; }
+.product-card__actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
 
 .product-card__actions .btn { height: 41px; font-size: 12.5px; border-radius: 10px; }
 
@@ -3038,3 +3038,5 @@ button.pickup-item { cursor: pointer; }
   .group-grid { grid-template-columns: 1fr; }
   .group-grid .group-card { min-height: 0; }
 }
+.pickup__map--courier { height: 220px; }
+.courier-map { margin-top: 12px; }

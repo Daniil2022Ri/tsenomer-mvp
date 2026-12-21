@@ -423,6 +423,7 @@
   }
 
   function pointStock(product, point) {
+    if (product.storeId && product.storeId === point.storeId) return 'many';
     const score = hashString(product.id + '|' + point.id) % 100;
     if (score < 48) return 'many';
     if (score < 74) return 'few';
@@ -587,14 +588,39 @@
     updateCheckoutSummary();
   }
 
+  function ensureDeliveryMap() {
+    const container = document.getElementById('deliveryMap');
+    if (!container) return null;
+    if (pickupMaps.deliveryMap) return pickupMaps.deliveryMap;
+    if (!window.L) {
+      container.classList.add('pickup-map--fallback');
+      container.innerHTML = '<span>' + icon('map-pin') + 'Карта недоступна — доставка по Москве и области.</span>';
+      return null;
+    }
+    const map = window.L.map(container, { scrollWheelZoom: false, zoomControl: true }).setView([CITY.lat, CITY.lng], 11);
+    window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+    window.L.circle([CITY.lat, CITY.lng], { radius: 14000, color: '#2357ff', weight: 2, fillColor: '#2357ff', fillOpacity: 0.08, interactive: false }).addTo(map);
+    window.L.marker([CITY.lat, CITY.lng], {
+      title: 'Курьерская доставка — Москва',
+      keyboard: false,
+      icon: window.L.divIcon({ className: 'pickup-marker pickup-marker--ok', html: '<span>🚚</span>', iconSize: [32, 32], iconAnchor: [16, 16] })
+    }).addTo(map).bindTooltip('Курьер доставит заказ по Москве', { direction: 'top', offset: [0, -12] });
+    pickupMaps.deliveryMap = map;
+    window.setTimeout(() => map.invalidateSize(), 60);
+    return map;
+  }
+
   function setDeliveryMethod(value) {
     pickup.delivery = value === 'pickup' ? 'pickup' : 'courier';
     const isPickup = pickup.delivery === 'pickup';
     const block = document.getElementById('pickupBlock');
+    const courierBlock = document.getElementById('courierBlock');
     const addressField = document.getElementById('addressField');
     if (block) block.hidden = !isPickup;
+    if (courierBlock) courierBlock.hidden = isPickup;
     if (addressField) addressField.hidden = isPickup;
     if (isPickup) ensureCheckoutPickupMap(false);
+    else ensureDeliveryMap();
     updateCheckoutSummary();
   }
 
@@ -811,7 +837,8 @@
     if (currentModal.type === 'product') {
       const product = PRODUCT_MAP[currentModal.productId];
       if (product) {
-        const inStock = buildPickupViews([product]).filter((view) => view.availableCount > 0).slice(0, 4);
+        const offerStores = new Set((product.offers || []).map((offer) => offer.storeId));
+        const inStock = buildPickupViews([product]).filter((view) => offerStores.has(view.point.storeId) && view.availableCount > 0).slice(0, 4);
         if (inStock.length) ensurePickupMap('productPickupMap', inStock, null, null);
       }
     }
@@ -1105,9 +1132,10 @@
           '<div class="price-block"><span class="price-block__from">от</span><span class="price-block__value">' + formatPrice(viewData.best.price) + '</span></div>' +
           '<button type="button" class="compare-link" data-action="open-product" data-product-id="' + product.id + '" aria-label="Сравнить цены на ' + escapeHtml(product.title) + '">' + icon('chart') + 'Сравнить</button>' +
         '</div>' +
-        '<div class="product-card__best">' + storeMark(bestStore, 'xs') + '<span>лучшая цена · <strong>' + escapeHtml(bestStore.name) + '</strong></span></div>' +
+        '<div class="product-card__best">' + storeMark(bestStore, 'xs') + '<span>' + (product.storeUrl ? 'цена магазина' : 'лучшая цена') + ' · <strong>' + escapeHtml(bestStore.name) + '</strong></span></div>' +
         '<div class="product-card__actions">' +
           '<button type="button" class="btn btn--primary btn--block" data-action="add-to-cart" data-product-id="' + product.id + '" data-store-id="' + viewData.best.storeId + '">' + icon('cart') + 'В корзину</button>' +
+          (product.storeUrl ? '<a class="btn btn--outline btn--block" href="' + escapeHtml(product.storeUrl) + '" target="_blank" rel="noopener">' + icon('arrow-up-right') + 'Открыть на ' + escapeHtml(bestStore.name) + '</a>' : '') +
         '</div>'
       : '<div class="product-card__price-row">' +
           '<div class="price-block"><span class="price-block__value price-block__value--text">Цена на сайте DNS</span></div>' +
@@ -1202,8 +1230,8 @@
             '</div>' +
             '<div class="hero__stats">' +
               '<div class="hero-stat"><strong>' + STORES.length + '</strong><span>магазинов сравнения</span></div>' +
-              '<div class="hero-stat"><strong data-catalog-total>' + formatNumber(ui.catalogTotal) + '</strong><span>товаров в каталоге DNS</span></div>' +
-              '<div class="hero-stat"><strong>' + CATEGORIES.length + '</strong><span>категорий DNS</span></div>' +
+              '<div class="hero-stat"><strong data-catalog-total>' + formatNumber(ui.catalogTotal) + '</strong><span>товаров DNS с реальными ценами</span></div>' +
+              '<div class="hero-stat"><strong>' + PRODUCTS.length + '</strong><span>товаров всего в каталоге</span></div>' +
             '</div>' +
           '</div>' +
           '<div class="hero__visual">' +
@@ -1591,17 +1619,22 @@
     const specTable = product.specPairs && product.specPairs.length
       ? '<dl class="spec-table">' + product.specPairs.map((pair) => '<div class="spec-table__row"><dt>' + escapeHtml(pair[0]) + '</dt><dd>' + escapeHtml(pair[1]) + '</dd></div>').join('') + '</dl>'
       : '<div class="spec-list">' + (product.specs || []).map((spec) => '<span class="spec-chip">' + escapeHtml(spec) + '</span>').join('') + '</div>';
+    const multipleOffers = viewData.offers.length > 1;
     const offerBlock = viewData.best
       ? '<div class="best-offer">' +
           '<div>' +
-            '<div class="best-offer__label">' + icon('sparkles') + 'Лучшая цена · ' + escapeHtml(viewData.bestStore.name) + '</div>' +
+            '<div class="best-offer__label">' + icon('sparkles') + (multipleOffers ? 'Лучшая цена · ' : 'Цена магазина · ') + escapeHtml(viewData.bestStore.name) + '</div>' +
             '<div class="best-offer__price">' + formatPrice(viewData.best.price) + '</div>' +
             '<div class="best-offer__store">' + storeMark(viewData.bestStore, 'xs') + escapeHtml(viewData.bestStore.name) + ' · ' + escapeHtml(viewData.best.delivery) + '</div>' +
           '</div>' +
-          '<div class="best-offer__saving">' + (viewData.benefit > 0 ? 'до ' + formatPrice(viewData.benefit) : 'лучшая цена') + '<span>' + (viewData.benefit > 0 ? 'экономия к самому дорогому' : 'среди магазинов') + '</span></div>' +
+          (multipleOffers
+            ? '<div class="best-offer__saving">' + (viewData.benefit > 0 ? 'до ' + formatPrice(viewData.benefit) : 'лучшая цена') + '<span>' + (viewData.benefit > 0 ? 'экономия к самому дорогому' : 'среди магазинов') + '</span></div>'
+            : '<div class="best-offer__saving">в наличии<span>у магазина</span></div>') +
         '</div>' +
-        '<div class="offer-list__head"><h3>Сравнение магазинов</h3><span>' + (viewData.offers.some((offer) => offer.real) ? 'DNS — реальная цена, остальные — демо' : 'Цены магазинов — демо-данные') + '</span></div>' +
-        '<div class="offer-list">' + offerRowsMarkup(product, viewData.offers) + '</div>'
+        (multipleOffers
+          ? '<div class="offer-list__head"><h3>Сравнение магазинов</h3><span>' + (viewData.offers.some((offer) => offer.real) ? 'DNS — реальная цена, остальные — демо' : 'Цены магазинов — демо-данные') + '</span></div>' +
+            '<div class="offer-list">' + offerRowsMarkup(product, viewData.offers) + '</div>'
+          : '')
       : '<div class="best-offer best-offer--noprice">' +
           '<div>' +
             '<div class="best-offer__label">' + icon('info') + 'Цена не указана</div>' +
@@ -1636,7 +1669,7 @@
           ratingMarkup(product, 'product-modal__rating') +
           (product.dnsUrl
             ? '<p class="product-modal__source">' + icon('check') + '<span>Данные DNS на ' + DNS_DATE + ' · <a href="' + escapeHtml(product.dnsUrl) + '" target="_blank" rel="noopener">открыть товар на DNS ' + icon('arrow-up-right') + '</a></span></p>'
-            : '<p class="product-modal__source">' + icon('check') + '<span>Демонстрационные данные · ' + escapeHtml(product.subtitle) + '</span></p>') +
+            : '<p class="product-modal__source">' + icon('check') + '<span>Демо-данные · ' + escapeHtml(product.subtitle) + (product.storeUrl ? ' · <a href="' + escapeHtml(product.storeUrl) + '" target="_blank" rel="noopener">найти товар на сайте магазина ' + icon('arrow-up-right') + '</a>' : '') + '</span></p>') +
           specTable +
           '<p class="product-modal__description">' + escapeHtml(product.description) + '</p>' +
           offerBlock +
@@ -1933,6 +1966,15 @@
         '<input type="hidden" name="pickupId" id="pickupId" value="' + escapeHtml(pickup.pointId || '') + '">' +
       '</div>';
 
+    const courierMarkup =
+      '<div class="pickup courier-map" id="courierBlock"' + (isPickup ? ' hidden' : '') + '>' +
+        '<div class="pickup__head">' +
+          '<div><strong>Карта зоны доставки</strong><span>Москва и ближнее Подмосковье · курьер 1–2 дня</span></div>' +
+        '</div>' +
+        '<div class="pickup__map pickup__map--courier" id="deliveryMap"></div>' +
+        '<p class="pickup-note__hint">' + icon('info') + 'Курьер привезёт заказ по адресу из поля выше. Бесплатно от 5 000 ₽, иначе 399 ₽.</p>' +
+      '</div>';
+
     const body =
       '<div class="checkout">' +
         '<div class="checkout__main">' +
@@ -1957,6 +1999,7 @@
             '<fieldset class="checkout-section">' +
               '<legend><span>3</span> Получение</legend>' +
               '<label class="field" id="addressField"' + (isPickup ? ' hidden' : '') + '><span class="field__label">Город и адрес доставки</span><input type="text" name="address" id="checkoutAddress" value="' + escapeHtml(user.address) + '" placeholder="Москва, ул. Примерная, 1" autocomplete="street-address"></label>' +
+              courierMarkup +
               pickupMarkup +
             '</fieldset>' +
             '<fieldset class="checkout-section">' +
@@ -2448,7 +2491,7 @@
           '<article class="about-card">' +
             '<span class="about-card__icon">' + icon('chart') + '</span>' +
             '<h2>Откуда данные</h2>' +
-            '<p>В этой версии категории и товары взяты с dns-shop.ru: ' + CATEGORIES.length + ' разделов и ' + catalogTotalLabel() + ' в снимке каталога — все они открываются в каталоге и категориях. Для каждого товара сохранены название, цена (если указана на DNS), рейтинг, число отзывов, характеристики и ссылка на карточку на DNS. Цены зафиксированы на дату сбора — ' + DNS_DATE + '.</p>' +
+            '<p>В этой версии товары раздела «Техника» взяты с dns-shop.ru: ' + CATEGORIES.length + ' разделов и ' + catalogTotalLabel() + ' в снимке каталога, у каждого — цена (если указана на DNS), рейтинг, отзывы, характеристики и ссылка на карточку на DNS. Разделы «Мебель», «Еда» и маркетплейсы Ozon/Wildberries наполнены демо-товарами: у каждого есть описание, характеристики, иллюстрация и ссылка на поиск товара на сайте магазина. Цены DNS зафиксированы на дату сбора — ' + DNS_DATE + '.</p>' +
             '<p>Данные собраны один раз и лежат статикой в <code>assets/js/data.js</code>, поэтому сайту не нужны ни сервер, ни парсер. Расширенный каталог подключён отдельно — раздел «Каталог DNS» (<code>#/full</code>).</p>' +
           '</article>' +
           '<article class="about-card">' +
