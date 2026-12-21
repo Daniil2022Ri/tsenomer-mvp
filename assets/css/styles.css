@@ -3042,3 +3042,23 @@ button.pickup-item { cursor: pointer; }
 .courier-map { margin-top: 12px; }
 .store-mark--citilink { background: #00a2a6; font-size: 8px; }
 .store-mark--divan { background: #8b5e3c; font-size: 8px; }
+/* Каталог: разделы по категориям и магазинам */
+.catalog-group { margin-bottom: 46px; }
+.catalog-group:last-child { margin-bottom: 0; }
+.catalog-group__head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.catalog-group__head h2 { margin: 0; font-size: 24px; letter-spacing: -0.03em; }
+.catalog-group__head p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+.catalog-group__head .section-link { margin-left: auto; }
+.catalog-subcats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.catalog-subcat { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 700; transition: border-color 0.2s var(--ease), color 0.2s var(--ease); }
+.catalog-subcat em { font-style: normal; color: var(--muted); font-size: 11px; }
+.catalog-subcat:hover { border-color: var(--accent); color: var(--accent); }
+.catalog-store { margin-top: 24px; }
+.catalog-store .group-section__title h3 { margin: 0; font-size: 17px; letter-spacing: -0.02em; }
+.catalog-store .group-section__title p { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; }
+.catalog-store .group-section__head { margin-bottom: 12px; }
+
+@media (max-width: 760px) {
+  .catalog-group__head h2 { font-size: 20px; }
+  .catalog-group__head .section-link { margin-left: 0; }
+}
